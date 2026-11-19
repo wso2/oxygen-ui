@@ -55,7 +55,7 @@ export const Default: Story = {};
 const Gallery = ({ statuses }: { statuses: StatusIllustrationStatus[] }) => (
   <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: 3, width: '100%' }}>
     {statuses.map(status => (
-      <Stack key={status} alignItems="center" spacing={1}>
+      <Stack key={status} spacing={1} sx={{ alignItems: 'center' }}>
         <StatusIllustration status={status} width={200} decorative />
         <Typography variant="body2" color="text.secondary">
           {status}
@@ -78,7 +78,7 @@ export const States: Story = {
 /** An empty state: the heading describes the state, so the illustration is decorative. */
 export const EmptyState: Story = {
   render: () => (
-    <Stack alignItems="center" spacing={2} sx={{ maxWidth: 360, textAlign: 'center' }}>
+    <Stack spacing={2} sx={{ alignItems: 'center', maxWidth: 360, textAlign: 'center' }}>
       <StatusIllustration status="no-records" width={240} decorative />
       <Typography variant="h5">No records found</Typography>
       <Typography variant="body2" color="text.secondary">
