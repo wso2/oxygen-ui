@@ -53,7 +53,7 @@ export interface FooterLinkProps extends Omit<LinkProps, 'underline'> {
  * Usage:
  * ```tsx
  * <Footer.Link href="/terms">Terms & Conditions</Footer.Link>
- * <Footer.Link onClick={openCookieSettings}>Cookie settings</Footer.Link>
+ * <Footer.Link onClick={openCookieSettings}>Cookie Settings</Footer.Link>
  * ```
  */
 export const FooterLink: React.FC<FooterLinkProps> = ({ children, href, ...props }) => {
