@@ -256,7 +256,7 @@ const platformFooter = (
     <Footer.Link href="#terms">Terms of Use</Footer.Link>
     <Footer.Link href="#privacy">Privacy Policy</Footer.Link>
     <Footer.Link href="#cookie-policy">Cookie Policy</Footer.Link>
-    <Footer.Link onClick={() => undefined}>Cookie settings</Footer.Link>
+    <Footer.Link onClick={() => undefined}>Cookie Settings</Footer.Link>
   </Footer>
 );
 
