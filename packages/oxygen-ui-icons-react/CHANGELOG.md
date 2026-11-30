@@ -1,5 +1,11 @@
 # @wso2/oxygen-ui-icons-react
 
+## 0.27.2
+
+### Patch Changes
+
+- [#719](https://github.com/wso2/oxygen-ui/pull/719) [`bddcf18`](https://github.com/wso2/oxygen-ui/commit/bddcf185d197031e2e290c904414b90802f7483d) Thanks [@aruniw](https://github.com/aruniw)! - Reduce the docs favicon file size from 432 KB to 15 KB by keeping only the 16, 32 and 48 px sizes
+
 ## 0.27.1
 
 ### Patch Changes
