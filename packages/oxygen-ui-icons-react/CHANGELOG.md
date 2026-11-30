@@ -1,5 +1,11 @@
 # @wso2/oxygen-ui-icons-react
 
+## 0.27.1
+
+### Patch Changes
+
+- [#717](https://github.com/wso2/oxygen-ui/pull/717) [`c2719b8`](https://github.com/wso2/oxygen-ui/commit/c2719b85b7a3690deab1362544fc39809171ac4e) Thanks [@aruniw](https://github.com/aruniw)! - Update the docs favicon with light and dark theme versions and add a Favicon usage guide + Use "Cookie Settings" casing in Footer examples
+
 ## 0.27.0
 
 ### Minor Changes
