@@ -16,7 +16,7 @@
  * under the License.
  */
 
-import type { Meta, StoryObj } from '@storybook/react-webpack5';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Chip, DatePickersLocales, Stack, TimeRangeFilter, Typography, type TimeRange } from '@wso2/oxygen-ui';
 import { de } from 'date-fns/locale';
 import React from 'react';

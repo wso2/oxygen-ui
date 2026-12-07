@@ -17,7 +17,7 @@
  */
 
 import React, { useState } from 'react'
-import type { Meta, StoryObj } from '@storybook/react-webpack5'
+import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
   Button,
   Box,
@@ -29,6 +29,8 @@ import {
 
 const meta: Meta = {
   title: 'Templates/Wizard',
+  // Templates are full pages: one preview each, no docs page
+  tags: ['!autodocs', 'dev'],
   parameters: {
     a11y: {
       // Known WCAG AA exception: the brand primary color (#FF7300) does not
@@ -47,6 +49,7 @@ export default meta
 type Story = StoryObj
 
 export const Default: Story = {
+  name: 'Wizard',
   render: () => {
     const [activeStep, setActiveStep] = useState(0)
 

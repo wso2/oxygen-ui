@@ -103,6 +103,14 @@ declare module '@mui/material/Chip' {
 
 const tagColors = ['primary', 'secondary', 'success', 'error', 'warning', 'info'] as const;
 
+// Palette colours whose `main` is a fill colour that is below 4.5:1 as text on light surfaces.
+// In light mode, text in these colours uses the `dark` shade instead.
+const fillOnlyColors = ['primary', 'warning'] as const;
+
+// Selected toggle buttons put coloured text on a tint of the same colour, which is darker than the
+// page, so every status colour needs its `dark` shade there.
+const toggleColors = ['primary', 'success', 'error', 'warning'] as const;
+
 // A tag keeps its own colours when clickable or deletable, instead of MUI's grey hover and delete icon
 const tagStyle = (backgroundColor: string, color: string) => ({
   backgroundColor,
@@ -150,9 +158,11 @@ const BrandColors = {
 const StatusColors = {
   light: {
     info: { main: BrandColors.midnightInk, contrastText: BrandColors.white },
-    success: { main: '#16A34A', dark: '#15803D', contrastText: BrandColors.white },
+    // Success and error mains are used both as text and as fills behind white labels, so they are
+    // the darkest shades that stay at 4.5:1 on Paper; the brighter brand shades remain as `light`.
+    success: { main: '#15803D', light: '#16A34A', dark: '#166534', contrastText: BrandColors.white },
     warning: { main: '#F5B300', dark: '#8A5A00', contrastText: BrandColors.midnightInk },
-    error: { main: '#E5484D', dark: '#B42318', contrastText: BrandColors.white },
+    error: { main: '#C81E1E', light: '#E5484D', dark: '#B42318', contrastText: BrandColors.white },
   },
   dark: {
     info: { main: BrandColors.white, contrastText: BrandColors.midnightInk },
@@ -203,9 +213,13 @@ const fieldHeight = { small: 40, medium: 48 };
 const fieldPadding = (height: number, inner = '0px') => `calc((${height}px - 1.4375em - ${inner}) / 2)`;
 
 // Matches the base theme's `light` Avatar variant, for the avatars the app shell styles itself
+// Signal is below 4.5:1 on its own light tint, so light mode uses Burn for the letter.
 const lightAvatar = ({ theme }: { theme: OxygenTheme }) => ({
   backgroundColor: `color-mix(in srgb, ${theme.vars.palette.primary.main} 12%, transparent)`,
   color: theme.vars.palette.primary.main,
+  ...theme.applyStyles('light', {
+    color: theme.vars.palette.primary.dark,
+  }),
 });
 
 // The base theme's typography variants each carry their own fontFamily, so set it on every variant.
@@ -354,7 +368,7 @@ const DefaultThemeColorSchemes = {
         // Status text in dark mode is the light shade on Ink; filled alerts keep the base colours
         successColor: '#4ADE80',
         successStandardBg: BrandColors.midnightInk,
-        successFilledBg: '#16A34A',
+        successFilledBg: '#15803D',
         successFilledColor: BrandColors.white,
         warningColor: '#FCD34D',
         warningStandardBg: BrandColors.midnightInk,
@@ -362,7 +376,7 @@ const DefaultThemeColorSchemes = {
         warningFilledColor: BrandColors.midnightInk,
         errorColor: '#FF7A7F',
         errorStandardBg: BrandColors.midnightInk,
-        errorFilledBg: '#E5484D',
+        errorFilledBg: '#C81E1E',
         errorFilledColor: BrandColors.white,
       },
     },
@@ -748,7 +762,40 @@ const DefaultThemeConfig = {
           style: ({ theme }: { theme: OxygenTheme }) =>
             tagStyle(theme.vars.palette[color].main, theme.vars.palette[color].contrastText),
         })),
+        // Outlined chips use the colour as label text; the border keeps the brand colour
+        ...fillOnlyColors.map((color) => ({
+          props: { variant: 'outlined' as const, color },
+          style: ({ theme }: { theme: OxygenTheme }) => theme.applyStyles('light', {
+            color: theme.vars.palette[color].dark,
+          }),
+        })),
       ],
+    },
+    MuiTypography: {
+      styleOverrides: {
+        root: ({ theme }: { theme: OxygenTheme }) => ({
+          variants: fillOnlyColors.map((color) => ({
+            props: { color },
+            style: theme.applyStyles('light', {
+              color: theme.vars.palette[color].dark,
+            }),
+          })),
+        }),
+      },
+    },
+    MuiToggleButton: {
+      styleOverrides: {
+        root: ({ theme }: { theme: OxygenTheme }) => ({
+          variants: toggleColors.map((color) => ({
+            props: { color },
+            style: theme.applyStyles('light', {
+              '&.Mui-selected': {
+                color: theme.vars.palette[color].dark,
+              },
+            }),
+          })),
+        }),
+      },
     },
     MuiCard: {
       styleOverrides: {

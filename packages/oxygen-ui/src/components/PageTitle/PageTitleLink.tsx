@@ -48,7 +48,6 @@ const PageTitleLinkStyled = styled(Link, {
   alignItems: 'center',
   gap: theme.spacing(0.5),
   textDecoration: 'none',
-  color: theme.palette.primary.main,
   '&:hover': {
     textDecoration: 'underline',
   },
@@ -59,7 +58,7 @@ const PageTitleLinkStyled = styled(Link, {
  */
 const PageTitleLink: React.FC<PageTitleLinkProps> = ({ children, icon, ...props }) => {
   return (
-    <PageTitleLinkStyled {...props}>
+    <PageTitleLinkStyled color="primary" {...props}>
       {icon && (
         <Box component="span" sx={{ display: 'inline-flex', alignItems: 'center', fontSize: '1rem' }}>
           {icon}

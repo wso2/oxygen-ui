@@ -8,8 +8,8 @@
     "dev": "node ./scripts/copy-sample-to-storybook.js --watch & storybook dev -p 6006",
     "build": "node ./scripts/copy-sample-to-storybook.js && storybook build -o dist",
     "preview": "http-server dist",
-    "test:storybook": "test-storybook",
-    "test:storybook:ci": "concurrently --kill-others --success first --names \"SERVE,TEST\" \"http-server dist --port 6006 --silent\" \"wait-on tcp:127.0.0.1:6006 && test-storybook --url http://127.0.0.1:6006 --maxWorkers=2\""
+    "test:storybook": "vitest run --project storybook",
+    "test:storybook:ci": "vitest run --project storybook"
   },
   "keywords": [
     "wso2",
@@ -34,22 +34,17 @@
     "zod": "4.0.10"
   },
   "devDependencies": {
-    "@babel/core": "7.28.5",
-    "@babel/preset-env": "7.28.5",
-    "@babel/preset-react": "7.28.5",
-    "@babel/preset-typescript": "7.28.5",
     "@mdx-js/react": "3.1.1",
     "@mui/x-date-pickers": "catalog:",
-    "@storybook/addon-a11y": "10.6.7",
-    "@storybook/addon-docs": "10.6.7",
-    "@storybook/addon-links": "10.6.7",
-    "@storybook/react-webpack5": "10.6.7",
-    "@storybook/test-runner": "^0.26.0",
-    "@svgr/webpack": "8.1.0",
+    "@storybook/addon-a11y": "11.0.2",
+    "@storybook/addon-docs": "11.0.2",
+    "@storybook/addon-links": "11.0.2",
+    "@storybook/addon-vitest": "11.0.2",
+    "@storybook/react-vite": "11.0.2",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
-    "babel-loader": "10.0.0",
-    "concurrently": "^10.0.3",
+    "@vitest/browser": "4.0.6",
+    "@vitest/browser-playwright": "4.0.6",
     "date-fns": "4.1.0",
     "http-server": "^14.1.1",
     "lucide-react": "catalog:",
@@ -57,8 +52,10 @@
     "playwright": "1.61.1",
     "react": "catalog:",
     "react-dom": "catalog:",
-    "storybook": "10.6.7",
-    "wait-on": "^9.0.10"
+    "storybook": "11.0.2",
+    "vite": "catalog:",
+    "vite-plugin-svgr": "5.2.0",
+    "vitest": "catalog:"
   },
   "publishConfig": {
     "access": "restricted"

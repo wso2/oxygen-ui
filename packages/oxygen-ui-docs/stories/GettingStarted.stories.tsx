@@ -17,7 +17,7 @@
  */
 
 import {Description, Primary, Subtitle, Title} from '@storybook/addon-docs/blocks';
-import type { Meta, StoryObj } from '@storybook/react-webpack5';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Stack, Typography, CodeBlock, Box, Divider, Paper, Chip } from '@wso2/oxygen-ui';
 import React from 'react';
 import CenterContentLayout from '../layouts/CenterContentLayout';
@@ -28,6 +28,7 @@ import CenterContentLayout from '../layouts/CenterContentLayout';
  */
 const meta: Meta = {
   title: 'Getting Started',
+  tags: ['dev'],
   parameters: {
     a11y: {
       // Known WCAG AA exception: the brand primary color (#FF7300) does not

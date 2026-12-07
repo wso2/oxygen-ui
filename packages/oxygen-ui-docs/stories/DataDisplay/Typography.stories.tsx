@@ -16,7 +16,7 @@
  * under the License.
  */
 
-import type { Meta, StoryObj } from '@storybook/react-webpack5';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Typography, Stack } from '@wso2/oxygen-ui';
 import React from 'react';
 
@@ -67,6 +67,13 @@ export const Variants: Story = {
 };
 
 export const Colors: Story = {
+  parameters: {
+    a11y: {
+      // `text.disabled` is for inactive controls, which WCAG 1.4.3 exempts from contrast
+      // requirements. Only that sample is excluded; every other colour is still checked.
+      context: { include: ['body'], exclude: ['[data-sample="text-disabled"]'] },
+    },
+  },
   render: () => (
     <Stack spacing={1}>
       <Typography color="primary">Primary color</Typography>
@@ -77,7 +84,7 @@ export const Colors: Story = {
       <Typography color="info">Info color</Typography>
       <Typography color="text.primary">Text primary</Typography>
       <Typography color="text.secondary">Text secondary</Typography>
-      <Typography color="text.disabled">Text disabled</Typography>
+      <Typography color="text.disabled" data-sample="text-disabled">Text disabled</Typography>
     </Stack>
   ),
 };

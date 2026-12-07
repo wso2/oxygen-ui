@@ -16,7 +16,7 @@
  * under the License.
  */
 
-import { Meta, StoryObj } from '@storybook/react-webpack5';
+import { Meta, StoryObj } from '@storybook/react-vite';
 import {
   Box,
   Typography,
@@ -31,6 +31,8 @@ import React from 'react';
 
 const meta: Meta = {
   title: 'Templates/Dashboard',
+  // Templates are full pages: one preview each, no docs page
+  tags: ['!autodocs', 'dev'],
   parameters: {
     a11y: {
       // Known WCAG AA exception: the brand primary color (#FF7300) does not
@@ -50,6 +52,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
+  name: 'Dashboard',
   render: () => (
     <Box
       sx={{

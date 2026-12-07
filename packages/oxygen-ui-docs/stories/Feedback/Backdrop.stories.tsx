@@ -16,7 +16,7 @@
  * under the License.
  */
 
-import type { Meta, StoryObj } from '@storybook/react-webpack5';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Backdrop, Button, CircularProgress } from '@wso2/oxygen-ui';
 import React, { useState } from 'react';
 

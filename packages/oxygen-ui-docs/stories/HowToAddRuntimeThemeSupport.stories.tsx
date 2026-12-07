@@ -17,7 +17,7 @@
  */
 
 import React from 'react';
-import type { Meta, StoryObj } from '@storybook/react-webpack5';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Stack, Typography, CodeBlock, Box, Divider } from '@wso2/oxygen-ui';
 import {Description, Primary, Subtitle, Title} from '@storybook/addon-docs/blocks';
 import CenterContentLayout from '../layouts/CenterContentLayout';
@@ -28,6 +28,7 @@ import CenterContentLayout from '../layouts/CenterContentLayout';
  */
 const meta: Meta = {
   title: 'How To Add Runtime Theme Support',
+  tags: ['dev'],
   parameters: {
     layout: 'fullscreen',
     docs: {
@@ -595,7 +596,7 @@ export const Step6_Security: Story = {
         </Typography>
       </Box>
 
-      <Box sx={{ bgcolor: 'success.main', p: 2, borderRadius: 1, mb: 2 }}>
+      <Box sx={{ bgcolor: 'success.main', color: 'success.contrastText', p: 2, borderRadius: 1, mb: 2 }}>
         <Typography variant="body2" fontWeight="medium" gutterBottom>
           ✅ Allowed (Same-Origin Only)
         </Typography>
@@ -607,7 +608,7 @@ export const Step6_Security: Story = {
         </Typography>
       </Box>
 
-      <Box sx={{ bgcolor: 'error.main', p: 2, borderRadius: 1, mb: 2 }}>
+      <Box sx={{ bgcolor: 'error.main', color: 'error.contrastText', p: 2, borderRadius: 1, mb: 2 }}>
         <Typography variant="body2" fontWeight="medium" gutterBottom>
           🚫 Blocked for Security
         </Typography>

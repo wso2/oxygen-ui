@@ -92,7 +92,6 @@ const preview = {
     colorScheme: {
       name: 'Color Scheme',
       description: 'Global color scheme for components',
-      defaultValue: 'system',
       toolbar: {
         icon: 'circlehollow',
         items: [
@@ -107,7 +106,6 @@ const preview = {
     theme: {
       name: 'Theme',
       description: 'Global theme for components',
-      defaultValue: 'default',
       toolbar: {
         icon: 'paintbrush',
         items: [
@@ -165,7 +163,7 @@ const preview = {
           values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'],
         },
       },
-      // Violations fail the story when run via the test-runner / CI.
+      // Violations fail the story when run via Vitest (`test:storybook`) / CI.
       // Individual stories with known, tracked issues may override this
       // with 'todo' and a comment linking to the follow-up issue.
       test: 'error',
@@ -173,54 +171,6 @@ const preview = {
 
     backgrounds: {
       disabled: true,
-    },
-    options: {
-      storySort: {
-        order: [
-          'Welcome',
-          'Getting Started',
-          'How To Contribute',
-          'Guides', [
-            'Accessibility',
-            '*',
-          ],
-          'App Elements', [
-            'App Shell',
-            'App Breadcrumbs',
-            'App Switcher',
-            'Header',
-            'Header Breadcrumbs',
-            'Footer',
-            'User Menu',
-            'Sidebar',
-            'Page Content',
-            'Page Title',
-            '*',
-            'useAppShell',
-          ],
-          'Tables',
-          'Inputs',
-          'Data Display',
-          '*',
-          'Theming', [
-            '*',
-            'useTheme',
-            'useThemeContent',
-          ],
-          'Animations',
-          'Templates', [
-            'Overview',
-            '*',
-          ],
-          'Utils', [
-            'Icons',
-            'Status Illustration',
-            '*',
-            'useMediaQuery',
-          ],
-          'MUI X'
-        ],
-      },
     },
 
     controls: {
@@ -244,7 +194,11 @@ const preview = {
     },
   },
 
-  tags: ['autodocs']
+  // Components are docs-only in the sidebar: every story renders on its component's Docs page
+  // (and still runs in the story tests), but '!dev' keeps the individual stories out of the
+  // sidebar. Guides and templates opt back in with tags: ['dev'].
+  tags: ['autodocs', '!dev'],
+  initialGlobals: { colorScheme: 'system', theme: 'default' }
 };
 
 export default preview;

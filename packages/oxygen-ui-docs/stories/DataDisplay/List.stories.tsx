@@ -16,7 +16,7 @@
  * under the License.
  */
 
-import type { Meta, StoryObj } from '@storybook/react-webpack5';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { List, ListItem, ListItemButton, ListItemText, ListItemIcon, Divider } from '@wso2/oxygen-ui';
 import { Mail, FileText, Send } from '@wso2/oxygen-ui-icons-react';
 import React from 'react';
@@ -66,15 +66,21 @@ export const Default: Story = {
 export const WithButtons: Story = {
   render: () => (
     <List sx={{ width: 300, bgcolor: 'background.paper' }}>
-      <ListItemButton>
-        <ListItemText primary="Inbox" />
-      </ListItemButton>
-      <ListItemButton>
-        <ListItemText primary="Drafts" />
-      </ListItemButton>
-      <ListItemButton>
-        <ListItemText primary="Sent" />
-      </ListItemButton>
+      <ListItem disablePadding>
+        <ListItemButton>
+          <ListItemText primary="Inbox" />
+        </ListItemButton>
+      </ListItem>
+      <ListItem disablePadding>
+        <ListItemButton>
+          <ListItemText primary="Drafts" />
+        </ListItemButton>
+      </ListItem>
+      <ListItem disablePadding>
+        <ListItemButton>
+          <ListItemText primary="Sent" />
+        </ListItemButton>
+      </ListItem>
     </List>
   ),
 };
@@ -107,14 +113,14 @@ export const WithSecondaryText: Story = {
           secondary="Ali Connors — I'll be in your neighborhood doing errands this…" 
         />
       </ListItem>
-      <Divider />
+      <Divider component="li" aria-hidden />
       <ListItem>
         <ListItemText 
           primary="Summer BBQ" 
           secondary="to Scott, Alex, Jennifer — Wish I could come, but I'm out of town this…" 
         />
       </ListItem>
-      <Divider />
+      <Divider component="li" aria-hidden />
       <ListItem>
         <ListItemText 
           primary="Oui Oui" 
@@ -128,18 +134,26 @@ export const WithSecondaryText: Story = {
 export const Dense: Story = {
   render: () => (
     <List dense sx={{ width: 300, bgcolor: 'background.paper' }}>
-      <ListItemButton>
-        <ListItemText primary="Item 1" />
-      </ListItemButton>
-      <ListItemButton>
-        <ListItemText primary="Item 2" />
-      </ListItemButton>
-      <ListItemButton>
-        <ListItemText primary="Item 3" />
-      </ListItemButton>
-      <ListItemButton>
-        <ListItemText primary="Item 4" />
-      </ListItemButton>
+      <ListItem disablePadding>
+        <ListItemButton>
+          <ListItemText primary="Item 1" />
+        </ListItemButton>
+      </ListItem>
+      <ListItem disablePadding>
+        <ListItemButton>
+          <ListItemText primary="Item 2" />
+        </ListItemButton>
+      </ListItem>
+      <ListItem disablePadding>
+        <ListItemButton>
+          <ListItemText primary="Item 3" />
+        </ListItemButton>
+      </ListItem>
+      <ListItem disablePadding>
+        <ListItemButton>
+          <ListItemText primary="Item 4" />
+        </ListItemButton>
+      </ListItem>
     </List>
   ),
 };

@@ -16,7 +16,7 @@
  * under the License.
  */
 
-import type { Meta, StoryObj } from '@storybook/react-webpack5';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Menu, MenuItem, Button, Divider, ListItemIcon, ListItemText } from '@wso2/oxygen-ui';
 import { User, Settings } from '@wso2/oxygen-ui-icons-react';
 import React, { useState } from 'react';

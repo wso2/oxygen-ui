@@ -16,7 +16,7 @@
  * under the License.
  */
 
-import type { Meta, StoryObj } from '@storybook/react-webpack5';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { StatCard, Box, Grid } from '@wso2/oxygen-ui';
 import {
   Users,
@@ -246,7 +246,7 @@ export const CustomStyled: Story = {
           icon={<TrendingUp size={24} />}
           iconColor="primary"
           elevation={4}
-          sx={{ bgcolor: 'primary.light', color: 'primary.contrastText' }}
+          sx={{ borderTop: 4, borderColor: 'primary.main' }}
         />
       </Grid>
       <Grid size={{ xs: 12, sm: 6 }}>

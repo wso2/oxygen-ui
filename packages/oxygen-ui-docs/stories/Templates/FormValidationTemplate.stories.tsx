@@ -17,7 +17,7 @@
  */
 
 import React, { useState } from 'react'
-import type { Meta, StoryObj } from '@storybook/react-webpack5'
+import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
   Button,
   Box,
@@ -35,6 +35,8 @@ import { z } from 'zod'
 
 const meta: Meta = {
   title: 'Templates/Form Validation',
+  // Templates are full pages: one preview each, no docs page
+  tags: ['!autodocs', 'dev'],
   parameters: {
     a11y: {
       // Known WCAG AA exception: the brand primary color (#FF7300) does not
@@ -53,6 +55,7 @@ export default meta
 type Story = StoryObj
 
 export const Default: Story = {
+  name: 'Form Validation',
   render: () => {
     // Define validation schema using Zod
     const validationSchema = z

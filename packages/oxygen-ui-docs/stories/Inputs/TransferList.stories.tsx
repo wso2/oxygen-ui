@@ -17,7 +17,7 @@
  */
 
 import React, { useState } from 'react';
-import type { Meta, StoryObj } from '@storybook/react-webpack5';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { List, ListItem, ListItemText, Checkbox, Button, Paper, Box, ListItemIcon } from '@wso2/oxygen-ui';
 
 /**
@@ -131,7 +131,6 @@ export const Basic: Story = {
                 <ListItemIcon>
                   <Checkbox
                     checked={checked.indexOf(value) !== -1}
-                    tabIndex={-1}
                     disableRipple
                     slotProps={{
                       input: {
@@ -237,7 +236,6 @@ export const Enhanced: Story = {
                 <ListItemIcon>
                   <Checkbox
                     checked={checked.indexOf(value) !== -1}
-                    tabIndex={-1}
                     disableRipple
                     slotProps={{
                       input: {
