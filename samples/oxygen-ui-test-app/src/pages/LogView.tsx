@@ -45,8 +45,9 @@ import {
   AlertTriangle,
   Info,
 } from '@wso2/oxygen-ui-icons-react'
-import { Link as NavigateLink, useParams } from 'react-router'
+import { useParams } from 'react-router'
 import { useState, type JSX } from 'react'
+import BackLink from '../components/BackLink'
 
 interface LogEntry {
   id: string
@@ -185,8 +186,8 @@ export default function LogView(): JSX.Element {
   return (
     <PageContent>
       {/* Header */}
+      <BackLink to={`/o/${orgId}/analytics`}>Back to analytics</BackLink>
       <PageTitle>
-        <PageTitle.BackButton component={<NavigateLink to={`/o/${orgId}/analytics`} />} />
         <PageTitle.Header>Activity Logs</PageTitle.Header>
         <PageTitle.SubHeader>View and monitor authentication events and system activities</PageTitle.SubHeader>
         <PageTitle.Actions>

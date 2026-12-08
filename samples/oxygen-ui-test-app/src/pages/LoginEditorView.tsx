@@ -128,7 +128,7 @@ export default function LoginEditorView(): JSX.Element {
             bgcolor: 'background.paper',
           }}
         >
-          <IconButton onClick={() => navigate(`/o/${orgId}/projects/${id}`)}>
+          <IconButton aria-label="Back to integrations" onClick={() => navigate(`/o/${orgId}/projects/${id}/integrations`)}>
             <ArrowLeft size={20} />
           </IconButton>
           <Box sx={{ flexGrow: 1 }}>

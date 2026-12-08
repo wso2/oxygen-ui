@@ -271,6 +271,14 @@ export const mockNotifications: NotificationItem[] = [
  */
 export const mockOrganizations: Organization[] = [
   {
+    id: 'default',
+    name: 'Default',
+    avatar: 'DE',
+    description: 'Default organization',
+    orgId: 'default',
+    status: 'active',
+  },
+  {
     id: 'org-1',
     name: 'Acme Corporation',
     avatar: 'AC',
@@ -300,6 +308,14 @@ export const mockOrganizations: Organization[] = [
  * Sample projects for the project switcher.
  */
 export const mockProjects: Project[] = [
+  {
+    id: 'default',
+    name: 'Default',
+    description: 'Applications, AI agents and APIs secured by default',
+    status: 'active',
+    componentsCount: 3,
+    lastUpdated: '1 minute ago',
+  },
   {
     id: '1',
     name: 'E-Commerce Platform',
@@ -342,10 +358,10 @@ export const mockProjects: Project[] = [
  * Sample user for the user menu.
  */
 export const mockUser: User = {
-  name: 'John Doe',
-  email: 'john.doe@example.com',
-  avatar: 'JD',
-  role: 'Pro',
+  name: 'Administrator',
+  email: 'admin@example.com',
+  avatar: 'AD',
+  role: 'Owner',
 }
 
 export const mockComponents: Component[] = [
@@ -443,4 +459,18 @@ export const mockExploreMoreSections: ExploreMoreSection[] = [
       },
     ],
   },
+]
+
+/** A language the sign-in pages are offered in. */
+export interface Language {
+  /** BCP 47 language tag, such as `en-US` */
+  code: string
+  name: string
+  flag: string
+}
+
+export const mockLanguages: Language[] = [
+  { code: 'en-US', name: 'American English', flag: '🇺🇸' },
+  { code: 'fr-FR', name: 'French', flag: '🇫🇷' },
+  { code: 'ja-JP', name: 'Japanese', flag: '🇯🇵' },
 ]

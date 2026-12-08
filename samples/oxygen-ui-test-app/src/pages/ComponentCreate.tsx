@@ -18,7 +18,8 @@
 
 import { Button, Divider, Form, PageTitle, PageContent, Stack } from '@wso2/oxygen-ui'
 import { useState, type JSX } from 'react'
-import { Link as NavigateLink, useParams } from 'react-router'
+import { useParams } from 'react-router'
+import BackLink from '../components/BackLink'
 import { ExternalLinkIcon, Import, Network, WSO2 } from '@wso2/oxygen-ui-icons-react'
 import {
   IntegrationTypeCard,
@@ -35,8 +36,8 @@ export default function ComponentCreate(): JSX.Element {
   if (page === 'select-type') {
     return (
       <PageContent>
+        <BackLink to={`/o/${orgId}/projects/${id}/integrations`}>Back to integrations</BackLink>
         <PageTitle>
-          <PageTitle.BackButton component={<NavigateLink to={`/o/${orgId}/projects/${id}`} />} />
           <PageTitle.Header>Get started  with your Integration</PageTitle.Header>
           <PageTitle.SubHeader>Follow the steps below to create a new integration</PageTitle.SubHeader>
         </PageTitle>
@@ -92,8 +93,8 @@ export default function ComponentCreate(): JSX.Element {
 
   return (
     <PageContent>
+      <BackLink onClick={() => setPage('select-type')}>Back to integration types</BackLink>
       <PageTitle>
-        <PageTitle.BackButton onClick={() => setPage('select-type')} />
         <PageTitle.Header>Import your Integration</PageTitle.Header>
         <PageTitle.SubHeader>Follow the steps below to import your integration</PageTitle.SubHeader>
       </PageTitle>

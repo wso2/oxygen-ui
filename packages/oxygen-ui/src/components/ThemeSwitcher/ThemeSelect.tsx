@@ -84,9 +84,10 @@ export default function ThemeSelect({
         labelId={ labelId }
         value={ currentTheme }
         onChange={ handleChange }
-        // Keep label in sync with InputLabel so the outlined notch matches,
-        // even when the label is visually hidden.
-        label={ label }
+        // The outlined border leaves a gap (notch) for the label it is given, so it gets the label only
+        // when it shows. A hidden label would leave an empty gap in the border; labelId above still
+        // names the select for assistive technology.
+        label={ showLabel ? label : undefined }
       >
         { themes.map((themeOption) => (
           <MenuItem key={themeOption.key} value={themeOption.key}>

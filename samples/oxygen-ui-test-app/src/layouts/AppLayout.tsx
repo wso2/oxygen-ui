@@ -18,160 +18,87 @@
 
 import {
   AppShell,
-  Badge,
+  AppSwitcher,
+  Button,
   ColorSchemeToggle,
-  ComplexSelect,
-  Footer,
-  Divider,
-  Header,
-  IconButton,
-  Sidebar,
-  Tooltip,
-  UserMenu,
-  NotificationPanel,
-  formatRelativeTime,
   Dialog,
-  DialogTitle,
+  DialogActions,
   DialogContent,
   DialogContentText,
-  DialogActions,
-  Button,
-  useAppShell,
-  useNotifications,
+  DialogTitle,
+  Footer,
+  Header,
+  HeaderBreadcrumbs,
+  Sidebar,
+  UserMenu,
   version as OXYGEN_UI_VERSION,
-  Box
 } from '@wso2/oxygen-ui'
-import { useState, useEffect, type JSX, useCallback } from 'react'
+import { useState, type JSX } from 'react'
 import { useNavigate, useLocation, Outlet, Link as NavigateLink, useParams } from 'react-router'
-import Logo from '../components/Logo';
 import {
   BarChart3,
-  Bell,
+  Box as BoxIcon,
+  Bot,
   Building,
-  CircleDollarSign,
-  Database,
-  FolderOpen,
-  Globe,
-  HelpCircle,
-  Home,
-  Key,
+  Building2,
+  Cable,
+  ChartLine,
+  Cpu,
+  Blocks,
+  Group,
+  House,
+  Languages,
   Layers,
-  Lock,
-  Settings,
-  Shield,
-  UserCog,
-  Users,
-  User as UserIcon,
+  LayoutDashboard,
+  LayoutGrid,
   LogOut,
-  WSO2,
-} from '@wso2/oxygen-ui-icons-react';
-import { mockNotifications, mockOrganizations, mockProjects, mockUser } from '../mock-data';
-import type { Organization, Project } from '../mock-data/types';
+  Mail,
+  Palette,
+  Rocket,
+  ScrollText,
+  ServerCrash,
+  Settings,
+  Sparkles,
+  TriangleAlert,
+  User as UserIcon,
+  Users,
+  Workflow,
+} from '@wso2/oxygen-ui-icons-react'
+import Logo from '../components/Logo'
+import ThemeIconMenu from '../components/ThemeIconMenu'
+import { mockOrganizations, mockProjects, mockUser } from '../mock-data'
 
-// Notification button component - must be a child of AppShell to access context
-function NotificationButton({ unreadCount }: { unreadCount: number }) {
-  const { actions } = useAppShell();
-  
-  return (
-    <Tooltip title="Notifications">
-      <IconButton
-        onClick={actions.toggleNotificationPanel}
-        size="small"
-        sx={{ color: 'text.secondary' }}
-      >
-        <Badge
-          badgeContent={unreadCount}
-          color="error"
-          max={99}
-          invisible={unreadCount === 0}
-        >
-          <Bell size={20} />
-        </Badge>
-      </IconButton>
-    </Tooltip>
-  );
+/** The sidebar item a path belongs to. Items without a page of their own are only highlighted when clicked. */
+function activeItemFor(path: string): string {
+  const route = path.replace(/\/$/, '')
+  if (route.endsWith('/settings')) return 'settings'
+  if (/^\/o\/[^/]+$/.test(route)) return 'org-overview'
+  if (/^\/o\/[^/]+\/groups$/.test(route)) return 'org-groups'
+  if (/^\/o\/[^/]+\/connections$/.test(route)) return 'connections'
+  if (/^\/o\/[^/]+\/translations(\/[^/]+)?$/.test(route)) return 'translations'
+  if (route.endsWith('/analytics/logs')) return 'analytics-logs'
+  if (route.endsWith('/analytics')) return 'analytics-overview'
+  if (/^\/o\/[^/]+\/projects$/.test(route)) return 'projects'
+  if (/^\/o\/[^/]+\/projects\/[^/]+$/.test(route)) return 'overview'
+  if (/^\/o\/[^/]+\/applications(\/[^/]+)?$/.test(route)) return 'org-applications'
+  if (route.endsWith('/integrations')) return 'integrations'
+  // The integration editor and the create page belong to Integrations
+  if (route.includes('/components')) return 'integrations'
+  return 'org-overview'
 }
 
 export default function AppLayout(): JSX.Element {
-  const navigate = useNavigate();
-  const location = useLocation();
-  const { orgId, projectId } = useParams<{ orgId?: string; projectId?: string }>();
+  const navigate = useNavigate()
+  const location = useLocation()
+  const { orgId, id: projectId } = useParams<{ orgId?: string; id?: string }>()
+  const [confirmDialogOpen, setConfirmDialogOpen] = useState(false)
 
-  // Determine initial sidebar active item based on route
-  const getInitialActiveMenuItem = useCallback((): string => {
-    const path = location.pathname;
-    if (path.includes('/analytics')) return 'analytics';
-    if (path.includes('/projects/')) return 'projects';
-    if (path.includes('/projects')) return 'projects';
-    if (path.includes('/organizations')) return 'dashboard';
-    if (path.includes('/settings')) return 'settings';
-    return 'dashboard';
-  }, [location.pathname]);
-
-  // Notification state (separate concern)
-  const {
-    notifications,
-    actions: notifActions,
-    unreadCount,
-    unreadNotifications,
-  } = useNotifications({
-    initialNotifications: [...mockNotifications],
-  });
-
-  // App-specific state managed locally
-  const orgFromUrl = mockOrganizations.find((org) => org.orgId === orgId);
-  const [selectedOrg, setOrganization] = useState<Organization>(orgFromUrl || mockOrganizations[0]);
-  const projectFromUrl = mockProjects.find((project) => project.id === projectId);
-  const [selectedProject, setProject] = useState<Project>(projectFromUrl || mockProjects[0]);
-  const [confirmDialogOpen, setConfirmDialogOpen] = useState(false);
-
-  // Sync selected org with URL
-  useEffect(() => {
-    if (orgId) {
-      const org = mockOrganizations.find((o) => o.orgId === orgId);
-      if (org && org.id !== selectedOrg.id) {
-        setOrganization(org);
-      }
-    }
-  }, [orgId, selectedOrg.id]);
-
-  // Sync selected project with URL
-  useEffect(() => {
-    if (projectId) {
-      const project = mockProjects.find((p) => p.id === projectId);
-      if (project && project.id !== selectedProject.id) {
-        setProject(project);
-      }
-    }
-  }, [projectId, selectedProject.id]);
-
-  const [tabIndex, setTabIndex] = useState(0);
-  const [initialActiveItem, setInitialActiveItem] = useState<string>(getInitialActiveMenuItem());
-
-  // Update active menu item when route changes
-  useEffect(() => {
-    const activeItem = getInitialActiveMenuItem();
-    setInitialActiveItem(activeItem);
-  }, [getInitialActiveMenuItem, location.pathname]);
-
-  const alertNotifications = notifications.filter(
-    (n) => n.type === 'warning' || n.type === 'error'
-  );
-
-  const getFilteredNotifications = () => {
-    switch (tabIndex) {
-      case 1:
-        return unreadNotifications;
-      case 2:
-        return alertNotifications;
-      default:
-        return notifications;
-    }
-  };
-
-  // Check if current path matches /o/:orgId/projects/:id or any subpaths
-  const isProject = /^\/o\/[^/]+\/projects\/[^/]+/.test(location.pathname);
-  const isOrganization = /^\/o\/[^/]+/.test(location.pathname);
+  const organization = mockOrganizations.find((org) => org.orgId === orgId) ?? mockOrganizations[0]
+  const project = mockProjects.find((p) => p.id === projectId)
+  const inOrganization = Boolean(orgId)
+  const inProject = Boolean(orgId && project)
+  const projectPath = `/o/${organization.orgId}/projects/${project?.id}`
+  const settingsPath = `/o/${organization.orgId}/settings`
 
   return (
     <AppShell initialCollapsed={false} collapseOnSelectOnMobile={true}>
@@ -182,217 +109,237 @@ export default function AppLayout(): JSX.Element {
             <Header.BrandLogo><Logo /></Header.BrandLogo>
             <Header.BrandTitle>Console</Header.BrandTitle>
           </Header.Brand>
-          <Header.Switchers showDivider={false}>
-            {isOrganization && (
-              <ComplexSelect
-                value={selectedOrg?.id || ''}
-                onChange={(e) => {
-                  const org = mockOrganizations.find((o) => o.id === e.target.value);
-                  if (org) {
-                    setOrganization(org);
-                    // Navigate to the new organization, preserving the rest of the path
-                    const pathAfterOrgId = location.pathname.split(/\/o\/[^/]+/)[1] || '';
-                    navigate(`/o/${org.orgId}${pathAfterOrgId}`);
-                  }
-                }}
-                size="small"
-                sx={{ minWidth: 180 }}
-                renderValue={() => (
-                  <>
-                    <ComplexSelect.MenuItem.Icon>
-                      <Building />
-                    </ComplexSelect.MenuItem.Icon>
-                    <ComplexSelect.MenuItem.Text
-                      primary={selectedOrg?.name}
-                      secondary={selectedOrg?.description}
-                    />
-                  </>
-                )}
-                label="Organizations"
-              >
-                {mockOrganizations.map((org) => (
-                  <ComplexSelect.MenuItem key={org.id} value={org.id}>
-                    <ComplexSelect.MenuItem.Icon><Building /></ComplexSelect.MenuItem.Icon>
-                    <ComplexSelect.MenuItem.Text primary={org.name} secondary={org.description} />
-                  </ComplexSelect.MenuItem>
-                ))}
-              </ComplexSelect>
-            )}
-            {isProject && (
-              <ComplexSelect
-                value={selectedProject?.id || ''}
-                onChange={(e) => {
-                  const project = mockProjects.find((p) => p.id === e.target.value);
-                  if (project) {
-                    setProject(project);
-                    // Navigate to the new project, preserving the rest of the path
-                    const pathAfterProjectId = location.pathname.split(/\/projects\/[^/]+/)[1] || '';
-                    navigate(`/o/${selectedOrg?.orgId}/projects/${project.id}${pathAfterProjectId}`);
-                  }
-                }}
-                size="small"
-                sx={{ minWidth: 160 }}
-                renderValue={() => (
-                  <ComplexSelect.MenuItem.Text primary={selectedProject?.name} secondary={selectedProject?.description} />
-                )}
-                label="Projects"
-              >
-                {mockProjects.map((project) => (
-                  <ComplexSelect.MenuItem key={project.id} value={project.id}>
-                    <ComplexSelect.MenuItem.Text primary={project.name} secondary={project.description} />
-                  </ComplexSelect.MenuItem>
-                ))}
-              </ComplexSelect>
-            )}
-          </Header.Switchers>
+          {inOrganization && (
+            <Header.Switchers showDivider={false}>
+              <HeaderBreadcrumbs
+                levels={[
+                  {
+                    id: 'organization',
+                    label: 'Organization',
+                    icon: <Building2 />,
+                    items: mockOrganizations.map(({ orgId: id, name, description }) => ({ id, name, description })),
+                    selectedId: organization.orgId,
+                  },
+                  {
+                    id: 'project',
+                    label: 'Project',
+                    icon: <BoxIcon />,
+                    items: mockProjects.map(({ id, name }) => ({ id, name })),
+                    selectedId: project?.id ?? null,
+                  },
+                ]}
+                onSelect={(levelId, item) =>
+                  navigate(
+                    levelId === 'organization'
+                      ? `/o/${item.id}`
+                      : `/o/${organization.orgId}/projects/${item.id}`
+                  )
+                }
+                onNavigate={(levelId, item) =>
+                  navigate(
+                    levelId === 'organization'
+                      ? `/o/${organization.orgId}`
+                      : `/o/${organization.orgId}/projects/${item.id}`
+                  )
+                }
+              />
+            </Header.Switchers>
+          )}
           <Header.Spacer />
           <Header.Actions>
+            <AppSwitcher currentAppId="console">
+              <AppSwitcher.Trigger />
+              <AppSwitcher.Section aria-label="Manage" tone="manage" columns={2}>
+                <AppSwitcher.App id="home" name="Home" url={`/o/${organization.orgId}`} icon={<House size={16} />} />
+                <AppSwitcher.App
+                  id="organization-settings"
+                  name="Organization settings"
+                  url={settingsPath}
+                  icon={<Settings size={16} />}
+                />
+              </AppSwitcher.Section>
+              <AppSwitcher.Section label="Services">
+                <AppSwitcher.App id="console" name="Console" url="/" icon={<LayoutDashboard size={32} />} />
+                <AppSwitcher.App id="agents" name="Agent Management" url="https://example.com" icon={<Bot size={32} />} />
+                <AppSwitcher.App id="apis" name="API Management" url="https://example.com" icon={<Cpu size={32} />} />
+                <AppSwitcher.App
+                  id="integration"
+                  name="Integration"
+                  url="https://example.com"
+                  icon={<Blocks size={32} />}
+                />
+                <AppSwitcher.App id="analytics" name="Analytics" disabled icon={<ChartLine size={32} />} />
+              </AppSwitcher.Section>
+            </AppSwitcher>
+            <Button
+              variant="outlined"
+              color="gradient"
+              size="small"
+              startIcon={<Sparkles size={16} />}
+              onClick={() => console.log('AI Assistant clicked')}
+            >
+              AI Assistant
+            </Button>
+            <ThemeIconMenu />
             <ColorSchemeToggle />
-            <NotificationButton unreadCount={unreadCount ?? 0} />
-            <Divider
-              orientation="vertical"
-              flexItem
-              sx={{
-                mx: 2
-              }}
-            />
             <UserMenu>
               <UserMenu.Trigger name={mockUser.name} avatar={mockUser.avatar} />
-              <UserMenu.Header 
-                name={mockUser.name} 
-                email={mockUser.email} 
-                avatar={mockUser.avatar} 
+              <UserMenu.Header
+                name={mockUser.name}
+                email={mockUser.email}
+                avatar={mockUser.avatar}
                 role={mockUser.role}
               />
-              <UserMenu.Item
-                icon={<UserIcon />}
-                label="Profile"
-                onClick={() => console.log('Profile clicked')}
-              />
-              <UserMenu.Item
-                icon={<Settings />}
-                label="Settings"
-                onClick={() => console.log('Settings clicked')}
-              />
-              <UserMenu.Item
-                icon={<CircleDollarSign />}
-                label="Billing"
-                onClick={() => console.log('Billing clicked')}
-              />
+              <UserMenu.Item icon={<UserIcon />} label="Profile" onClick={() => console.log('Profile clicked')} />
+              <UserMenu.Item icon={<Settings />} label="Settings" onClick={() => navigate(settingsPath)} />
               <UserMenu.Divider />
-              <UserMenu.Logout
-                icon={<LogOut />}
-                onClick={() => setConfirmDialogOpen(true)}
-              />
+              <UserMenu.Logout icon={<LogOut />} onClick={() => setConfirmDialogOpen(true)} />
             </UserMenu>
           </Header.Actions>
         </Header>
       </AppShell.Navbar>
 
       <AppShell.Sidebar>
-        <Sidebar activeItem={initialActiveItem}>
+        <Sidebar activeItem={activeItemFor(location.pathname)}>
           <Sidebar.Nav>
-            {/* Global Navigation */}
-            {!isOrganization && (
+            {inProject && (
               <Sidebar.Category>
-                <Sidebar.Item id="dashboard" link={<NavigateLink to="/organizations" />}>
-                  <Sidebar.ItemIcon><Home /></Sidebar.ItemIcon>
-                  <Sidebar.ItemLabel>Organizations</Sidebar.ItemLabel>
+                <Sidebar.Item id="overview" link={<NavigateLink to={projectPath} />}>
+                  <Sidebar.ItemIcon><House /></Sidebar.ItemIcon>
+                  <Sidebar.ItemLabel>Overview</Sidebar.ItemLabel>
                 </Sidebar.Item>
-                <Sidebar.Item id="account">
-                  <Sidebar.ItemIcon><UserCog /></Sidebar.ItemIcon>
-                  <Sidebar.ItemLabel>Account</Sidebar.ItemLabel>
+                <Sidebar.Item id="deployment-pipeline">
+                  <Sidebar.ItemIcon><Rocket /></Sidebar.ItemIcon>
+                  <Sidebar.ItemLabel>Deployment</Sidebar.ItemLabel>
                 </Sidebar.Item>
-                <Sidebar.Item id="billing">
-                  <Sidebar.ItemIcon><CircleDollarSign /></Sidebar.ItemIcon>
-                  <Sidebar.ItemLabel>Billing</Sidebar.ItemLabel>
+                <Sidebar.Item id="integrations" link={<NavigateLink to={`${projectPath}/integrations`} />}>
+                  <Sidebar.ItemIcon><Cable /></Sidebar.ItemIcon>
+                  <Sidebar.ItemLabel>Integrations</Sidebar.ItemLabel>
                 </Sidebar.Item>
               </Sidebar.Category>
             )}
-
-            {isOrganization && (
-              <>
-                {/* Main Navigation */}
-                <Sidebar.Category>
-                  <Sidebar.Item id="dashboard" link={<NavigateLink to="/organizations" />}>
-                    <Sidebar.ItemIcon><Home /></Sidebar.ItemIcon>
-                    <Sidebar.ItemLabel>Organizations</Sidebar.ItemLabel>
+            {inProject && (
+              <Sidebar.Category>
+                <Sidebar.CategoryLabel>Identity setup</Sidebar.CategoryLabel>
+                <Sidebar.Item id="users">
+                  <Sidebar.ItemIcon><Users /></Sidebar.ItemIcon>
+                  <Sidebar.ItemLabel>Users</Sidebar.ItemLabel>
+                </Sidebar.Item>
+                <Sidebar.Item id="agents">
+                  <Sidebar.ItemIcon><Bot /></Sidebar.ItemIcon>
+                  <Sidebar.ItemLabel>Agents</Sidebar.ItemLabel>
+                </Sidebar.Item>
+                <Sidebar.Item id="groups">
+                  <Sidebar.ItemIcon><Group /></Sidebar.ItemIcon>
+                  <Sidebar.ItemLabel>Groups</Sidebar.ItemLabel>
+                </Sidebar.Item>
+                <Sidebar.Item id="organization-units">
+                  <Sidebar.ItemIcon><Building /></Sidebar.ItemIcon>
+                  <Sidebar.ItemLabel>Organization units</Sidebar.ItemLabel>
+                </Sidebar.Item>
+              </Sidebar.Category>
+            )}
+            {inProject && (
+              <Sidebar.Category>
+                <Sidebar.CategoryLabel>Sign-in experience</Sidebar.CategoryLabel>
+                <Sidebar.Item id="flows">
+                  <Sidebar.ItemIcon><Workflow /></Sidebar.ItemIcon>
+                  <Sidebar.ItemLabel>Flows</Sidebar.ItemLabel>
+                </Sidebar.Item>
+                <Sidebar.Item id="design">
+                  <Sidebar.ItemIcon><Palette /></Sidebar.ItemIcon>
+                  <Sidebar.ItemLabel>Design</Sidebar.ItemLabel>
+                </Sidebar.Item>
+                <Sidebar.Item id="notifications">
+                  <Sidebar.ItemIcon><Mail /></Sidebar.ItemIcon>
+                  <Sidebar.ItemLabel>Notifications</Sidebar.ItemLabel>
+                  <Sidebar.Item id="notifications-email">
+                    <Sidebar.ItemLabel>Email</Sidebar.ItemLabel>
                   </Sidebar.Item>
-                  <Sidebar.Item id="analytics" link={<NavigateLink to={`/o/${selectedOrg?.orgId}/analytics`} />}>
-                    <Sidebar.ItemIcon><BarChart3 /></Sidebar.ItemIcon>
-                    <Sidebar.ItemLabel>Analytics</Sidebar.ItemLabel>
+                  <Sidebar.Item id="notifications-sms">
+                    <Sidebar.ItemLabel>SMS</Sidebar.ItemLabel>
                   </Sidebar.Item>
-                </Sidebar.Category>
-
-                {/* Management */}
-                <Sidebar.Category>
-                  <Sidebar.CategoryLabel>Management</Sidebar.CategoryLabel>
-                  <Sidebar.Item id="users">
-                    <Sidebar.ItemIcon><Users /></Sidebar.ItemIcon>
-                    <Sidebar.ItemLabel>Users</Sidebar.ItemLabel>
-                    <Sidebar.ItemBadge>3</Sidebar.ItemBadge>
-                    <Sidebar.Item id="users-list">
-                      <Sidebar.ItemIcon><Users /></Sidebar.ItemIcon>
-                      <Sidebar.ItemLabel>All Users</Sidebar.ItemLabel>
-                    </Sidebar.Item>
-                    <Sidebar.Item id="users-roles">
-                      <Sidebar.ItemIcon><UserCog /></Sidebar.ItemIcon>
-                      <Sidebar.ItemLabel>Roles</Sidebar.ItemLabel>
-                    </Sidebar.Item>
-                    <Sidebar.Item id="users-permissions">
-                      <Sidebar.ItemIcon><Lock /></Sidebar.ItemIcon>
-                      <Sidebar.ItemLabel>Permissions</Sidebar.ItemLabel>
-                    </Sidebar.Item>
-                  </Sidebar.Item>
-                  <Sidebar.Item id="projects" link={<NavigateLink to={`/o/${selectedOrg?.orgId}/projects`} />}>
-                    <Sidebar.ItemIcon><FolderOpen /></Sidebar.ItemIcon>
-                    <Sidebar.ItemLabel>Projects</Sidebar.ItemLabel>
-                    <Sidebar.ItemBadge>5</Sidebar.ItemBadge>
-                  </Sidebar.Item>
-                  <Sidebar.Item id="integrations">
-                    <Sidebar.ItemIcon><Layers /></Sidebar.ItemIcon>
-                    <Sidebar.ItemLabel>Integrations</Sidebar.ItemLabel>
-                  </Sidebar.Item>
-                </Sidebar.Category>
-
-                {/* Infrastructure */}
-                <Sidebar.Category>
-                  <Sidebar.CategoryLabel>Infrastructure</Sidebar.CategoryLabel>
-                  <Sidebar.Item id="security">
-                    <Sidebar.ItemIcon><Shield /></Sidebar.ItemIcon>
-                    <Sidebar.ItemLabel>Security</Sidebar.ItemLabel>
-                    <Sidebar.Item id="security-overview">
-                      <Sidebar.ItemIcon><Shield /></Sidebar.ItemIcon>
-                      <Sidebar.ItemLabel>Overview</Sidebar.ItemLabel>
-                    </Sidebar.Item>
-                    <Sidebar.Item id="security-api-keys">
-                      <Sidebar.ItemIcon><Key /></Sidebar.ItemIcon>
-                      <Sidebar.ItemLabel>API Keys</Sidebar.ItemLabel>
-                    </Sidebar.Item>
-                  </Sidebar.Item>
-                  <Sidebar.Item id="databases">
-                    <Sidebar.ItemIcon><Database /></Sidebar.ItemIcon>
-                    <Sidebar.ItemLabel>Databases</Sidebar.ItemLabel>
-                  </Sidebar.Item>
-                  <Sidebar.Item id="domains">
-                    <Sidebar.ItemIcon><Globe /></Sidebar.ItemIcon>
-                    <Sidebar.ItemLabel>Domains</Sidebar.ItemLabel>
-                  </Sidebar.Item>
-                </Sidebar.Category>
-              </>
+                </Sidebar.Item>
+              </Sidebar.Category>
+            )}
+            {inOrganization && !inProject && (
+              <Sidebar.Category>
+                <Sidebar.Item id="org-overview" link={<NavigateLink to={`/o/${organization.orgId}`} />}>
+                  <Sidebar.ItemIcon><House /></Sidebar.ItemIcon>
+                  <Sidebar.ItemLabel>Home</Sidebar.ItemLabel>
+                </Sidebar.Item>
+                <Sidebar.Item id="projects" link={<NavigateLink to={`/o/${organization.orgId}/projects`} />}>
+                  <Sidebar.ItemIcon><BoxIcon /></Sidebar.ItemIcon>
+                  <Sidebar.ItemLabel>Projects</Sidebar.ItemLabel>
+                </Sidebar.Item>
+              </Sidebar.Category>
+            )}
+            {inOrganization && !inProject && (
+              <Sidebar.Category>
+                <Sidebar.CategoryLabel>Secure</Sidebar.CategoryLabel>
+                <Sidebar.Item id="org-applications" link={<NavigateLink to={`/o/${organization.orgId}/applications`} />}>
+                  <Sidebar.ItemIcon><LayoutGrid /></Sidebar.ItemIcon>
+                  <Sidebar.ItemLabel>Applications</Sidebar.ItemLabel>
+                </Sidebar.Item>
+              </Sidebar.Category>
+            )}
+            {inOrganization && !inProject && (
+              <Sidebar.Category>
+                <Sidebar.CategoryLabel>Insights</Sidebar.CategoryLabel>
+                <Sidebar.Item id="analytics-overview" link={<NavigateLink to={`/o/${organization.orgId}/analytics`} />}>
+                  <Sidebar.ItemIcon><BarChart3 /></Sidebar.ItemIcon>
+                  <Sidebar.ItemLabel>Analytics</Sidebar.ItemLabel>
+                </Sidebar.Item>
+                <Sidebar.Item id="analytics-logs" link={<NavigateLink to={`/o/${organization.orgId}/analytics/logs`} />}>
+                  <Sidebar.ItemIcon><ScrollText /></Sidebar.ItemIcon>
+                  <Sidebar.ItemLabel>Activity logs</Sidebar.ItemLabel>
+                </Sidebar.Item>
+              </Sidebar.Category>
+            )}
+            {inOrganization && !inProject && (
+              <Sidebar.Category>
+                <Sidebar.CategoryLabel>Identity setup</Sidebar.CategoryLabel>
+                <Sidebar.Item id="org-groups" link={<NavigateLink to={`/o/${organization.orgId}/groups`} />}>
+                  <Sidebar.ItemIcon><Group /></Sidebar.ItemIcon>
+                  <Sidebar.ItemLabel>Groups</Sidebar.ItemLabel>
+                </Sidebar.Item>
+              </Sidebar.Category>
+            )}
+            {inOrganization && !inProject && (
+              <Sidebar.Category>
+                <Sidebar.CategoryLabel>Sign-in experience</Sidebar.CategoryLabel>
+                <Sidebar.Item id="connections" link={<NavigateLink to={`/o/${organization.orgId}/connections`} />}>
+                  <Sidebar.ItemIcon><Layers /></Sidebar.ItemIcon>
+                  <Sidebar.ItemLabel>Connections</Sidebar.ItemLabel>
+                </Sidebar.Item>
+                <Sidebar.Item id="translations" link={<NavigateLink to={`/o/${organization.orgId}/translations`} />}>
+                  <Sidebar.ItemIcon><Languages /></Sidebar.ItemIcon>
+                  <Sidebar.ItemLabel>Translations</Sidebar.ItemLabel>
+                </Sidebar.Item>
+              </Sidebar.Category>
+            )}
+            {/* The sample's error pages, at the organization level. They open in their own full-page layout. */}
+            {inOrganization && !inProject && (
+              <Sidebar.Category>
+                <Sidebar.CategoryLabel>Error pages</Sidebar.CategoryLabel>
+                <Sidebar.Item id="sample-error-404" link={<NavigateLink to="/error?type=404" />}>
+                  <Sidebar.ItemIcon><TriangleAlert /></Sidebar.ItemIcon>
+                  <Sidebar.ItemLabel>404 error page</Sidebar.ItemLabel>
+                </Sidebar.Item>
+                <Sidebar.Item id="sample-error-500" link={<NavigateLink to="/error?type=500" />}>
+                  <Sidebar.ItemIcon><ServerCrash /></Sidebar.ItemIcon>
+                  <Sidebar.ItemLabel>500 error page</Sidebar.ItemLabel>
+                </Sidebar.Item>
+              </Sidebar.Category>
             )}
           </Sidebar.Nav>
 
-          {/* Settings Footer */}
+          {/* The header's menu button collapses and expands the sidebar */}
           <Sidebar.Footer>
             <Sidebar.Category>
-              <Sidebar.Item id="settings" link={<NavigateLink to="/settings" />}>
+              <Sidebar.Item id="settings" link={<NavigateLink to={settingsPath} />}>
                 <Sidebar.ItemIcon><Settings /></Sidebar.ItemIcon>
                 <Sidebar.ItemLabel>Settings</Sidebar.ItemLabel>
-              </Sidebar.Item>
-              <Sidebar.Item id="help">
-                <Sidebar.ItemIcon><HelpCircle /></Sidebar.ItemIcon>
-                <Sidebar.ItemLabel>Help & Support</Sidebar.ItemLabel>
               </Sidebar.Item>
             </Sidebar.Category>
           </Sidebar.Footer>
@@ -401,105 +348,41 @@ export default function AppLayout(): JSX.Element {
 
       <AppShell.Main>
         <Outlet />
-      </AppShell.Main>
 
-      <AppShell.Footer>
-        <Footer>
-          <Footer.Copyright>
-            © {new Date().getFullYear()} |  
-            <Box sx={{ verticalAlign: 'middle', mt: .2, mx: .5, display: 'inline-block' }}>
-              <WSO2 size={12} />
-            </Box>
-            WSO2 LLC.</Footer.Copyright>
-          <Footer.Divider />
-          <Footer.Version>oxygen-ui-v{OXYGEN_UI_VERSION}</Footer.Version>
-          <Footer.Link href="#terms">Terms & Conditions</Footer.Link>
-          <Footer.Link href="#privacy">Privacy Policy</Footer.Link>
-        </Footer>
-      </AppShell.Footer>
-
-      <AppShell.NotificationPanel>
-        <NotificationPanel>
-          <NotificationPanel.Header>
-            <NotificationPanel.HeaderIcon><Bell size={20} /></NotificationPanel.HeaderIcon>
-            <NotificationPanel.HeaderTitle>Notifications</NotificationPanel.HeaderTitle>
-            {unreadCount > 0 && <NotificationPanel.HeaderBadge>{unreadCount}</NotificationPanel.HeaderBadge>}
-            <NotificationPanel.HeaderClose />
-          </NotificationPanel.Header>
-          <NotificationPanel.Tabs
-            tabs={[
-              { label: 'All', count: notifications.length },
-              { label: 'Unread', count: unreadNotifications.length, color: 'primary' },
-              { label: 'Alerts', count: alertNotifications.length, color: 'warning' },
-            ]}
-            value={tabIndex}
-            onChange={setTabIndex}
-          />
-          {notifications.length > 0 && (
-            <NotificationPanel.Actions
-              hasUnread={unreadNotifications.length > 0}
-              onMarkAllRead={notifActions.markAllRead}
-              onClearAll={notifActions.clearAll}
-            />
-          )}
-          {getFilteredNotifications().length === 0 ? (
-            <NotificationPanel.EmptyState />
-          ) : (
-            <NotificationPanel.List>
-              {getFilteredNotifications().map((notification) => (
-                <NotificationPanel.Item
-                  key={notification.id}
-                  id={notification.id}
-                  type={notification.type ?? 'info'}
-                  read={notification.read}
-                  onMarkRead={notifActions.markRead}
-                  onDismiss={notifActions.dismiss}
-                >
-                  <NotificationPanel.ItemAvatar>{notification.avatar}</NotificationPanel.ItemAvatar>
-                  <NotificationPanel.ItemTitle>{notification.title}</NotificationPanel.ItemTitle>
-                  <NotificationPanel.ItemMessage>{notification.message}</NotificationPanel.ItemMessage>
-                  <NotificationPanel.ItemTimestamp>{formatRelativeTime(notification.timestamp)}</NotificationPanel.ItemTimestamp>
-                  {notification.actionLabel && (
-                    <NotificationPanel.ItemAction>{notification.actionLabel}</NotificationPanel.ItemAction>
-                  )}
-                </NotificationPanel.Item>
-              ))}
-            </NotificationPanel.List>
-          )}
-        </NotificationPanel>
-
-        {/* Confirm Dialog - managed locally */}
-        <Dialog
-          open={confirmDialogOpen}
-          onClose={() => setConfirmDialogOpen(false)}
-          maxWidth="sm"
-          fullWidth
-        >
-          <DialogTitle>Sign Out</DialogTitle>
+        <Dialog open={confirmDialogOpen} onClose={() => setConfirmDialogOpen(false)} maxWidth="sm" fullWidth>
+          <DialogTitle>Sign out</DialogTitle>
           <DialogContent>
-            <DialogContentText>
-              Are you sure you want to sign out of your account?
-            </DialogContentText>
+            <DialogContentText>Are you sure you want to sign out of your account?</DialogContentText>
           </DialogContent>
           <DialogActions>
-            <Button
-              variant="outlined"
-              onClick={() => setConfirmDialogOpen(false)}
-            >
+            <Button variant="outlined" onClick={() => setConfirmDialogOpen(false)}>
               Cancel
             </Button>
             <Button
               variant="contained"
               onClick={() => {
-                navigate('/login');
-                setConfirmDialogOpen(false);
+                setConfirmDialogOpen(false)
+                navigate('/login')
               }}
             >
-              Sign Out
+              Sign out
             </Button>
           </DialogActions>
         </Dialog>
-      </AppShell.NotificationPanel>
+      </AppShell.Main>
+
+      <AppShell.Footer>
+        {/* The plain footer's divider lines up with the one above the sidebar's Collapse toggle */}
+        <Footer variant="plain">
+          <Footer.Copyright>© {new Date().getFullYear()} Choreo Labs LLC.</Footer.Copyright>
+          <Footer.Version>Oxygen UI v{OXYGEN_UI_VERSION}</Footer.Version>
+          <Footer.Link href="#documentation">Documentation</Footer.Link>
+          <Footer.Link href="#support">Support</Footer.Link>
+          <Footer.Link href="#terms">Terms of Use</Footer.Link>
+          <Footer.Link href="#privacy">Privacy Policy</Footer.Link>
+          <Footer.Link href="#cookie-policy">Cookie Policy</Footer.Link>
+        </Footer>
+      </AppShell.Footer>
     </AppShell>
-  );
+  )
 }

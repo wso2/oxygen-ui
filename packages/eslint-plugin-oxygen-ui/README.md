@@ -99,4 +99,4 @@ Both rules support auto-fixing with `eslint --fix`.
 
 ## License
 
-Apache-2.0 © WSO2 LLC
+Apache-2.0 © Choreo Labs LLC

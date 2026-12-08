@@ -48,8 +48,9 @@ import {
   Lock,
   Inbox
 } from '@wso2/oxygen-ui-icons-react'
-import { useNavigate, useParams, Link as NavigateLink } from 'react-router'
+import { useNavigate, useParams } from 'react-router'
 import type { JSX } from 'react'
+import BackLink from '../components/BackLink'
 
 interface Component {
   id: string
@@ -294,15 +295,15 @@ export default function ComponentList(): JSX.Element {
   return (
     <PageContent>
       {/* Header */}
+      <BackLink to={`/o/${orgId}/projects/${id}`}>Back to project</BackLink>
       <PageTitle>
-        <PageTitle.BackButton component={<NavigateLink to={`/o/${orgId}/projects/${id}`} />} />
         <PageTitle.Header>Components</PageTitle.Header>
         <PageTitle.SubHeader>Manage authentication components for your project</PageTitle.SubHeader>
         <PageTitle.Actions>
           <Button variant="outlined" startIcon={<Download size={18} />}>
             Export
           </Button>
-          <Button variant="contained" startIcon={<Plus size={18} />} onClick={() => navigate(`/projects/${id}/components/new`)}>
+          <Button variant="contained" startIcon={<Plus size={18} />} onClick={() => navigate(`/o/${orgId}/projects/${id}/components/new`)}>
             New Component
           </Button>
         </PageTitle.Actions>
@@ -398,7 +399,7 @@ export default function ComponentList(): JSX.Element {
                           <Button
                             variant="contained"
                             startIcon={<Plus size={16} />}
-                            onClick={() => navigate(`/projects/${id}/components/new`)}
+                            onClick={() => navigate(`/o/${orgId}/projects/${id}/components/new`)}
                           >
                             Create Component
                           </Button>
@@ -414,7 +415,7 @@ export default function ComponentList(): JSX.Element {
                     variant="card"
                     hover
                     clickable
-                    onClick={() => navigate(`/projects/${id}/components/${component.id}`)}
+                    onClick={() => navigate(`/o/${orgId}/projects/${id}/components/${component.id}`)}
                   >
                     <ListingTable.Cell>
                       <ListingTable.CellIcon
@@ -466,7 +467,7 @@ export default function ComponentList(): JSX.Element {
       <Menu anchorEl={anchorEl} open={Boolean(anchorEl)} onClose={handleMenuClose}>
         <MenuItem
           onClick={() => {
-            navigate(`/projects/${id}/components/${selectedComponent}`)
+            navigate(`/o/${orgId}/projects/${id}/components/${selectedComponent}`)
             handleMenuClose()
           }}
         >
@@ -474,7 +475,7 @@ export default function ComponentList(): JSX.Element {
         </MenuItem>
         <MenuItem
           onClick={() => {
-            navigate(`/projects/${id}/components/${selectedComponent}/edit`)
+            navigate(`/o/${orgId}/projects/${id}/components/${selectedComponent}/edit`)
             handleMenuClose()
           }}
         >

@@ -1018,10 +1018,12 @@ const DefaultThemeConfig = {
     // Links without a `color` take the default text colour and turn orange on hover; links with a
     // palette `color` use the brand colour for it. The underline follows the `underline` prop, so
     // `none` never underlines; links default to underlining on hover.
+    // Links are primary coloured and underlined in the same colour, so they stand apart from the text
+    // around them. The underline goes on hover.
     MuiLink: {
       defaultProps: {
-        color: 'textPrimary',
-        underline: 'hover',
+        color: 'primary',
+        underline: 'always',
       },
       styleOverrides: {
         root: ({ theme }: { theme: OxygenTheme }) => ({
@@ -1040,6 +1042,16 @@ const DefaultThemeConfig = {
                 color: theme.vars.palette.Link?.[`${color}Color`],
               },
             })),
+            {
+              // MUI tints an always-on underline; here it is the link's own colour, and hover removes it
+              props: { underline: 'always' },
+              style: {
+                textDecorationColor: 'currentColor',
+                '&:hover': {
+                  textDecoration: 'none',
+                },
+              },
+            },
           ],
           '&.Mui-focusVisible, &:focus-visible': {
             outline: `2px solid ${BrandColors.cobalt}`,

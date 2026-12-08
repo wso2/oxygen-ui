@@ -187,6 +187,26 @@ describe('ThemeSwitcher', () => {
 
     expect(screen.getByRole('combobox', { name: 'Theme' })).toBeDefined();
   });
+
+  it('leaves no gap in the outline for a hidden label', () => {
+    const { container } = render(
+      <OxygenUIThemeProvider themes={[{ key: 'classic', label: 'Classic', theme: ClassicTheme }]}>
+        <ThemeSwitcher />
+      </OxygenUIThemeProvider>,
+    );
+
+    expect(container.querySelector('legend')?.textContent).not.toContain('Theme');
+  });
+
+  it('leaves a gap in the outline for a shown label', () => {
+    const { container } = render(
+      <OxygenUIThemeProvider themes={[{ key: 'classic', label: 'Classic', theme: ClassicTheme }]}>
+        <ThemeSwitcher showLabel />
+      </OxygenUIThemeProvider>,
+    );
+
+    expect(container.querySelector('legend')?.textContent).toBe('Theme');
+  });
 });
 
 describe('Form.ElementWrapper', () => {

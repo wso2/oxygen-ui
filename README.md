@@ -195,4 +195,4 @@ Licenses this source under the Apache License, Version 2.0 ([LICENSE](LICENSE)),
 
 ---
 
-(c) Copyright 2025 WSO2 LLC.
+(c) Copyright 2025 Choreo Labs LLC.
