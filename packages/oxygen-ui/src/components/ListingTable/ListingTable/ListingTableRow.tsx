@@ -18,7 +18,7 @@
 
 import { ReactElement } from 'react';
 import MuiTableRow, { TableRowProps as MuiTableRowProps } from '@mui/material/TableRow';
-import { styled, alpha } from '@mui/material/styles';
+import { styled } from '@mui/material/styles';
 import { ListingTableVariant } from '../shared/types';
 import type { OxygenTheme } from '../../../styles/OxygenThemeBase';
 
@@ -47,12 +47,8 @@ const StyledTableRow = styled(MuiTableRow, {
   const theme = muiTheme as OxygenTheme;
   const borderRadius = 8;
 
-  // The cells draw the card's outline. A theme can set its colour with the `ListingTable.rowBorderColor`
-  // palette token, as the High Contrast theme does; otherwise it is a light black line, and a stronger
-  // white one in dark mode. The dark colour is applied through the colour scheme, not
-  // `palette.mode`, which with CSS variables always reports the default scheme.
-  const themedBorder = (theme.vars?.palette as { ListingTable?: { rowBorderColor?: string } } | undefined)
-    ?.ListingTable?.rowBorderColor;
+  // The cells draw the card's outline, in the divider colour that outlined cards use, so card rows and cards
+  // match in every theme and colour scheme.
   const cellBorders = (borderColor: string) => ({
     '& .MuiTableCell-root': {
       borderTop: `1px solid ${borderColor}`,
@@ -90,12 +86,7 @@ const StyledTableRow = styled(MuiTableRow, {
             borderBottomRightRadius: borderRadius,
           },
         },
-        ...(themedBorder
-          ? cellBorders(themedBorder)
-          : {
-              ...cellBorders(alpha(theme.palette.common.black, 0.12)),
-              ...theme.applyStyles('dark', cellBorders(alpha(theme.palette.common.white, 0.3))),
-            }),
+        ...cellBorders((theme.vars || theme).palette.divider),
         '&:hover': {
           backgroundColor: (theme.vars || theme).palette.action.hover,
         },

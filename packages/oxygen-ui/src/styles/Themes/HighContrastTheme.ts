@@ -80,8 +80,6 @@ const HighContrastColorSchemes = {
         focusRing: Colors.black,
       },
       Breadcrumbs: { linkColor: Colors.grey900, linkHoverColor: Colors.ember, separatorColor: Colors.grey900 },
-      // Card-style table rows sit on the same white as the page, so their outline has to show
-      ListingTable: { rowBorderColor: Colors.grey700 },
       Link: {
         hoverColor: Colors.ember,
         primaryColor: Colors.ember,
@@ -130,7 +128,6 @@ const HighContrastColorSchemes = {
         focusRing: Colors.white,
       },
       Breadcrumbs: { linkColor: Colors.grey200, linkHoverColor: Colors.flare, separatorColor: Colors.grey300 },
-      ListingTable: { rowBorderColor: Colors.grey400 },
       Link: {
         hoverColor: Colors.flare,
         primaryColor: Colors.flare,

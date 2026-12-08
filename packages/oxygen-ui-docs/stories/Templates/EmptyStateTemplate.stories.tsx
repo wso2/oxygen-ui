@@ -1,5 +1,5 @@
 /**
- * Copyright (c) 2025, WSO2 LLC. (https://www.wso2.com).
+ * Copyright (c) 2026, WSO2 LLC. (https://www.wso2.com).
  *
  * WSO2 LLC. licenses this file to you under the Apache License,
  * Version 2.0 (the "License"); you may not use this file except
@@ -17,12 +17,8 @@
  */
 
 import { Meta, StoryObj } from '@storybook/react-vite';
-import {
-  Box,
-  Typography,
-  Button,
-  Stack,
-} from '@wso2/oxygen-ui';
+import { Button, Card, PageContent, PageTitle, Stack, StatusIllustration, Typography } from '@wso2/oxygen-ui';
+import { Plus } from '@wso2/oxygen-ui-icons-react';
 import React from 'react';
 
 const meta: Meta = {
@@ -30,15 +26,6 @@ const meta: Meta = {
   // Templates are full pages: one preview each, no docs page
   tags: ['!autodocs', 'dev'],
   parameters: {
-    a11y: {
-      // Known WCAG AA exception: the brand primary color (#FF7300) does not
-      // meet the 4.5:1 text-contrast requirement in the default themes.
-      // Tracked in https://github.com/wso2/oxygen-ui/issues/558 — remove
-      // this override once the palette decision lands.
-      options: {
-        rules: { 'color-contrast': { enabled: false } },
-      },
-    },
     layout: 'fullscreen',
   },
 };
@@ -47,53 +34,35 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
+/**
+ * A list page with nothing in it yet: the page title, then a card with the `no-records` illustration,
+ * what is missing and why it is useful, and the one action that fills it. The action is the primary
+ * button in the card, not in the page title, so there is one way to start.
+ */
 export const Default: Story = {
   name: 'Empty State',
   render: () => (
-    <Box
-      sx={{
-        minHeight: '100vh',
-        width: '100%',
-        display: 'flex',
-        flexDirection: 'column',
-      }}
-    >
-      {/* Header */}
-      <Box
-        sx={{
-          padding: 3,
-          borderBottom: '1px solid',
-          borderColor: 'divider',
-        }}
-      >
-        <Stack direction="row" sx={{ justifyContent: 'space-between', alignItems: 'center' }}>
-          <Typography variant="h4">Projects</Typography>
-          <Button variant="contained" color="primary">
-            New Project
-          </Button>
-        </Stack>
-      </Box>
+    <PageContent>
+      <PageTitle>
+        <PageTitle.Header>Groups</PageTitle.Header>
+        <PageTitle.SubHeader>Gather users so access is granted to them together.</PageTitle.SubHeader>
+      </PageTitle>
 
-      {/* Empty State */}
-      <Box
-        sx={{
-          flex: 1,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          padding: 4,
-        }}
-      >
-        <Stack spacing={3} sx={{ alignItems: 'center', maxWidth: 400, textAlign: 'center' }}>
-          <Typography variant="h5">No projects yet</Typography>
-          <Typography variant="body1" color="text.secondary">
-            Get started by creating your first project. Projects help you organize and manage your work effectively.
+      <Card variant="outlined" sx={{ mt: 4 }}>
+        <Stack spacing={2} sx={{ alignItems: 'center', textAlign: 'center', py: 8, px: 3 }}>
+          {/* The heading below says what is empty, so the illustration is decorative */}
+          <StatusIllustration status="no-records" width={360} decorative />
+          <Typography variant="h5" component="h2">
+            No groups yet
           </Typography>
-          <Button variant="contained" color="primary" size="large">
-            Create Your First Project
+          <Typography variant="body2" color="text.secondary" sx={{ maxWidth: 420 }}>
+            Create a group, add users to it, then give the group a role. Everyone in it gets the same access.
+          </Typography>
+          <Button variant="contained" startIcon={<Plus size={18} />}>
+            Add group
           </Button>
         </Stack>
-      </Box>
-    </Box>
+      </Card>
+    </PageContent>
   ),
 };

@@ -63,7 +63,7 @@ export default function Applications(): JSX.Element {
           <Button
             variant="contained"
             startIcon={<Plus size={18} />}
-            onClick={() => console.log('Add application clicked')}
+            onClick={() => navigate(`/o/${orgId}/applications/new`)}
           >
             Add application
           </Button>

@@ -25,6 +25,7 @@ import ProjectOverview from '../pages/ProjectOverview'
 import ComponentCreate from '../pages/ComponentCreate'
 import Applications from '../pages/Applications'
 import ApplicationDetails from '../pages/ApplicationDetails'
+import CreateApplication from '../pages/CreateApplication'
 import Integrations from '../pages/Integrations'
 import EmptyComponentList from '../pages/EmptyComponentList'
 import LogView from '../pages/LogView'
@@ -83,6 +84,11 @@ const appRoutes: AppRoute[] = [
     path: '/',
     // Lands on the first organization's overview
     element: <Navigate to="/o/default" replace />,
+  },
+  {
+    // A full-screen wizard, outside the console layout
+    path: '/o/:orgId/applications/new',
+    element: <CreateApplication />,
   },
   {
     element: <GateLayout />,
