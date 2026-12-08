@@ -18,7 +18,7 @@
 
 import { describe, it, expect } from 'vitest';
 import { createOxygenTheme } from './createOxygenTheme';
-import OxygenThemeBase from '../styles/OxygenThemeBase';
+import OxygenThemeBase, { type OxygenTheme } from '../styles/OxygenThemeBase';
 
 describe('createOxygenTheme', () => {
   it('keeps the base font variables when the typography is unchanged', () => {
@@ -63,5 +63,40 @@ describe('createOxygenTheme', () => {
 
     expect(child.font.body1).toBe('400 1rem/1.5 Parent');
     expect(child.font.body2).toBe('400 1rem/1.5 Child');
+  });
+});
+
+describe('createOxygenTheme palettes', () => {
+  const palette = (theme: OxygenTheme, scheme: 'light' | 'dark') =>
+    (theme.colorSchemes as Record<string, { palette: Record<string, any> }>)[scheme].palette;
+
+  it('works out the shades and channels of a colour from the new colour, not the base theme\'s', () => {
+    const theme = createOxygenTheme({ colorSchemes: { light: { palette: { primary: { main: '#00ff00' } } } } });
+
+    expect(palette(theme, 'light').primary.main).toBe('#00ff00');
+    expect(palette(theme, 'light').primary.mainChannel).toBe('0 255 0');
+    expect(palette(theme, 'light').primary.mainChannel).not.toBe(palette(OxygenThemeBase as OxygenTheme, 'light').primary.mainChannel);
+  });
+
+  it('works out MUI\'s component tints from the new colour', () => {
+    const base = createOxygenTheme({ colorSchemes: { dark: { palette: { primary: { main: '#ff0000' } } } } });
+    const child = createOxygenTheme({ colorSchemes: { dark: { palette: { primary: { main: '#0000ff' } } } } }, base);
+
+    expect(palette(child, 'dark').LinearProgress.primaryBg).not.toBe(palette(base, 'dark').LinearProgress.primaryBg);
+  });
+
+  it('keeps the base theme\'s colours that the config does not set', () => {
+    const base = createOxygenTheme({ colorSchemes: { light: { palette: { secondary: { main: '#123456' } } } } });
+    const child = createOxygenTheme({ colorSchemes: { light: { palette: { primary: { main: '#00ff00' } } } } }, base);
+
+    expect(palette(child, 'light').secondary.main).toBe('#123456');
+    expect(palette(child, 'light').secondary.mainChannel).toBe(palette(base, 'light').secondary.mainChannel);
+  });
+
+  it('keeps a theme\'s own keys under MUI\'s component keys', () => {
+    const base = createOxygenTheme({ colorSchemes: { light: { palette: { Button: { focusRing: '#abcdef' } } } } });
+    const child = createOxygenTheme({ colorSchemes: { light: { palette: { primary: { main: '#00ff00' } } } } }, base);
+
+    expect(palette(child, 'light').Button.focusRing).toBe('#abcdef');
   });
 });

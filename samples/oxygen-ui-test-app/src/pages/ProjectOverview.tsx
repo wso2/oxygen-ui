@@ -16,7 +16,7 @@
  * under the License.
  */
 
-import { Box, Button, Card, CardContent, Grid, Link, PageContent, Stack, Typography } from '@wso2/oxygen-ui'
+import { Box, Button, Card, CardContent, ColorSchemeSVG, Grid, Link, PageContent, Stack, Typography } from '@wso2/oxygen-ui'
 import {
   Apple,
   ArrowRight,
@@ -36,9 +36,6 @@ import {
 import type { JSX, ReactNode } from 'react'
 import { useNavigate, useParams } from 'react-router'
 import { mockProjects, mockUser } from '../mock-data'
-
-/** The illustration's line colour. The theme has no indigo, so the sample keeps its own. */
-const ILLUSTRATION_COLOR = '#5B5FE8'
 
 const SUPPORTED = [
   { label: 'CrewAI', icon: <Bot size={18} />, color: 'primary.main' },
@@ -131,7 +128,10 @@ function ShortcutCard({
   )
 }
 
-/** A padlock drawn in nested lines, with a person in its keyhole and scan marks either side. */
+/**
+ * A padlock drawn in nested lines, with a person in its keyhole and scan marks either side.
+ * ColorSchemeSVG maps `primary` and `accent` to the theme's colours, so it follows the chosen theme.
+ */
 function LockIllustration(): JSX.Element {
   const shackles = [0, 1, 2, 3, 4]
   const bodies = [0, 1, 2, 3, 4, 5, 6]
@@ -148,48 +148,43 @@ function LockIllustration(): JSX.Element {
     [312, 344],
   ]
   const scanMarks = Array.from({ length: 9 }, (_, i) => i)
+  const line = { fill: 'none', stroke: 'primary', strokeWidth: 2 }
 
   return (
-    <Box
-      component="svg"
+    <ColorSchemeSVG
       viewBox="0 0 360 440"
       aria-hidden
-      sx={{ width: '100%', maxWidth: 240, height: 'auto', color: ILLUSTRATION_COLOR, display: 'block' }}
+      sx={{ width: '100%', maxWidth: 240, height: 'auto', display: 'block' }}
     >
-      <g fill="none" stroke="currentColor" strokeWidth={2}>
-        {shackles.map((i) => {
-          const r = 78 - i * 9
-          return <path key={`s${i}`} d={`M ${180 - r} 172 V 120 A ${r} ${r} 0 0 1 ${180 + r} 120 V 172`} />
-        })}
-        {bodies.map((i) => (
-          <rect
-            key={`b${i}`}
-            x={14 + i * 12}
-            y={172 + i * 12}
-            width={332 - i * 24}
-            height={256 - i * 24}
-            rx={44 - i * 5}
-          />
-        ))}
-        <circle cx={180} cy={268} r={22} />
-        <circle cx={180} cy={268} r={12} />
-        <path d="M 130 360 V 344 A 50 50 0 0 1 230 344 V 360" />
-        <path d="M 148 360 V 348 A 32 32 0 0 1 212 348 V 360" />
-      </g>
-      <g fill="currentColor">
-        {dots.map(([cx, cy]) => (
-          <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r={3} />
-        ))}
-      </g>
-      <Box component="g" sx={{ stroke: (theme) => theme.vars?.palette.primary.main }} strokeWidth={2}>
-        {scanMarks.map((i) => (
-          <line key={`l${i}`} x1={14 + i * 7} x2={14 + i * 7} y1={326} y2={354} opacity={1 - i * 0.1} />
-        ))}
-        {scanMarks.map((i) => (
-          <line key={`r${i}`} x1={346 - i * 7} x2={346 - i * 7} y1={326} y2={354} opacity={1 - i * 0.1} />
-        ))}
-      </Box>
-    </Box>
+      {shackles.map((i) => {
+        const r = 78 - i * 9
+        return <path key={`s${i}`} {...line} d={`M ${180 - r} 172 V 120 A ${r} ${r} 0 0 1 ${180 + r} 120 V 172`} />
+      })}
+      {bodies.map((i) => (
+        <rect
+          key={`b${i}`}
+          {...line}
+          x={14 + i * 12}
+          y={172 + i * 12}
+          width={332 - i * 24}
+          height={256 - i * 24}
+          rx={44 - i * 5}
+        />
+      ))}
+      <circle {...line} cx={180} cy={268} r={22} />
+      <circle {...line} cx={180} cy={268} r={12} />
+      <path {...line} d="M 130 360 V 344 A 50 50 0 0 1 230 344 V 360" />
+      <path {...line} d="M 148 360 V 348 A 32 32 0 0 1 212 348 V 360" />
+      {dots.map(([cx, cy]) => (
+        <circle key={`${cx}-${cy}`} fill="primary" cx={cx} cy={cy} r={3} />
+      ))}
+      {scanMarks.map((i) => (
+        <line key={`l${i}`} stroke="accent" strokeWidth={2} x1={14 + i * 7} x2={14 + i * 7} y1={326} y2={354} opacity={1 - i * 0.1} />
+      ))}
+      {scanMarks.map((i) => (
+        <line key={`r${i}`} stroke="accent" strokeWidth={2} x1={346 - i * 7} x2={346 - i * 7} y1={326} y2={354} opacity={1 - i * 0.1} />
+      ))}
+    </ColorSchemeSVG>
   )
 }
 

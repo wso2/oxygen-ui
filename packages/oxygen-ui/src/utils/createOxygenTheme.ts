@@ -57,11 +57,85 @@ import { omitDerivedThemeValues, rememberExplicitThemeValues } from './omitDeriv
  * }, ClassicTheme);
  * ```
  */
+type Palette = Record<string, unknown>;
+type ColorSchemes = Record<string, { palette?: Palette } & Record<string, unknown>>;
+
+const isObject = (value: unknown): value is Record<string, unknown> =>
+  typeof value === 'object' && value !== null && !Array.isArray(value);
+
+/** The palette values MUI fills in itself for a colour scheme, such as the `Alert` and `Slider` tints. */
+const muiDerivedPalettes: Record<string, Palette> = {};
+const muiDerivedPalette = (scheme: string): Palette => {
+  if (!muiDerivedPalettes[scheme]) {
+    const built = extendTheme({ colorSchemes: { [scheme]: true } }).colorSchemes as ColorSchemes;
+    muiDerivedPalettes[scheme] = built[scheme]?.palette ?? {};
+  }
+  return muiDerivedPalettes[scheme];
+};
+
+/**
+ * Builds the palettes of `config` on top of the base theme's, so the values MUI works out from a
+ * palette's colours are worked out from the new colours.
+ *
+ * The base theme is already built, and extendTheme keeps values that are present. Merging a new
+ * colour over the base would keep the values worked out from the base colour: its light and dark
+ * shades, its colour channel (used in `rgba(var(--…-mainChannel) / 0.12)`), and MUI's component
+ * tints such as `Alert` and `Slider`. So, per colour scheme, the base palette loses the colours the
+ * config sets and the values MUI works out, and the config's colours are built over the rest.
+ * Colours the config does not set keep the base's values, and so do a theme's own sub-keys under
+ * MUI's component keys, such as the default theme's `Button.focusRing`.
+ */
+function buildColorSchemes(config: Record<string, unknown>, baseTheme: Theme): Record<string, unknown> {
+  const schemes = config.colorSchemes as ColorSchemes | undefined;
+  if (!isObject(schemes)) {
+    return config;
+  }
+  const baseSchemes = ((baseTheme as unknown as { colorSchemes?: ColorSchemes }).colorSchemes ?? {});
+  const input: ColorSchemes = {};
+
+  Object.entries(schemes).forEach(([name, scheme]) => {
+    if (!isObject(scheme)) {
+      return;
+    }
+    const configPalette: Palette = isObject(scheme.palette) ? scheme.palette : {};
+    const derived = muiDerivedPalette(name);
+    const kept: Palette = {};
+
+    Object.entries(baseSchemes[name]?.palette ?? {}).forEach(([key, value]) => {
+      const setByConfig = key in configPalette || (key.endsWith('Channel') && key.slice(0, -'Channel'.length) in configPalette);
+      if (setByConfig || typeof value === 'function') {
+        return;
+      }
+      const muiValue = derived[key];
+      if (/^[A-Z]/.test(key) && isObject(muiValue) && isObject(value)) {
+        // A component key such as `Alert`: MUI works its values out again; the theme's own stay
+        const own: Palette = {};
+        Object.keys(value).forEach((sub) => {
+          if (!(sub in muiValue)) {
+            own[sub] = value[sub];
+          }
+        });
+        if (Object.keys(own).length > 0) {
+          kept[key] = own;
+        }
+        return;
+      }
+      kept[key] = value;
+    });
+
+    input[name] = { ...scheme, palette: deepmerge(kept, configPalette) };
+  });
+
+  const cssVarPrefix = (baseTheme as unknown as { cssVarPrefix?: string }).cssVarPrefix ?? 'oxygen';
+  const { colorSchemes } = extendTheme({ cssVarPrefix, colorSchemes: input });
+  return { ...config, colorSchemes };
+}
+
 export function createOxygenTheme(
   config?: Partial<ThemeOptions> | Record<string, any>,
   baseTheme: Theme = OxygenThemeBase
 ): OxygenTheme {
-  const merged = deepmerge(omitDerivedThemeValues(baseTheme), config ?? {});
+  const merged = deepmerge(omitDerivedThemeValues(baseTheme), buildColorSchemes(config ?? {}, baseTheme));
   const theme = extendTheme(merged) as OxygenTheme;
   rememberExplicitThemeValues(theme, merged);
   return theme;

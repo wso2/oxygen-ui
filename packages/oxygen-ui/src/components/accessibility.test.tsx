@@ -49,6 +49,7 @@ import type { AppSwitcherFooterProps } from './AppSwitcher/AppSwitcherFooter';
 import NotificationPanel from './NotificationPanel/NotificationPanel';
 import { useNotificationPanel } from './NotificationPanel/context';
 import FullScreenWizard from './FullScreenWizard/FullScreenWizard';
+import { Sidebar } from './Sidebar';
 
 const renderWithTheme = (ui: React.ReactElement) =>
   render(<OxygenUIThemeProvider>{ui}</OxygenUIThemeProvider>);
@@ -1504,5 +1505,26 @@ describe('ContextSwitcher', () => {
     expect(screen.getByRole('listbox', {hidden: true})).toBeDefined();
     expect(screen.getByText('Choreo Labs')).toBeDefined();
     expect(screen.getByText('Invited organizations')).toBeDefined();
+  });
+});
+
+describe('Sidebar.Item', () => {
+  it('renders an item with a link as one link, without a button inside it', () => {
+    renderWithTheme(
+      <Sidebar activeItem="projects">
+        <Sidebar.Nav>
+          <Sidebar.Category>
+            <Sidebar.Item id="projects" link={<a href="/projects" />}>
+              <Sidebar.ItemLabel>Projects</Sidebar.ItemLabel>
+            </Sidebar.Item>
+          </Sidebar.Category>
+        </Sidebar.Nav>
+      </Sidebar>,
+    );
+
+    const link = screen.getByRole('link', { name: 'Projects' });
+    expect(link.getAttribute('href')).toBe('/projects');
+    expect(within(link).queryByRole('button')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Projects' })).toBeNull();
   });
 });

@@ -227,8 +227,9 @@ export default function LogView(): JSX.Element {
             </Box>
 
             <FormControl sx={{ minWidth: 150 }}>
-              <FormLabel>Level</FormLabel>
-              <Select value={levelFilter} onChange={(e) => setLevelFilter(e.target.value)}>
+              <FormLabel id="level-label">Level</FormLabel>
+              <Select
+                labelId="level-label" value={levelFilter} onChange={(e) => setLevelFilter(e.target.value)}>
                 <MenuItem value="all">All Levels</MenuItem>
                 <MenuItem value="success">Success</MenuItem>
                 <MenuItem value="info">Info</MenuItem>
@@ -238,8 +239,9 @@ export default function LogView(): JSX.Element {
             </FormControl>
 
             <FormControl sx={{ minWidth: 180 }}>
-              <FormLabel>Component</FormLabel>
-              <Select value={componentFilter} onChange={(e) => setComponentFilter(e.target.value)}>
+              <FormLabel id="component-label">Component</FormLabel>
+              <Select
+                labelId="component-label" value={componentFilter} onChange={(e) => setComponentFilter(e.target.value)}>
                 <MenuItem value="all">All Components</MenuItem>
                 <MenuItem value="Authentication">Authentication</MenuItem>
                 <MenuItem value="MFA">MFA</MenuItem>

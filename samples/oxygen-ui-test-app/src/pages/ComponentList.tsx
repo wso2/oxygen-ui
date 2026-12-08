@@ -314,8 +314,9 @@ export default function ComponentList(): JSX.Element {
         <CardContent>
           <Box sx={{ display: 'flex', gap: 2, flexWrap: 'wrap', alignItems: 'end' }}>
             <FormControl sx={{ minWidth: 200 }}>
-              <FormLabel>Type</FormLabel>
-              <Select value={filterType} onChange={(e) => setFilterType(e.target.value)}>
+              <FormLabel id="type-label">Type</FormLabel>
+              <Select
+                labelId="type-label" value={filterType} onChange={(e) => setFilterType(e.target.value)}>
                 <MenuItem value="all">All Types</MenuItem>
                 <MenuItem value="Authentication">Authentication</MenuItem>
                 <MenuItem value="Authorization">Authorization</MenuItem>
@@ -326,8 +327,9 @@ export default function ComponentList(): JSX.Element {
             </FormControl>
 
             <FormControl sx={{ minWidth: 200 }}>
-              <FormLabel>Status</FormLabel>
-              <Select value={filterStatus} onChange={(e) => setFilterStatus(e.target.value)}>
+              <FormLabel id="status-label">Status</FormLabel>
+              <Select
+                labelId="status-label" value={filterStatus} onChange={(e) => setFilterStatus(e.target.value)}>
                 <MenuItem value="all">All Status</MenuItem>
                 <MenuItem value="active">Active</MenuItem>
                 <MenuItem value="inactive">Inactive</MenuItem>
@@ -437,6 +439,7 @@ export default function ComponentList(): JSX.Element {
                       <ListingTable.RowActions visibility="hover">
                         <IconButton
                           size="small"
+                          aria-label={`Actions for ${component.name}`}
                           onClick={(e) => {
                             e.stopPropagation()
                             handleMenuOpen(e, component.id)

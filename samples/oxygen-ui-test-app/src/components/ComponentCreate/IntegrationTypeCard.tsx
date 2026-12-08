@@ -36,7 +36,7 @@ export default function IntegrationTypeCard({
   onClick,
 }: IntegrationTypeCardProps): JSX.Element {
   const Icon = icon;
-  return (
+  const card = (
     <Form.CardButton
       alignItems="center"
       onClick={onClick}
@@ -47,10 +47,9 @@ export default function IntegrationTypeCard({
           <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
             <Form.Subheader noWrap>{title}</Form.Subheader>
             {tooltipText && (
+              // A hint only: the tooltip is on the card, since a card button cannot hold another control
               <Form.DisappearingCardButtonContent>
-                <Tooltip title={tooltipText}>
-                  <CircleQuestionMark size={16} />
-                </Tooltip>
+                <CircleQuestionMark size={16} aria-hidden />
               </Form.DisappearingCardButtonContent>
             )}
           </Stack>
@@ -76,4 +75,6 @@ export default function IntegrationTypeCard({
       </Form.CardContent>
     </Form.CardButton>
   )
+
+  return tooltipText ? <Tooltip title={tooltipText}>{card}</Tooltip> : card
 }

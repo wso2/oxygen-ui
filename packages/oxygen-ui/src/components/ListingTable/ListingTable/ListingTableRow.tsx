@@ -46,7 +46,25 @@ const StyledTableRow = styled(MuiTableRow, {
 })<StyledTableRowProps>(({ theme: muiTheme, clickable, variant = 'table' }) => {
   const theme = muiTheme as OxygenTheme;
   const borderRadius = 8;
-  const isDarkMode = theme.palette.mode === 'dark';
+
+  // The cells draw the card's outline. A theme can set its colour with the `ListingTable.rowBorderColor`
+  // palette token, as the High Contrast theme does; otherwise it is a light black line, and a stronger
+  // white one in dark mode. The dark colour is applied through the colour scheme, not
+  // `palette.mode`, which with CSS variables always reports the default scheme.
+  const themedBorder = (theme.vars?.palette as { ListingTable?: { rowBorderColor?: string } } | undefined)
+    ?.ListingTable?.rowBorderColor;
+  const cellBorders = (borderColor: string) => ({
+    '& .MuiTableCell-root': {
+      borderTop: `1px solid ${borderColor}`,
+      borderBottom: `1px solid ${borderColor}`,
+      '&:first-of-type': {
+        borderLeft: `1px solid ${borderColor}`,
+      },
+      '&:last-of-type': {
+        borderRight: `1px solid ${borderColor}`,
+      },
+    },
+  });
 
   return {
     ...(clickable && {
@@ -54,36 +72,30 @@ const StyledTableRow = styled(MuiTableRow, {
     }),
     // Card variant specific styles
     ...(variant === 'card' && (() => {
-      // Border color - more visible in dark mode for better contrast
-      const borderColor = alpha(
-        isDarkMode ? theme.palette.common.white : theme.palette.common.black,
-        isDarkMode ? 0.3 : 0.12
-      );
-
       return {
         // Use acrylic background for glassmorphism effect, consistent with MuiCard/MuiPaper
         backgroundColor: theme.vars?.palette.background.acrylic ?? (theme.vars || theme).palette.background.paper,
         backdropFilter: theme.blur?.light,
         WebkitBackdropFilter: theme.blur?.light,
         borderRadius,
-        '& .MuiTableCell-root': {
+        // `& >` keeps this key apart from the cell borders' `& .MuiTableCell-root`, so the two merge
+        '& > .MuiTableCell-root': {
           backgroundColor: 'transparent',
-          // Apply top and bottom borders to all cells
-          borderTop: `1px solid ${borderColor}`,
-          borderBottom: `1px solid ${borderColor}`,
           '&:first-of-type': {
             borderTopLeftRadius: borderRadius,
             borderBottomLeftRadius: borderRadius,
-            // Left border on first cell
-            borderLeft: `1px solid ${borderColor}`,
           },
           '&:last-of-type': {
             borderTopRightRadius: borderRadius,
             borderBottomRightRadius: borderRadius,
-            // Right border on last cell
-            borderRight: `1px solid ${borderColor}`,
           },
         },
+        ...(themedBorder
+          ? cellBorders(themedBorder)
+          : {
+              ...cellBorders(alpha(theme.palette.common.black, 0.12)),
+              ...theme.applyStyles('dark', cellBorders(alpha(theme.palette.common.white, 0.3))),
+            }),
         '&:hover': {
           backgroundColor: (theme.vars || theme).palette.action.hover,
         },

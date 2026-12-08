@@ -16,7 +16,6 @@
  * under the License.
  */
 
-import { extendTheme } from '@mui/material/styles';
 import type { TypographyVariant, TypographyVariantsOptions } from '@mui/material/styles';
 import OxygenThemeBase, { gradientButtonVariants } from '../OxygenThemeBase';
 import { createOxygenTheme } from '../../utils/createOxygenTheme';
@@ -383,14 +382,6 @@ const DefaultThemeColorSchemes = {
   },
 };
 
-// OxygenThemeBase is an already-built theme, so overriding only `main` on top of it keeps the
-// base orange's derived values (light/dark shades, colour channels, Alert, LinearProgress, Slider...).
-// Building the palettes on their own first gives createOxygenTheme a complete set that replaces them.
-const { colorSchemes } = extendTheme({
-  cssVarPrefix: 'oxygen', // Same as OxygenThemeBase, so derived values reference --oxygen-* variables
-  colorSchemes: DefaultThemeColorSchemes,
-});
-
 /**
  * Default Theme - exported as `OxygenTheme`, and used by `OxygenUIThemeProvider` when no theme is passed.
  * The brand palette and the Sora typeface: Signal orange primary, Midnight Ink text and Blackout dark mode.
@@ -407,7 +398,9 @@ const { colorSchemes } = extendTheme({
  * ```
  */
 const DefaultThemeConfig = {
-  colorSchemes,
+  // createOxygenTheme builds these over the base palettes, so the shades and channels it works out
+  // come from these colours and not the base theme's
+  colorSchemes: DefaultThemeColorSchemes,
   typography: typographyVariants.reduce<TypographyVariantsOptions>(
     (typography, variant) => ({ ...typography, [variant]: { fontFamily } }),
     { fontFamily },

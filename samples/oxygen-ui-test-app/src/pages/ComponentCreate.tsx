@@ -16,7 +16,7 @@
  * under the License.
  */
 
-import { Button, Divider, Form, PageTitle, PageContent, Stack } from '@wso2/oxygen-ui'
+import { Divider, Form, PageTitle, PageContent, Stack, Typography } from '@wso2/oxygen-ui'
 import { useState, type JSX } from 'react'
 import { useParams } from 'react-router'
 import BackLink from '../components/BackLink'
@@ -79,10 +79,23 @@ export default function ComponentCreate(): JSX.Element {
                 description="Sample Integration 2"
                 icon={<WSO2 />}
               />
+              {/* The card is the control, so its label is text: a button inside it would be a second control */}
               <Form.CardButton alignItems="center" sx={{ width: 280 }}>
-                <Button variant="text" size="small" endIcon={<ExternalLinkIcon size={16} />}>
-                  View more samples..
-                </Button>
+                <Typography
+                  component="span"
+                  variant="button"
+                  // Orange text on a light surface uses the darker shade, as the theme's links do
+                  sx={(theme) => ({
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: 0.5,
+                    color: theme.vars?.palette.primary.main,
+                    ...theme.applyStyles('light', { color: theme.vars?.palette.primary.dark }),
+                  })}
+                >
+                  View more samples
+                  <ExternalLinkIcon size={16} aria-hidden />
+                </Typography>
               </Form.CardButton>
             </SampleIntegrationsSection>
           </Stack>

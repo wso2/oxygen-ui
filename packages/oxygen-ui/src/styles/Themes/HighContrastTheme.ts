@@ -16,193 +16,238 @@
  * under the License.
  */
 
-import OxygenThemeBase from '../OxygenThemeBase';
+import DefaultTheme from './DefaultTheme';
 import { createOxygenTheme } from '../../utils/createOxygenTheme';
 import type { OxygenTheme } from '../OxygenThemeBase';
 
 /**
- * High Contrast Theme - Maximum accessibility with high contrast colors
- * Features: Pure black/white backgrounds, bold borders, enhanced visibility
- * Designed for users with visual impairments or low vision
+ * Colours of the High Contrast theme. Every text colour is at least 7:1 on its surface (WCAG AAA),
+ * and borders are at least 3:1. The brand orange stays, in the shades that reach those ratios:
+ * Ember (8.7:1) on white and Flare (7.5:1) on black.
  */
-const HighContrastThemeConfig = {
-  colorSchemes: {
-    light: {
-      palette: {
-        primary: {
-          main: '#0000FF',
-          light: '#4040FF',
-          dark: '#0000CC',
-          contrastText: '#FFFFFF',
-        },
-        secondary: {
-          main: '#FFD700',
-          light: '#FFED4E',
-          dark: '#CCB000',
-          contrastText: '#000000',
-        },
-        background: {
-          default: '#FFFFFF',
-          paper: '#FFFFFF',
-        },
-        text: {
-          primary: '#000000',
-          secondary: '#000000',
-        },
-        divider: '#000000',
-        error: {
-          main: '#CC0000',
-          contrastText: '#FFFFFF',
-        },
-        warning: {
-          main: '#FF6600',
-          contrastText: '#000000',
-        },
-        info: {
-          main: '#0066CC',
-          contrastText: '#FFFFFF',
-        },
-        success: {
-          main: '#008000',
-          contrastText: '#FFFFFF',
-        },
+const Colors = {
+  black: '#000000',
+  white: '#FFFFFF',
+  // Orange: Ember for light surfaces, Flare for dark ones
+  ember: '#8F2400',
+  emberDark: '#6B1B00',
+  flare: '#FF6E33',
+  flareLight: '#FF8F66',
+  signal: '#FF4600',
+  midnightInk: '#0B1633',
+  void: '#07080C',
+  // Greys: 10.9:1 and 7:1 on white; 15.9:1, 11.2:1 and 8.6:1 on black
+  grey900: '#3D3D3D',
+  grey700: '#595959',
+  grey200: '#E0E0E0',
+  grey300: '#BDBDBD',
+  grey400: '#A6A6A6',
+  grey800: '#333333',
+  // Status colours at 7:1 or more on their surface
+  successLight: '#166534',
+  errorLight: '#8C1D18',
+  warningLight: '#6B4600',
+  successDark: '#4ADE80',
+  errorDark: '#FF7A7F',
+  warningDark: '#FCD34D',
+};
+
+const HighContrastColorSchemes = {
+  light: {
+    palette: {
+      primary: { main: Colors.ember, dark: Colors.emberDark, contrastText: Colors.white },
+      secondary: { main: Colors.midnightInk, contrastText: Colors.white },
+      accent: { main: Colors.ember, light: Colors.ember, dark: Colors.emberDark, contrastText: Colors.white },
+      // Solid surfaces: no see-through panels, so text keeps its contrast whatever is behind it
+      background: { default: Colors.white, paper: Colors.white, acrylic: Colors.white },
+      text: { primary: Colors.black, secondary: Colors.grey900 },
+      divider: Colors.grey700,
+      // MUI's default for icons and unselected toggles is a 4.6:1 grey
+      action: { active: Colors.grey900 },
+      info: { main: Colors.midnightInk, contrastText: Colors.white },
+      success: { main: Colors.successLight, contrastText: Colors.white },
+      warning: { main: Colors.warningLight, contrastText: Colors.white },
+      error: { main: Colors.errorLight, contrastText: Colors.white },
+      Avatar: { defaultBg: Colors.grey200 },
+      Button: {
+        outlinedColor: Colors.ember,
+        textHoverColor: Colors.emberDark,
+        containedSecondaryHoverBg: Colors.void,
+        containedSecondaryHoverColor: Colors.white,
+        containedSecondaryActiveColor: Colors.white,
+        disabledBg: Colors.grey200,
+        disabledColor: Colors.grey700,
+        focusRing: Colors.black,
       },
-    },
-    dark: {
-      palette: {
-        primary: {
-          main: '#00FFFF',
-          light: '#66FFFF',
-          dark: '#00CCCC',
-          contrastText: '#000000',
-        },
-        secondary: {
-          main: '#FFFF00',
-          light: '#FFFF66',
-          dark: '#CCCC00',
-          contrastText: '#000000',
-        },
-        background: {
-          default: '#000000',
-          paper: '#000000',
-        },
-        text: {
-          primary: '#FFFFFF',
-          secondary: '#FFFFFF',
-        },
-        divider: '#FFFFFF',
-        error: {
-          main: '#FF0000',
-          contrastText: '#FFFFFF',
-        },
-        warning: {
-          main: '#FF9900',
-          contrastText: '#000000',
-        },
-        info: {
-          main: '#00BFFF',
-          contrastText: '#000000',
-        },
-        success: {
-          main: '#00FF00',
-          contrastText: '#000000',
-        },
+      Breadcrumbs: { linkColor: Colors.grey900, linkHoverColor: Colors.ember, separatorColor: Colors.grey900 },
+      // Card-style table rows sit on the same white as the page, so their outline has to show
+      ListingTable: { rowBorderColor: Colors.grey700 },
+      Link: {
+        hoverColor: Colors.ember,
+        primaryColor: Colors.ember,
+        secondaryColor: Colors.midnightInk,
+        successColor: Colors.successLight,
+        errorColor: Colors.errorLight,
+        warningColor: Colors.warningLight,
+        infoColor: Colors.midnightInk,
+      },
+      Alert: {
+        infoColor: Colors.black,
+        infoIconColor: Colors.black,
+        infoStandardBg: Colors.white,
+        successColor: Colors.successLight,
+        successStandardBg: Colors.white,
+        warningColor: Colors.warningLight,
+        warningStandardBg: Colors.white,
+        warningFilledColor: Colors.white,
+        errorColor: Colors.errorLight,
+        errorStandardBg: Colors.white,
       },
     },
   },
-  components: {
-    MuiButton: {
-      styleOverrides: {
-        root: {
-          borderRadius: 0,
-          textTransform: 'none',
-          fontWeight: 700,
-          border: '3px solid',
-          '&:hover': {
-            borderWidth: '3px',
-          },
-        },
-        contained: ({ theme }: { theme: OxygenTheme }) => ({
-          borderColor: theme.vars!.palette.primary.main,
-        }),
-        outlined: ({ theme }: { theme: OxygenTheme }) => ({
-          borderWidth: '3px',
-          borderColor: theme.vars!.palette.primary.main,
-          '&:hover': {
-            borderWidth: '3px',
-            backgroundColor: theme.vars!.palette.action.hover,
-          },
-        }),
+  dark: {
+    palette: {
+      primary: { main: Colors.flare, dark: Colors.signal, contrastText: Colors.black },
+      secondary: { main: Colors.white, contrastText: Colors.black },
+      accent: { main: Colors.flare, light: Colors.flareLight, dark: Colors.signal, contrastText: Colors.black },
+      background: { default: Colors.black, paper: Colors.black, acrylic: Colors.black },
+      text: { primary: Colors.white, secondary: Colors.grey200 },
+      divider: Colors.grey400,
+      action: { active: Colors.grey200 },
+      info: { main: Colors.white, contrastText: Colors.black },
+      success: { main: Colors.successDark, contrastText: Colors.black },
+      warning: { main: Colors.warningDark, contrastText: Colors.black },
+      error: { main: Colors.errorDark, contrastText: Colors.black },
+      Avatar: { defaultBg: Colors.grey800 },
+      Button: {
+        outlinedColor: Colors.flare,
+        textHoverColor: Colors.flareLight,
+        containedSecondaryHoverBg: Colors.grey200,
+        containedSecondaryHoverColor: Colors.black,
+        containedSecondaryActiveColor: Colors.black,
+        disabledBg: Colors.grey800,
+        disabledColor: Colors.grey300,
+        focusRing: Colors.white,
       },
-      variants: [
-        // MUI v9 no longer applies combined keys such as `containedPrimary`, so each variant and colour pair
-        // is matched here.
-        {
-          props: { variant: 'contained', color: 'primary' },
-          style: ({ theme }: { theme: OxygenTheme }) => ({
-            backgroundColor: theme.vars!.palette.primary.main,
-            color: theme.vars!.palette.primary.contrastText,
-            borderColor: theme.vars!.palette.primary.main,
-            '&:hover': {
-              backgroundColor: theme.vars!.palette.primary.dark,
-              borderColor: theme.vars!.palette.primary.dark,
-            },
-          }),
-        },
-      ],
-    },
-    MuiCard: {
-      styleOverrides: {
-        root: {
-          border: '3px solid',
-          borderRadius: 0,
-        },
+      Breadcrumbs: { linkColor: Colors.grey200, linkHoverColor: Colors.flare, separatorColor: Colors.grey300 },
+      ListingTable: { rowBorderColor: Colors.grey400 },
+      Link: {
+        hoverColor: Colors.flare,
+        primaryColor: Colors.flare,
+        secondaryColor: Colors.white,
+        successColor: Colors.successDark,
+        errorColor: Colors.errorDark,
+        warningColor: Colors.warningDark,
+        infoColor: Colors.white,
       },
-    },
-    MuiPaper: {
-      styleOverrides: {
-        root: ({ theme }: { theme: OxygenTheme }) => ({
-          border: `3px solid ${theme.vars!.palette.divider}`,
-          borderRadius: 0,
-        }),
-        outlined: {
-          borderWidth: '3px',
-        },
-      },
-    },
-    MuiTextField: {
-      styleOverrides: {
-        root: {
-          '& .MuiOutlinedInput-root': {
-            '& fieldset': {
-              borderWidth: '3px',
-            },
-            '&:hover fieldset': {
-              borderWidth: '3px',
-            },
-            '&.Mui-focused fieldset': {
-              borderWidth: '3px',
-            },
-          },
-        },
-      },
-    },
-    MuiLink: {
-      styleOverrides: {
-        root: {
-          textDecoration: 'underline',
-          textDecorationThickness: '2px',
-          textUnderlineOffset: '4px',
-          fontWeight: 700,
-        },
+      Alert: {
+        infoColor: Colors.white,
+        infoIconColor: Colors.white,
+        infoStandardBg: Colors.black,
+        infoFilledBg: Colors.white,
+        infoFilledColor: Colors.black,
+        successColor: Colors.successDark,
+        successStandardBg: Colors.black,
+        successFilledBg: Colors.successDark,
+        successFilledColor: Colors.black,
+        warningColor: Colors.warningDark,
+        warningStandardBg: Colors.black,
+        warningFilledBg: Colors.warningDark,
+        warningFilledColor: Colors.black,
+        errorColor: Colors.errorDark,
+        errorStandardBg: Colors.black,
+        errorFilledBg: Colors.errorDark,
+        errorFilledColor: Colors.black,
       },
     },
   },
 };
 
-// Add custom gradient property
-const HighContrastTheme = createOxygenTheme(HighContrastThemeConfig, OxygenThemeBase);
+type StyleOverride = (props: { theme: OxygenTheme }) => Record<string, unknown> & { variants?: unknown[] };
+// The default theme's own overrides, so this theme can add to them instead of replacing them
+const defaultOverride = (component: string, slot: string): StyleOverride =>
+  ((DefaultTheme.components as Record<string, { styleOverrides?: Record<string, unknown> }> | undefined)?.[component]
+    ?.styleOverrides?.[slot] as StyleOverride | undefined) ??
+  (() => ({}));
+const defaultLinkRoot = defaultOverride('MuiLink', 'root');
 
+// Letter and icon avatars on the primary tint. The default theme colours the letter orange, which is
+// under 7:1 on the tint in dark mode, so the letter here is the text colour.
+const tintedAvatar = ({ theme }: { theme: OxygenTheme }) => ({
+  backgroundColor: `color-mix(in srgb, ${theme.vars.palette.primary.main} 12%, transparent)`,
+  color: theme.vars.palette.text.primary,
+});
+const defaultButtonRoot = defaultOverride('MuiButton', 'root');
+
+/**
+ * High Contrast Theme - the default theme, made for accessibility. It keeps the default theme's type,
+ * shapes and components, and changes what helps people with low vision or colour blindness:
+ * - text at 7:1 or more and borders at 3:1 or more (WCAG AAA), on solid white or black surfaces
+ * - links underlined at all times, a little thicker, so they never depend on colour alone
+ * - black or white focus rings on buttons
+ * - no movement on hover or press
+ *
+ * Usage:
+ * ```tsx
+ * import { OxygenUIThemeProvider, HighContrastTheme } from '@wso2/oxygen-ui';
+ *
+ * <OxygenUIThemeProvider theme={HighContrastTheme}>
+ *   <App />
+ * </OxygenUIThemeProvider>
+ * ```
+ */
+const HighContrastThemeConfig = {
+  colorSchemes: HighContrastColorSchemes,
+  components: {
+    MuiLink: {
+      styleOverrides: {
+        root: (props: { theme: OxygenTheme }) => {
+          const base = defaultLinkRoot(props);
+          return {
+            ...base,
+            textDecorationThickness: '2px',
+            textUnderlineOffset: '3px',
+            variants: [
+              ...(base.variants ?? []),
+              // The default theme removes the underline on hover; here it stays, so the link is
+              // still marked as one without its colour
+              {
+                props: { underline: 'always' },
+                style: { '&:hover': { textDecoration: 'underline' } },
+              },
+            ],
+          };
+        },
+      },
+    },
+    MuiPageTitle: {
+      styleOverrides: {
+        avatar: tintedAvatar,
+      },
+    },
+    MuiUserMenu: {
+      styleOverrides: {
+        avatar: tintedAvatar,
+        headerAvatar: tintedAvatar,
+      },
+    },
+    MuiButton: {
+      styleOverrides: {
+        root: (props: { theme: OxygenTheme }) => ({
+          ...defaultButtonRoot(props),
+          // No lift on hover or press: movement can distract, and the colour change already shows the state
+          '&&, &&:hover, &&:active': {
+            transform: 'none',
+          },
+        }),
+      },
+    },
+  },
+};
+
+const HighContrastTheme = createOxygenTheme(HighContrastThemeConfig, DefaultTheme);
+
+// No gradients: a flat colour keeps the contrast the same across the whole surface
 Object.assign(HighContrastTheme, {
   gradient: {
     primary: 'none',
