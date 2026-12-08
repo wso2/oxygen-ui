@@ -17,7 +17,7 @@
  */
 
 import React from 'react';
-import type { Meta, StoryObj } from '@storybook/react-webpack5';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
     OxygenUIThemeProvider,
     useThemeContent,
@@ -30,7 +30,9 @@ import {
     CardContent,
     Avatar,
     Chip,
-    extendTheme
+    extendTheme,
+    Alert,
+    AlertTitle
 } from '@wso2/oxygen-ui';
 import { Smartphone, Settings, Plus } from '@wso2/oxygen-ui-icons-react';
 
@@ -161,19 +163,21 @@ type Story = StoryObj;
 
 export const RequiredSetup: Story = {
   render: () => (
-    <Paper elevation={3} sx={{ p: 3, maxWidth: 500, bgcolor: 'warning.light' }}>
+    // The themed warning Alert stays readable in both colour schemes
+    <Alert severity="warning" sx={{ maxWidth: 500 }}>
+      <AlertTitle>Setup Required</AlertTitle>
       <Stack spacing={2}>
-        <Typography variant="h6" sx={{ color: 'common.black' }}>
-          ⚠️ Setup Required
-        </Typography>
         <Typography variant="body2">
           <strong>useThemeContent</strong> must be used within <code>OxygenUIThemeProvider</code> with multiple themes configured.
         </Typography>
-        <Typography variant="body2" component="pre" tabIndex={0} sx={{ 
-          bgcolor: 'background.paper', 
-          p: 2, 
+        <Typography variant="body2" component="pre" tabIndex={0} sx={{
+          bgcolor: 'background.paper',
+          color: 'text.primary',
+          p: 2,
+          m: 0,
           borderRadius: 1,
           overflow: 'auto',
+          fontFamily: 'monospace',
           fontSize: '0.75rem'
         }}>
 {`import { OxygenUIThemeProvider, useThemeContent } from "@wso2/oxygen-ui";
@@ -197,7 +201,7 @@ function MyComponent() {
 </OxygenUIThemeProvider>`}
         </Typography>
       </Stack>
-    </Paper>
+    </Alert>
   ),
 };
 

@@ -17,7 +17,7 @@
  */
 
 import { Description, Primary, Subtitle, Title } from '@storybook/addon-docs/blocks';
-import type { Meta, StoryObj } from '@storybook/react-webpack5';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Stack, Typography, CodeBlock, Box, Divider } from '@wso2/oxygen-ui';
 import React from 'react';
 import CenterContentLayout from '../../layouts/CenterContentLayout';
@@ -27,6 +27,7 @@ import CenterContentLayout from '../../layouts/CenterContentLayout';
  */
 const meta: Meta = {
   title: 'Guides/Browser Tab Title',
+  tags: ['dev'],
   parameters: {
     layout: 'centered',
     docs: {

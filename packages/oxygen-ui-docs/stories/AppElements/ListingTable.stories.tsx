@@ -16,7 +16,7 @@
  * under the License.
  */
 
-import type { Meta, StoryObj } from '@storybook/react-webpack5';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
   ListingTable,
   DataGrid,
@@ -581,6 +581,7 @@ export const ProductionExample: Story = {
                     indeterminate={selected.length > 0 && selected.length < platformComponents.length}
                     checked={platformComponents.length > 0 && selected.length === platformComponents.length}
                     onChange={handleSelectAll}
+                    slotProps={{ input: { 'aria-label': 'Select all components' } }}
                   />
                 </ListingTable.Cell>
                 <ListingTable.Cell>
@@ -612,7 +613,11 @@ export const ProductionExample: Story = {
                     variant={args.variant}
                   >
                     <ListingTable.Cell padding="checkbox">
-                      <Checkbox color="primary" checked={isItemSelected} />
+                      <Checkbox
+                        color="primary"
+                        checked={isItemSelected}
+                        slotProps={{ input: { 'aria-label': `Select ${component.name}` } }}
+                      />
                     </ListingTable.Cell>
                     <ListingTable.Cell>
                       <ListingTable.CellIcon
@@ -1872,6 +1877,7 @@ export const Selection: Story = {
                   indeterminate={selected.length > 0 && selected.length < platformComponents.length}
                   checked={platformComponents.length > 0 && selected.length === platformComponents.length}
                   onChange={handleSelectAllClick}
+                  slotProps={{ input: { 'aria-label': 'Select all components' } }}
                 />
               </ListingTable.Cell>
               <ListingTable.Cell>Name</ListingTable.Cell>
@@ -1889,14 +1895,16 @@ export const Selection: Story = {
                   key={component.id}
                   hover
                   onClick={() => handleClick(component.id)}
-                  role="checkbox"
-                  aria-checked={isItemSelected}
                   selected={isItemSelected}
                   clickable
                   variant={args.variant}
                 >
                   <ListingTable.Cell padding="checkbox">
-                    <Checkbox color="primary" checked={isItemSelected} />
+                    <Checkbox
+                      color="primary"
+                      checked={isItemSelected}
+                      slotProps={{ input: { 'aria-label': `Select ${component.name}` } }}
+                    />
                   </ListingTable.Cell>
                   <ListingTable.Cell>
                     <ListingTable.CellIcon icon={getComponentIcon(component.type)} primary={component.name} />
@@ -2443,6 +2451,7 @@ export const ProviderFullFeatured: Story = {
                     indeterminate={selected.length > 0 && selected.length < platformComponents.length}
                     checked={platformComponents.length > 0 && selected.length === platformComponents.length}
                     onChange={handleSelectAll}
+                    slotProps={{ input: { 'aria-label': 'Select all components' } }}
                   />
                 </ListingTable.Cell>
                 <ListingTable.Cell>
@@ -2473,7 +2482,11 @@ export const ProviderFullFeatured: Story = {
                     clickable
                   >
                     <ListingTable.Cell padding="checkbox">
-                      <Checkbox color="primary" checked={isItemSelected} />
+                      <Checkbox
+                        color="primary"
+                        checked={isItemSelected}
+                        slotProps={{ input: { 'aria-label': `Select ${component.name}` } }}
+                      />
                     </ListingTable.Cell>
                     <ListingTable.Cell>
                       <ListingTable.CellIcon

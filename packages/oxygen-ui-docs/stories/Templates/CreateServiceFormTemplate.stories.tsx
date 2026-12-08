@@ -17,7 +17,7 @@
  */
 
 import React, { useState } from 'react'
-import type { Meta, StoryObj } from '@storybook/react-webpack5'
+import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
   Button,
   IconButton,
@@ -37,6 +37,8 @@ import {
 
 const meta: Meta = {
   title: 'Templates/Create Service Form',
+  // Templates are full pages: one preview each, no docs page
+  tags: ['!autodocs', 'dev'],
   parameters: {
     a11y: {
       // Known WCAG AA exceptions:
@@ -76,6 +78,7 @@ const buildPresets = [
 ]
 
 export const Default: Story = {
+  name: 'Create Service Form',
   render: () => {
     const [organization, setOrganization] = useState('choreo-labs')
     const [repository, setRepository] = useState('banking-app')

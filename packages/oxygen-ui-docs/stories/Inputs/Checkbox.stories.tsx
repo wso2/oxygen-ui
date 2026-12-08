@@ -16,7 +16,7 @@
  * under the License.
  */
 
-import type { Meta, StoryObj } from '@storybook/react-webpack5';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Checkbox, FormControlLabel, FormGroup } from '@wso2/oxygen-ui';
 import React, { useState } from 'react';
 

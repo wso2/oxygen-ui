@@ -16,7 +16,7 @@
  * under the License.
  */
 
-import type { Meta, StoryObj } from '@storybook/react-webpack5';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button, Stack, CircularProgress, useTheme } from '@wso2/oxygen-ui';
 import { ArrowRight, Download, Plus, Sparkles, Trash2 } from '@wso2/oxygen-ui-icons-react';
 import React from 'react';
@@ -236,7 +236,7 @@ export const States: Story = {
           </Button>
           <Button
             variant="contained"
-            startIcon={<CircularProgress color="inherit" size={16} />}
+            startIcon={<CircularProgress color="inherit" size={16} aria-label="Loading" />}
             disabled
           >
             Loading
@@ -250,7 +250,7 @@ export const States: Story = {
           </Button>
           <Button
             variant="outlined"
-            startIcon={<CircularProgress color="inherit" size={16} />}
+            startIcon={<CircularProgress color="inherit" size={16} aria-label="Loading" />}
             disabled
           >
             Loading
@@ -264,7 +264,7 @@ export const States: Story = {
           </Button>
           <Button
             variant="text"
-            startIcon={<CircularProgress color="inherit" size={16} />}
+            startIcon={<CircularProgress color="inherit" size={16} aria-label="Loading" />}
             disabled
           >
             Loading

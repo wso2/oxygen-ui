@@ -16,7 +16,7 @@
  * under the License.
  */
 
-import type { Meta, StoryObj } from '@storybook/react-webpack5';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useTheme, Paper, Typography, Stack, Box, Chip } from '@wso2/oxygen-ui';
 import React from 'react';
 
@@ -79,6 +79,36 @@ function ThemeInspector() {
   );
 }
 
+/**
+ * Picks white or Midnight Ink, whichever contrasts more with the swatch, so every
+ * swatch label stays readable whatever colour the palette entry is.
+ */
+function readableOn(color: string): string | undefined {
+  // Palette shades are hex, or rgb() when MUI derives them; anything else keeps the inherited colour.
+  const hex = color.match(/^#([0-9a-f]{6})$/i);
+  const rgb = color.match(/^rgba?\((\d+),\s*(\d+),\s*(\d+)/i);
+  const channels = hex
+    ? hex[1].match(/../g)!.map((c) => parseInt(c, 16))
+    : rgb
+      ? rgb.slice(1, 4).map(Number)
+      : null;
+  if (!channels) return undefined;
+
+  const luminance = (values: number[]) => {
+    const [r, g, b] = values.map((v) => {
+      const c = v / 255;
+      return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const contrast = (a: number, b: number) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+
+  const swatch = luminance(channels);
+  const white = luminance([255, 255, 255]);
+  const ink = luminance([0x0b, 0x16, 0x33]);
+  return contrast(swatch, white) >= contrast(swatch, ink) ? '#FFFFFF' : '#0B1633';
+}
+
 // Component demonstrating palette access
 function PaletteDemo() {
   const theme = useTheme();
@@ -111,6 +141,7 @@ function PaletteDemo() {
                     width: 60,
                     height: 40,
                     bgcolor: category.color.light,
+                    color: readableOn(category.color.light),
                     border: '1px solid',
                     borderColor: 'divider',
                     display: 'flex',
@@ -130,7 +161,7 @@ function PaletteDemo() {
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    color: category.color.contrastText,
+                    color: readableOn(category.color.main),
                   }}
                 >
                   <Typography variant="caption">Main</Typography>
@@ -145,7 +176,7 @@ function PaletteDemo() {
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    color: category.color.contrastText,
+                    color: readableOn(category.color.dark),
                   }}
                 >
                   <Typography variant="caption">Dark</Typography>
@@ -182,12 +213,15 @@ function ResponsiveDemo() {
             // Using theme breakpoints for responsive styling
             [theme.breakpoints.down('sm')]: {
               bgcolor: 'error.main',
+              color: 'error.contrastText',
             },
             [theme.breakpoints.between('sm', 'md')]: {
               bgcolor: 'warning.main',
+              color: 'warning.contrastText',
             },
             [theme.breakpoints.up('md')]: {
               bgcolor: 'success.main',
+              color: 'success.contrastText',
             },
           }}
         >

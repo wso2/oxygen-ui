@@ -17,7 +17,7 @@
  */
 
 import {Description, Primary, Subtitle, Title} from '@storybook/addon-docs/blocks';
-import type { Meta, StoryObj } from '@storybook/react-webpack5';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Stack, Typography, CodeBlock, Box, Divider } from '@wso2/oxygen-ui';
 import React from 'react';
 import CenterContentLayout from '../layouts/CenterContentLayout';
@@ -28,6 +28,7 @@ import CenterContentLayout from '../layouts/CenterContentLayout';
  */
 const meta: Meta = {
   title: 'How To Contribute',
+  tags: ['dev'],
   parameters: {
     layout: 'centered',
     docs: {
@@ -295,7 +296,7 @@ export const CreateStory: Story = {
           <CodeBlock
             language="tsx"
             code={`// src/components/CustomCard/CustomCard.stories.tsx
-  import type { Meta, StoryObj } from '@storybook/react-webpack5';
+  import type { Meta, StoryObj } from '@storybook/react-vite';
   import { CustomCard } from './CustomCard';
   import { Button, Stack } from '@wso2/oxygen-ui';
   import React from 'react';

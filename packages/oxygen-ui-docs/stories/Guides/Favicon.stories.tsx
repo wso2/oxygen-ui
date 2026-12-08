@@ -17,7 +17,7 @@
  */
 
 import { Description, Primary, Subtitle, Title } from '@storybook/addon-docs/blocks';
-import type { Meta, StoryObj } from '@storybook/react-webpack5';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Stack, Typography, CodeBlock, Box, Divider, Button } from '@wso2/oxygen-ui';
 import { Download } from '@wso2/oxygen-ui-icons-react';
 import React from 'react';
@@ -53,6 +53,7 @@ const USAGE_SNIPPET = `<link id="app-favicon" rel="icon" href="/favicon-light.ic
  */
 const meta: Meta = {
   title: 'Guides/Favicon',
+  tags: ['dev'],
   parameters: {
     a11y: {
       // Known WCAG AA exception: the brand primary color (#FF7300) does not

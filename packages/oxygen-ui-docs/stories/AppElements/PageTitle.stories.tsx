@@ -16,7 +16,7 @@
  * under the License.
  */
 
-import type { Meta, StoryObj } from '@storybook/react-webpack5';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { PageTitle, Button } from '@wso2/oxygen-ui';
 import { Link as LinkIcon, User, Folder } from '@wso2/oxygen-ui-icons-react';
 import React from 'react';

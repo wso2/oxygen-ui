@@ -17,7 +17,7 @@
  */
 
 import * as React from 'react';
-import type { Meta, StoryObj } from '@storybook/react-webpack5';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
   AppSwitcher,
   Box,
@@ -296,7 +296,9 @@ export const SingleService: Story = {
  * service; the grid icon, an outside click or `Esc` dismisses it.
  */
 export const InHeader: Story = {
-  parameters: { layout: 'fullscreen' },
+  parameters: {
+    layout: 'fullscreen',
+  },
   render: () => (
     <Header>
       <Header.Brand>

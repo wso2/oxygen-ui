@@ -17,7 +17,7 @@
  */
 
 import React from 'react';
-import type { Meta, StoryObj } from '@storybook/react-webpack5';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { TreeView } from '@wso2/oxygen-ui';
 
 const { SimpleTreeView, TreeItem } = TreeView;

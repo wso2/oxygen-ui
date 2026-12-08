@@ -16,7 +16,7 @@
  * under the License.
  */
 
-import type { Meta, StoryObj } from '@storybook/react-webpack5';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Avatar, AvatarGroup, Stack } from '@wso2/oxygen-ui';
 import { Box, Layers, Package, ShieldCheck, TriangleAlert } from '@wso2/oxygen-ui-icons-react';
 import React from 'react';

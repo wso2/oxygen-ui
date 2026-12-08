@@ -16,7 +16,7 @@
  * under the License.
  */
 
-import { Meta, StoryObj } from '@storybook/react-webpack5';
+import { Meta, StoryObj } from '@storybook/react-vite';
 import {
   Box,
   Typography,
@@ -40,6 +40,8 @@ import React, {type JSX} from 'react';
 
 const meta: Meta = {
   title: 'Templates/Login',
+  // Templates are full pages: one preview each, no docs page
+  tags: ['!autodocs', 'dev'],
   parameters: {
     a11y: {
       // Known WCAG AA exception: the brand primary color (#FF7300) does not
@@ -101,6 +103,7 @@ const items: {
 const hasError = false;
 
 export const Default: Story = {
+  name: 'Login',
   render: () => (
     <Box sx={{ height: '100vh', display: 'flex' }}>
       <ParticleBackground opacity={0.5} />

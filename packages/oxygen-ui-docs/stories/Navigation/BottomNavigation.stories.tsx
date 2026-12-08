@@ -17,7 +17,7 @@
  */
 
 import React, { useState } from 'react';
-import type { Meta, StoryObj } from '@storybook/react-webpack5';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { BottomNavigation, BottomNavigationAction, Paper } from '@wso2/oxygen-ui';
 import { History, Star, Archive, Home, Search, User, Settings, Bell, Mail, MapPin } from '@wso2/oxygen-ui-icons-react';
 
@@ -94,10 +94,10 @@ export const WithoutLabels: Story = {
             setValue(newValue);
           }}
         >
-          <BottomNavigationAction icon={<Home />} />
-          <BottomNavigationAction icon={<Search />} />
-          <BottomNavigationAction icon={<User />} />
-          <BottomNavigationAction icon={<Settings />} />
+          <BottomNavigationAction aria-label="Home" icon={<Home />} />
+          <BottomNavigationAction aria-label="Search" icon={<Search />} />
+          <BottomNavigationAction aria-label="Profile" icon={<User />} />
+          <BottomNavigationAction aria-label="Settings" icon={<Settings />} />
         </BottomNavigation>
       </Paper>
     );

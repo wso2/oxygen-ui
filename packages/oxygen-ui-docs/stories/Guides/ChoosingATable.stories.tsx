@@ -17,7 +17,7 @@
  */
 
 import { Description, Primary, Subtitle, Title } from '@storybook/addon-docs/blocks';
-import type { Meta, StoryObj } from '@storybook/react-webpack5';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Stack, Typography, CodeBlock, Box, Divider, ListingTable, Chip } from '@wso2/oxygen-ui';
 import type { ListingTableDataGridProps } from '@wso2/oxygen-ui';
 import { Folder } from '@wso2/oxygen-ui-icons-react';
@@ -29,6 +29,7 @@ import CenterContentLayout from '../../layouts/CenterContentLayout';
  */
 const meta: Meta = {
   title: 'Guides/Choosing a Table',
+  tags: ['dev'],
   parameters: {
     a11y: {
       // Known WCAG AA exception: the default theme's success and error colours (#16A34A, #E5484D)

@@ -16,7 +16,7 @@
  * under the License.
  */
 
-import type { Meta, StoryObj } from '@storybook/react-webpack5';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { LogViewer, Typography } from '@wso2/oxygen-ui';
 import type {
   LogColumn,

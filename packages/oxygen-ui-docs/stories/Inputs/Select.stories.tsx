@@ -17,7 +17,7 @@
  */
 
 import React from 'react';
-import type { Meta, StoryObj } from '@storybook/react-webpack5';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Select, MenuItem, FormControl, InputLabel } from '@wso2/oxygen-ui';
 import type { SelectProps } from '@wso2/oxygen-ui';
 import { useId, useState } from 'react';
@@ -176,8 +176,8 @@ export const Multiple: Story = {
 export const Disabled: Story = {
   render: () => (
     <FormControl sx={{ minWidth: 200 }}>
-      <InputLabel>Age</InputLabel>
-      <Select value={20} label="Age" disabled>
+      <InputLabel id="select-disabled-label">Age</InputLabel>
+      <Select labelId="select-disabled-label" value={20} label="Age" disabled>
         <MenuItem value={10}>Ten</MenuItem>
         <MenuItem value={20}>Twenty</MenuItem>
         <MenuItem value={30}>Thirty</MenuItem>
@@ -189,8 +189,8 @@ export const Disabled: Story = {
 export const Error: Story = {
   render: () => (
     <FormControl sx={{ minWidth: 200 }} error>
-      <InputLabel>Age</InputLabel>
-      <Select value="" label="Age">
+      <InputLabel id="select-error-label">Age</InputLabel>
+      <Select labelId="select-error-label" value="" label="Age">
         <MenuItem value={10}>Ten</MenuItem>
         <MenuItem value={20}>Twenty</MenuItem>
         <MenuItem value={30}>Thirty</MenuItem>

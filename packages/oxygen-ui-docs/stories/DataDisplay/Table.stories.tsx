@@ -16,7 +16,7 @@
  * under the License.
  */
 
-import type { Meta, StoryObj } from '@storybook/react-webpack5';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Paper, TablePagination, Checkbox } from '@wso2/oxygen-ui';
 import React, { useState } from 'react';
 
@@ -217,6 +217,7 @@ export const SelectableRows: Story = {
                   indeterminate={selected.length > 0 && selected.length < rows.length}
                   checked={rows.length > 0 && selected.length === rows.length}
                   onChange={handleSelectAllClick}
+                  slotProps={{ input: { 'aria-label': 'Select all desserts' } }}
                 />
               </TableCell>
               <TableCell>Dessert</TableCell>
@@ -235,13 +236,15 @@ export const SelectableRows: Story = {
                   key={row.id}
                   hover
                   onClick={() => handleClick(row.id)}
-                  role="checkbox"
-                  aria-checked={isItemSelected}
                   selected={isItemSelected}
                   sx={{ cursor: 'pointer' }}
                 >
                   <TableCell padding="checkbox">
-                    <Checkbox color="primary" checked={isItemSelected} />
+                    <Checkbox
+                      color="primary"
+                      checked={isItemSelected}
+                      slotProps={{ input: { 'aria-label': `Select ${row.name}` } }}
+                    />
                   </TableCell>
                   <TableCell component="th" scope="row">
                     {row.name}

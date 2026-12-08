@@ -17,7 +17,7 @@
  */
 
 import * as React from 'react';
-import type { Meta, StoryObj } from '@storybook/react-webpack5';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
   Header,
   ColorSchemeToggle,
@@ -25,11 +25,11 @@ import {
   Badge,
   Divider,
   Tooltip,
-  Box,
-  ComplexSelect,
+  ColorSchemeImage,
+  HeaderBreadcrumbs,
 } from '@wso2/oxygen-ui';
+import type { HeaderBreadcrumbsItem } from '@wso2/oxygen-ui';
 import {
-  Zap,
   Bell,
   HelpCircle,
   Menu,
@@ -38,23 +38,15 @@ import {
 } from '@wso2/oxygen-ui-icons-react';
 
 /**
- * Logo component for the header.
+ * The Oxygen UI logo (mark and wordmark), with a light and a dark version, as in the App Shell.
  */
 const Logo: React.FC = () => (
-  <Box
-    sx={{
-      width: 32,
-      height: 32,
-      borderRadius: 1,
-      bgcolor: 'primary.main',
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      color: 'primary.contrastText',
-    }}
-  >
-    <Zap size={20} />
-  </Box>
+  <ColorSchemeImage
+    src={{ light: './oxygen-ui-logo.svg', dark: './oxygen-ui-logo-inverted.svg' }}
+    alt={{ light: 'Oxygen UI', dark: 'Oxygen UI' }}
+    height={24}
+    width="auto"
+  />
 );
 
 /**
@@ -122,7 +114,6 @@ export const Default: Story = {
     <Header>
       <Header.Brand>
         <Header.BrandLogo><Logo /></Header.BrandLogo>
-        <Header.BrandTitle>Oxygen UI</Header.BrandTitle>
       </Header.Brand>
       <Header.Spacer />
       <Header.Actions>
@@ -167,25 +158,24 @@ export const WithActions: Story = {
     <Header>
       <Header.Brand>
         <Header.BrandLogo><Logo /></Header.BrandLogo>
-        <Header.BrandTitle>Oxygen UI</Header.BrandTitle>
       </Header.Brand>
       <Header.Spacer />
       <Header.Actions>
         <ColorSchemeToggle />
         <Tooltip title="Help & Support">
-          <IconButton size="small" sx={{ color: 'text.secondary' }}>
+          <IconButton size="small" aria-label="Help & Support" sx={{ color: 'text.secondary' }}>
             <HelpCircle size={20} />
           </IconButton>
         </Tooltip>
         <Tooltip title="Notifications">
-          <IconButton size="small" sx={{ color: 'text.secondary' }}>
+          <IconButton size="small" aria-label="Notifications" sx={{ color: 'text.secondary' }}>
             <Badge badgeContent={3} color="error" max={99}>
               <Bell size={20} />
             </Badge>
           </IconButton>
         </Tooltip>
         <Divider orientation="vertical" flexItem sx={{ mx: 1 }} />
-        <IconButton size="small" sx={{ color: 'text.secondary' }}>
+        <IconButton size="small" aria-label="Open menu" sx={{ color: 'text.secondary' }}>
           <Menu size={20} />
         </IconButton>
       </Header.Actions>
@@ -219,110 +209,47 @@ export const Minimal: Story = {
   },
 };
 
-/**
- * Header with switchers section for organization/project context.
- */
-export const WithSwitchers: Story = {
-  render: () => (
-    <Header>
-      <Header.Brand>
-        <Header.BrandLogo><Logo /></Header.BrandLogo>
-        <Header.BrandTitle>Oxygen UI</Header.BrandTitle>
-      </Header.Brand>
-      <Header.Switchers>
-        <Box
-          sx={{
-            px: 1.5,
-            py: 0.5,
-            bgcolor: 'action.hover',
-            borderRadius: 1,
-            fontSize: 14,
-          }}
-        >
-          Acme Corp
-        </Box>
-        <Box
-          sx={{
-            px: 1.5,
-            py: 0.5,
-            bgcolor: 'action.hover',
-            borderRadius: 1,
-            fontSize: 14,
-          }}
-        >
-          Project Alpha
-        </Box>
-      </Header.Switchers>
-      <Header.Spacer />
-      <Header.Actions>
-        <ColorSchemeToggle />
-      </Header.Actions>
-    </Header>
-  ),
-};
+const organizations: HeaderBreadcrumbsItem[] = [
+  { id: 'acme', name: 'Acme Corp' },
+  { id: 'globex', name: 'Globex' },
+];
+
+const projects: HeaderBreadcrumbsItem[] = [
+  { id: 'alpha', name: 'Project Alpha' },
+  { id: 'beta', name: 'Project Beta' },
+];
 
 /**
- * Organization and project switchers drawn as ComplexSelect with the label inside the field.
- * Each switcher is 48px tall and sits centred in the 64px header, 8px from the top and bottom.
+ * Organization and project switchers, drawn with HeaderBreadcrumbs as in the App Shell.
  */
-export const WithLabelledSwitchers: Story = {
-  render: () => {
-    const [organization, setOrganization] = React.useState('acme');
-    const [project, setProject] = React.useState('alpha');
+const ContextSwitchers: React.FC = () => {
+  const [organizationId, setOrganizationId] = React.useState(organizations[0].id);
+  const [projectId, setProjectId] = React.useState(projects[0].id);
 
-    return (
-      <Header>
-        <Header.Brand>
-          <Header.BrandLogo><Logo /></Header.BrandLogo>
-          <Header.BrandTitle>Oxygen UI</Header.BrandTitle>
-        </Header.Brand>
-        <Header.Switchers>
-          <ComplexSelect
-            label="Organization"
-            value={organization}
-            onChange={(event) => setOrganization(event.target.value as string)}
-            sx={{ minWidth: 180 }}
-          >
-            <ComplexSelect.MenuItem value="acme">
-              <ComplexSelect.MenuItem.Icon>
-                <Building2 size={16} aria-hidden />
-              </ComplexSelect.MenuItem.Icon>
-              <ComplexSelect.MenuItem.Text primary="Acme Corp" />
-            </ComplexSelect.MenuItem>
-            <ComplexSelect.MenuItem value="globex">
-              <ComplexSelect.MenuItem.Icon>
-                <Building2 size={16} aria-hidden />
-              </ComplexSelect.MenuItem.Icon>
-              <ComplexSelect.MenuItem.Text primary="Globex" />
-            </ComplexSelect.MenuItem>
-          </ComplexSelect>
-          <ComplexSelect
-            label="Project"
-            value={project}
-            onChange={(event) => setProject(event.target.value as string)}
-            sx={{ minWidth: 180 }}
-          >
-            <ComplexSelect.MenuItem value="alpha">
-              <ComplexSelect.MenuItem.Icon>
-                <FolderOpen size={16} aria-hidden />
-              </ComplexSelect.MenuItem.Icon>
-              <ComplexSelect.MenuItem.Text primary="Project Alpha" />
-            </ComplexSelect.MenuItem>
-            <ComplexSelect.MenuItem value="beta">
-              <ComplexSelect.MenuItem.Icon>
-                <FolderOpen size={16} aria-hidden />
-              </ComplexSelect.MenuItem.Icon>
-              <ComplexSelect.MenuItem.Text primary="Project Beta" />
-            </ComplexSelect.MenuItem>
-          </ComplexSelect>
-        </Header.Switchers>
-        <Header.Spacer />
-        <Header.Actions>
-          <ColorSchemeToggle />
-        </Header.Actions>
-      </Header>
-    );
-  },
+  return (
+    <HeaderBreadcrumbs
+      levels={[
+        {
+          id: 'organization',
+          label: 'Organization',
+          icon: <Building2 />,
+          items: organizations,
+          selectedId: organizationId,
+        },
+        {
+          id: 'project',
+          label: 'Project',
+          icon: <FolderOpen />,
+          items: projects,
+          selectedId: projectId,
+        },
+      ]}
+      onSelect={(levelId, item) => {
+        if (levelId === 'organization') setOrganizationId(item.id);
+        else setProjectId(item.id);
+      }}
+    />
+  );
 };
 
 /**
@@ -340,20 +267,9 @@ export const Complete: Story = {
         />
         <Header.Brand>
           <Header.BrandLogo><Logo /></Header.BrandLogo>
-          <Header.BrandTitle>Oxygen UI</Header.BrandTitle>
         </Header.Brand>
         <Header.Switchers>
-          <Box
-            sx={{
-              px: 1.5,
-              py: 0.5,
-              bgcolor: 'action.hover',
-              borderRadius: 1,
-              fontSize: 14,
-            }}
-          >
-            Acme Corp
-          </Box>
+          <ContextSwitchers />
         </Header.Switchers>
         <Header.Spacer />
         <Header.Actions>

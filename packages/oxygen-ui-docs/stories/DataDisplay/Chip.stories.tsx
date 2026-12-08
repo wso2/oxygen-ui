@@ -16,7 +16,7 @@
  * under the License.
  */
 
-import type { Meta, StoryObj } from '@storybook/react-webpack5';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Chip, Stack, Avatar, Box } from '@wso2/oxygen-ui';
 import React from 'react';
 
@@ -186,6 +186,15 @@ export const Tag: Story = {
 };
 
 export const Disabled: Story = {
+  parameters: {
+    a11y: {
+      // WCAG 1.4.3 exempts inactive UI components from contrast requirements, but the
+      // chip label isn't marked disabled itself, so axe can't apply the exemption.
+      options: {
+        rules: { 'color-contrast': { enabled: false } },
+      },
+    },
+  },
   render: () => (
     <Stack direction="row" spacing={1}>
       <Chip label="Disabled" disabled />

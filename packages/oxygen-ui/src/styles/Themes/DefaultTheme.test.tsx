@@ -59,7 +59,7 @@ describe('DefaultTheme', () => {
   });
 
   it.each([
-    ['light', { info: '#0B1633', success: '#16A34A', warning: '#F5B300', error: '#E5484D' }],
+    ['light', { info: '#0B1633', success: '#15803D', warning: '#F5B300', error: '#C81E1E' }],
     ['dark', { info: '#FFFFFF', success: '#4ADE80', warning: '#FCD34D', error: '#FF7A7F' }],
   ] as const)('uses the brand status colours in the %s scheme', (scheme, colors) => {
     const { palette } = DefaultTheme.colorSchemes[scheme]!;
@@ -68,6 +68,13 @@ describe('DefaultTheme', () => {
     expect(palette.success.main).toBe(colors.success);
     expect(palette.warning.main).toBe(colors.warning);
     expect(palette.error.main).toBe(colors.error);
+  });
+
+  it('keeps the bright brand success and error shades as `light` in the light scheme', () => {
+    const { palette } = DefaultTheme.colorSchemes.light!;
+
+    expect(palette.success.light).toBe('#16A34A');
+    expect(palette.error.light).toBe('#E5484D');
   });
 
   it('uses White surfaces on the Paper content background in light mode, with Fog hairlines', () => {

@@ -17,7 +17,7 @@
  */
 
 import { Description, Primary, Subtitle, Title } from '@storybook/addon-docs/blocks';
-import type { Meta, StoryObj } from '@storybook/react-webpack5';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
   Stack,
   Typography,
@@ -41,6 +41,7 @@ import CenterContentLayout from '../../layouts/CenterContentLayout';
  */
 const meta: Meta = {
   title: 'Guides/Search Placement',
+  tags: ['dev'],
   parameters: {
     a11y: {
       // The brand orange fails contrast until the palette is fixed (#558)
