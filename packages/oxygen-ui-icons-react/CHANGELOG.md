@@ -1,5 +1,11 @@
 # @wso2/oxygen-ui-icons-react
 
+## 0.27.3
+
+### Patch Changes
+
+- [#721](https://github.com/wso2/oxygen-ui/pull/721) [`b88ea94`](https://github.com/wso2/oxygen-ui/commit/b88ea9486cdafa4e96a22f0567f044aaaf035972) Thanks [@jeradrutnam](https://github.com/jeradrutnam)! - Migrate to storybook v11
+
 ## 0.27.2
 
 ### Patch Changes
