@@ -110,6 +110,23 @@ const FLOWS = [
 
 const ORGANIZATION_UNITS = ['Default', 'Engineering', 'Sales']
 
+const NO_OPTIONS: Record<OptionId, boolean> = {
+  password: false,
+  magicLink: false,
+  passkey: false,
+  google: false,
+  github: false,
+  totp: false,
+  smsOtp: false,
+}
+
+/** The sign-in options each pre-configured flow uses, for the preview */
+const FLOW_OPTIONS: Record<string, Record<OptionId, boolean>> = {
+  basic: { ...NO_OPTIONS, password: true },
+  'self-sign-up': { ...NO_OPTIONS, password: true, google: true },
+  passwordless: { ...NO_OPTIONS, magicLink: true, passkey: true },
+}
+
 /** The heading of a step: what to do, and a line of help under it. */
 function StepHeading({ title, children }: { title: string; children?: ReactNode }): JSX.Element {
   return (
@@ -309,7 +326,8 @@ function SignInPreview({ appName, enabled }: { appName: string; enabled: Record<
 /** Create an application: where it lives, what it is called, and how its users sign in. */
 function CreateApplicationWizard(): JSX.Element {
   const wizard = useWizardSteps(['organizationUnit', 'details', 'security'])
-  const [created, setCreated] = useState(false)
+  // The draft as it was when created: the confirmation shows only while the draft still matches it
+  const [createdDraft, setCreatedDraft] = useState<string | null>(null)
 
   const [organizationUnit, setOrganizationUnit] = useState(ORGANIZATION_UNITS[0])
   const [name, setName] = useState('Twenty Houses Roll')
@@ -326,10 +344,14 @@ function CreateApplicationWizard(): JSX.Element {
   const [expanded, setExpanded] = useState<string | null>('credentials')
   const [flowOpen, setFlowOpen] = useState(false)
   const [flow, setFlow] = useState('')
+  // A chosen flow decides the sign-in options; without one, the manual choices do
+  const signIn = (flow && FLOW_OPTIONS[flow]) || enabled
+  const draft = JSON.stringify({ organizationUnit, name, url, enabled, flow })
+  const created = createdDraft === draft
 
   // A template has no app to return to: closing starts over
   const close = () => {
-    setCreated(false)
+    setCreatedDraft(null)
     wizard.goTo('organizationUnit')
   }
   const toggleAll = (method: Method, on: boolean) =>
@@ -496,14 +518,14 @@ function CreateApplicationWizard(): JSX.Element {
         <Button
           variant="contained"
           startIcon={wizard.isLast ? <ShieldCheck size={18} /> : undefined}
-          onClick={wizard.isLast ? () => setCreated(true) : wizard.next}
+          onClick={wizard.isLast ? () => setCreatedDraft(draft) : wizard.next}
         >
           {wizard.isLast ? 'Create application' : 'Continue'}
         </Button>
       </FullScreenWizard.Footer>
 
       <FullScreenWizard.Preview>
-        <SignInPreview appName={name} enabled={enabled} />
+        <SignInPreview appName={name} enabled={signIn} />
       </FullScreenWizard.Preview>
     </FullScreenWizard>
   )

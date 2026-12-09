@@ -1527,4 +1527,24 @@ describe('Sidebar.Item', () => {
     expect(within(link).queryByRole('button')).toBeNull();
     expect(screen.queryByRole('button', { name: 'Projects' })).toBeNull();
   });
+
+  it('runs the link\'s own click handler, and the sidebar\'s', () => {
+    const onLinkClick = vi.fn();
+    const onSelect = vi.fn();
+    renderWithTheme(
+      <Sidebar activeItem="home" onSelect={onSelect}>
+        <Sidebar.Nav>
+          <Sidebar.Category>
+            <Sidebar.Item id="projects" link={<a href="#projects" onClick={onLinkClick} />}>
+              <Sidebar.ItemLabel>Projects</Sidebar.ItemLabel>
+            </Sidebar.Item>
+          </Sidebar.Category>
+        </Sidebar.Nav>
+      </Sidebar>,
+    );
+
+    fireEvent.click(screen.getByRole('link', { name: 'Projects' }));
+    expect(onLinkClick).toHaveBeenCalledTimes(1);
+    expect(onSelect).toHaveBeenCalledWith('projects');
+  });
 });

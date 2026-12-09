@@ -388,12 +388,19 @@ export const SidebarItem: React.FC<SidebarItemProps> = ({
   const linkProps = link
     ? { component: link.type as React.ElementType, ...(link.props as Record<string, unknown>) }
     : {};
+  // The link's own click handler runs first, then the item's
+  const linkOnClick = (link?.props as { onClick?: (event: React.MouseEvent<HTMLElement>) => void } | undefined)
+    ?.onClick;
+  const handleItemClick = (event: React.MouseEvent<HTMLElement>) => {
+    linkOnClick?.(event);
+    handleClick(event);
+  };
 
   const buttonContent = (
     <SidebarItemButton
       {...linkProps}
       selected={shouldShowSelected}
-      onClick={handleClick}
+      onClick={handleItemClick}
       ownerState={ownerState}
       sx={sx}
       aria-label={collapsed && tooltipLabel ? tooltipLabel : undefined}

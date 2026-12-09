@@ -257,7 +257,7 @@ export default function ProjectOverview(): JSX.Element {
                     <Button
                       variant="outlined"
                       startIcon={<Plus size={18} />}
-                      onClick={() => navigate(`/o/${orgId}/projects/${project.id}/components/new`)}
+                      onClick={() => navigate(`/o/${orgId}/applications/new`)}
                     >
                       New application
                     </Button>

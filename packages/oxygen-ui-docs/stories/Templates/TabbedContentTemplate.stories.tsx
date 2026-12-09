@@ -220,12 +220,14 @@ const ApplicationDetails = () => {
         aria-label="Application settings"
         sx={{ mb: 4, borderBottom: 1, borderColor: 'divider' }}
       >
-        {TABS.map((label) => (
-          <Tab key={label} label={label} />
+        {TABS.map((label, index) => (
+          <Tab key={label} label={label} id={`application-tab-${index}`} aria-controls={`application-tabpanel-${index}`} />
         ))}
       </Tabs>
 
-      {tab === 0 ? <OverviewTab /> : <SettingsTab title={TABS[tab]} />}
+      <Box role="tabpanel" id={`application-tabpanel-${tab}`} aria-labelledby={`application-tab-${tab}`}>
+        {tab === 0 ? <OverviewTab /> : <SettingsTab title={TABS[tab]} />}
+      </Box>
     </PageContent>
   );
 };

@@ -58,6 +58,9 @@ const HighContrastColorSchemes = {
       primary: { main: Colors.ember, dark: Colors.emberDark, contrastText: Colors.white },
       secondary: { main: Colors.midnightInk, contrastText: Colors.white },
       accent: { main: Colors.ember, light: Colors.ember, dark: Colors.emberDark, contrastText: Colors.white },
+      // The `gradient` Button colour builds its fills, outlines and label text from these three stops,
+      // animated ones included. One colour for all three makes every one of them flat, at 7:1 or more.
+      gradient: { main: Colors.ember, start: Colors.ember, end: Colors.ember, contrastText: Colors.white },
       // Solid surfaces: no see-through panels, so text keeps its contrast whatever is behind it
       background: { default: Colors.white, paper: Colors.white, acrylic: Colors.white },
       text: { primary: Colors.black, secondary: Colors.grey900 },
@@ -108,6 +111,7 @@ const HighContrastColorSchemes = {
       primary: { main: Colors.flare, dark: Colors.signal, contrastText: Colors.black },
       secondary: { main: Colors.white, contrastText: Colors.black },
       accent: { main: Colors.flare, light: Colors.flareLight, dark: Colors.signal, contrastText: Colors.black },
+      gradient: { main: Colors.flare, start: Colors.flare, end: Colors.flare, contrastText: Colors.black },
       background: { default: Colors.black, paper: Colors.black, acrylic: Colors.black },
       text: { primary: Colors.white, secondary: Colors.grey200 },
       divider: Colors.grey400,
@@ -175,6 +179,49 @@ const tintedAvatar = ({ theme }: { theme: OxygenTheme }) => ({
   color: theme.vars.palette.text.primary,
 });
 const defaultButtonRoot = defaultOverride('MuiButton', 'root');
+const defaultButtonVariants =
+  ((DefaultTheme.components as Record<string, { variants?: unknown[] }> | undefined)?.MuiButton?.variants ?? []);
+
+// Fills for a button's hover, focus and press. The default theme uses fixed brand colours there, some under
+// 7:1 against their label (white on Flare is 2.8:1), so here each state is a fill and label pair at 7:1 or
+// more: Ember (8.7:1) and dark Ember (11.8:1) with white in light mode, Flare (7.5:1) and light Flare
+// (9.4:1) with black in dark mode.
+const filled = (theme: OxygenTheme) => ({
+  borderColor: Colors.ember,
+  backgroundColor: Colors.ember,
+  color: Colors.white,
+  ...theme.applyStyles('dark', { borderColor: Colors.flare, backgroundColor: Colors.flare, color: Colors.black }),
+});
+const pressed = (theme: OxygenTheme) => ({
+  borderColor: Colors.emberDark,
+  backgroundColor: Colors.emberDark,
+  color: Colors.white,
+  ...theme.applyStyles('dark', { borderColor: Colors.flareLight, backgroundColor: Colors.flareLight, color: Colors.black }),
+});
+
+// After the default theme's variants, so these win for the same variant and colour
+const buttonStateVariants = [
+  {
+    props: { variant: 'contained', color: 'primary' },
+    style: ({ theme }: { theme: OxygenTheme }) => ({
+      '&:hover, &.Mui-focusVisible, &:active': filled(theme),
+    }),
+  },
+  ...(['primary', 'accent'] as const).map((color) => ({
+    props: { variant: 'outlined', color },
+    style: ({ theme }: { theme: OxygenTheme }) => ({
+      '&:hover, &.Mui-focusVisible': filled(theme),
+      '&:active': pressed(theme),
+    }),
+  })),
+  {
+    props: { variant: 'subtle' },
+    style: ({ theme }: { theme: OxygenTheme }) => ({
+      ...filled(theme),
+      '&:hover, &.Mui-focusVisible, &:active': pressed(theme),
+    }),
+  },
+];
 
 /**
  * High Contrast Theme - the default theme, made for accessibility. It keeps the default theme's type,
@@ -238,6 +285,8 @@ const HighContrastThemeConfig = {
           },
         }),
       },
+      // A theme's own variants replace its base's, so the default theme's come first
+      variants: [...defaultButtonVariants, ...buttonStateVariants],
     },
   },
 };

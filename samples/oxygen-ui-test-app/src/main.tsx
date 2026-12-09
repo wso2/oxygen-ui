@@ -75,7 +75,16 @@ const APP_CONFIG = loadConfig();
 // BrowserRouter has nested paths such as /o/default/projects/default, against which a relative path breaks.
 // Production uses HashRouter, so its page path never changes and the relative path works as it is.
 function resolveThemeUrl(path: string): string {
-  return import.meta.env.PROD ? path : new URL(path, window.location.origin + import.meta.env.BASE_URL).href;
+  if (import.meta.env.PROD) {
+    return path;
+  }
+  try {
+    return new URL(path, window.location.origin + import.meta.env.BASE_URL).href;
+  } catch {
+    // A malformed URL, such as `http://`: leave it as it is, so the theme loader rejects that theme
+    // and the app still starts with the built-in themes
+    return path;
+  }
 }
 
 createRoot(document.getElementById('root')!).render(

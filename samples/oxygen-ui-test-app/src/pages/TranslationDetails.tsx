@@ -113,13 +113,17 @@ export default function TranslationDetails(): JSX.Element {
   const [json, setJson] = useState(() => toJson(NAMESPACES[namespace].strings))
   const [jsonError, setJsonError] = useState<string | null>(null)
   const [tab, setTab] = useState(0)
+  // Each namespace's unsaved edits, so switching away and back keeps them
+  const [drafts, setDrafts] = useState<Record<string, { strings: Strings; json: string; jsonError: string | null }>>({})
   const keys = Object.keys(NAMESPACES[namespace].strings)
 
   const changeNamespace = (next: string) => {
+    setDrafts((current) => ({ ...current, [namespace]: { strings, json, jsonError } }))
+    const draft = drafts[next]
     setNamespace(next)
-    setStrings(NAMESPACES[next].strings)
-    setJson(toJson(NAMESPACES[next].strings))
-    setJsonError(null)
+    setStrings(draft?.strings ?? NAMESPACES[next].strings)
+    setJson(draft?.json ?? toJson(NAMESPACES[next].strings))
+    setJsonError(draft?.jsonError ?? null)
   }
 
   const editJson = (text: string) => {

@@ -39,7 +39,7 @@ export const Default: Story = {
   name: '404 Error Page',
   render: () => <ErrorPage {...NOT_FOUND} />,
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole('button', { name: 'Go to homepage' })).toBeVisible();
+    await expect(canvas.getByRole('link', { name: 'Go to homepage' })).toBeVisible();
     await expect(canvas.queryByRole('button', { name: 'Retry' })).toBeNull();
   },
 };

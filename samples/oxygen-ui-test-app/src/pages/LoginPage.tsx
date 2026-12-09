@@ -59,7 +59,15 @@ export default function LoginPage(): JSX.Element {
       <Stack
         direction="row"
         spacing={2}
-        sx={{ position: 'fixed', top: '3.7rem', right: '3rem', zIndex: 2, height: 46, alignItems: 'center' }}
+        sx={{
+          position: 'fixed',
+          // On phones the theme menu fills the first row, so these take the row below it
+          top: { xs: 'calc(3.7rem + 54px)', sm: '3.7rem' },
+          right: { xs: '1rem', sm: '3rem' },
+          zIndex: 2,
+          height: 46,
+          alignItems: 'center',
+        }}
       >
         <ColorSchemeToggle />
         <RegionMenu />

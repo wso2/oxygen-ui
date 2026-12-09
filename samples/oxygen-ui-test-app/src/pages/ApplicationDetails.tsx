@@ -30,6 +30,7 @@ import {
   Link,
   PageContent,
   Stack,
+  StatusIllustration,
   Tab,
   Tabs,
   ToggleButton,
@@ -39,7 +40,6 @@ import {
 } from '@wso2/oxygen-ui'
 import {
   ArrowRight,
-  ArrowUpRight,
   Atom,
   BookOpen,
   Bot,
@@ -131,12 +131,20 @@ function Step({ number, title, children }: { number: number; title: string; chil
 /** The prompt for a coding agent, cut short until expanded, with a button that copies all of it. */
 function PromptBox({ label, prompt }: { label: string; prompt: string }): JSX.Element {
   const [expanded, setExpanded] = useState(false)
-  const [copied, setCopied] = useState(false)
+  const [copyState, setCopyState] = useState<'idle' | 'copied' | 'failed'>('idle')
 
+  // "Copied" only once the write succeeds; without a clipboard, or when the write fails, say so
   const copy = async () => {
-    await navigator.clipboard?.writeText(prompt)
-    setCopied(true)
-    setTimeout(() => setCopied(false), 2000)
+    try {
+      if (!navigator.clipboard) {
+        throw new Error('Clipboard unavailable')
+      }
+      await navigator.clipboard.writeText(prompt)
+      setCopyState('copied')
+    } catch {
+      setCopyState('failed')
+    }
+    setTimeout(() => setCopyState('idle'), 2000)
   }
 
   return (
@@ -151,10 +159,10 @@ function PromptBox({ label, prompt }: { label: string; prompt: string }): JSX.El
         <Button
           variant="contained"
           size="small"
-          startIcon={copied ? <Check size={16} /> : <Copy size={16} />}
+          startIcon={copyState === 'copied' ? <Check size={16} /> : <Copy size={16} />}
           onClick={copy}
         >
-          {copied ? 'Copied' : 'Copy prompt'}
+          {copyState === 'copied' ? 'Copied' : copyState === 'failed' ? "Couldn't copy" : 'Copy prompt'}
         </Button>
       </Stack>
       <Box sx={{ position: 'relative' }}>
@@ -216,14 +224,15 @@ function ConnectCard({ app }: { app: Application }): JSX.Element {
           <Typography variant="h6" component="h2" sx={{ flex: 1 }}>
             Connect your {app.type} app
           </Typography>
+          {/* The sample has no guide page: the full steps are the manual setup below */}
           <Link
-            href="#"
-            target="_blank"
-            rel="noreferrer"
+            component="button"
+            type="button"
+            onClick={() => setMode('manual')}
             sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.5, fontWeight: 500 }}
           >
             Read the full guide
-            <ArrowUpRight size={16} />
+            <ArrowRight size={16} />
           </Link>
         </Stack>
 
@@ -278,13 +287,19 @@ function ConnectCard({ app }: { app: Application }): JSX.Element {
 }
 
 /** A heading for a part of the sign-in card, with a link to where it is changed. */
-function SectionHeader({ title, action }: { title: string; action: string }): JSX.Element {
+function SectionHeader({ title, action, onAction }: { title: string; action: string; onAction: () => void }): JSX.Element {
   return (
     <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'space-between', mb: 1.5 }}>
       <Typography variant="overline" color="text.secondary">
         {title}
       </Typography>
-      <Link href="#" underline="none" sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.5, fontWeight: 500 }}>
+      <Link
+        component="button"
+        type="button"
+        onClick={onAction}
+        underline="none"
+        sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.5, fontWeight: 500 }}
+      >
         {action}
         <ArrowRight size={16} />
       </Link>
@@ -341,7 +356,7 @@ function SignInPreview(): JSX.Element {
 }
 
 /** What users see when they sign in: a preview, then the theme and the flow behind it. */
-function SignInCard({ app }: { app: Application }): JSX.Element {
+function SignInCard({ app, onOpenTab }: { app: Application; onOpenTab: (label: string) => void }): JSX.Element {
   return (
     <Card variant="outlined">
       <CardContent sx={{ p: { xs: 3, md: 4 } }}>
@@ -354,7 +369,7 @@ function SignInCard({ app }: { app: Application }): JSX.Element {
         <SignInPreview />
 
         <Box sx={{ mt: 4 }}>
-          <SectionHeader title="Theme used" action="Edit in customization" />
+          <SectionHeader title="Theme used" action="Edit in customization" onAction={() => onOpenTab('Customization')} />
           <Stack
             direction="row"
             spacing={1.5}
@@ -366,7 +381,7 @@ function SignInCard({ app }: { app: Application }): JSX.Element {
         </Box>
 
         <Box sx={{ mt: 3 }}>
-          <SectionHeader title="Flows" action="Edit in flows" />
+          <SectionHeader title="Flows" action="Edit in flows" onAction={() => onOpenTab('Flows')} />
           <Stack spacing={1}>
             {['Basic login', 'Self sign-up'].map((flow) => (
               <Typography
@@ -414,8 +429,25 @@ function PlaceholderTab({ title, app }: { title: string; app: Application }): JS
 /** One application: its name, how to connect it, and its settings, a tab each. */
 export default function ApplicationDetails(): JSX.Element {
   const { orgId, appId } = useParams<{ orgId: string; appId: string }>()
-  const app = mockApplications.find((item) => item.id === appId) ?? mockApplications[0]
+  const app = mockApplications.find((item) => item.id === appId)
   const [tab, setTab] = useState(0)
+
+  if (!app) {
+    return (
+      <PageContent>
+        <BackLink to={`/o/${orgId}/applications`}>Back to applications</BackLink>
+        <Stack spacing={2} sx={{ alignItems: 'center', textAlign: 'center', py: 6 }}>
+          <StatusIllustration status={404} width={360} decorative />
+          <Typography variant="h4" component="h1">
+            Application not found
+          </Typography>
+          <Typography variant="body1" color="text.secondary">
+            There is no application with the ID “{appId}” in this organization.
+          </Typography>
+        </Stack>
+      </PageContent>
+    )
+  }
 
   return (
     <PageContent>
@@ -470,23 +502,25 @@ export default function ApplicationDetails(): JSX.Element {
         scrollButtons="auto"
         sx={{ mb: 4, borderBottom: 1, borderColor: 'divider' }}
       >
-        {TABS.map((label) => (
-          <Tab key={label} label={label} />
+        {TABS.map((label, index) => (
+          <Tab key={label} label={label} id={`application-tab-${index}`} aria-controls={`application-tabpanel-${index}`} />
         ))}
       </Tabs>
 
+      <Box role="tabpanel" id={`application-tabpanel-${tab}`} aria-labelledby={`application-tab-${tab}`}>
       {tab === 0 ? (
         <Grid container spacing={3}>
           <Grid size={{ xs: 12, lg: 7, xl: 8 }}>
             <ConnectCard app={app} />
           </Grid>
           <Grid size={{ xs: 12, lg: 5, xl: 4 }}>
-            <SignInCard app={app} />
+            <SignInCard app={app} onOpenTab={(label) => setTab(TABS.indexOf(label))} />
           </Grid>
         </Grid>
       ) : (
         <PlaceholderTab title={TABS[tab]} app={app} />
       )}
+      </Box>
     </PageContent>
   )
 }

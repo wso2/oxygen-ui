@@ -107,6 +107,23 @@ const FLOWS = [
 
 const ORGANIZATION_UNITS = ['Default', 'Engineering', 'Sales']
 
+const NO_OPTIONS: Record<OptionId, boolean> = {
+  password: false,
+  magicLink: false,
+  passkey: false,
+  google: false,
+  github: false,
+  totp: false,
+  smsOtp: false,
+}
+
+/** The sign-in options each pre-configured flow uses, for the preview */
+const FLOW_OPTIONS: Record<string, Record<OptionId, boolean>> = {
+  basic: { ...NO_OPTIONS, password: true },
+  'self-sign-up': { ...NO_OPTIONS, password: true, google: true },
+  passwordless: { ...NO_OPTIONS, magicLink: true, passkey: true },
+}
+
 /** The heading of a step: what to do, and a line of help under it. */
 function StepHeading({ title, children }: { title: string; children?: ReactNode }): JSX.Element {
   return (
@@ -324,6 +341,10 @@ export default function CreateApplication(): JSX.Element {
   const [expanded, setExpanded] = useState<string | null>('credentials')
   const [flowOpen, setFlowOpen] = useState(false)
   const [flow, setFlow] = useState('')
+  // A chosen flow decides the sign-in options; without one, the manual choices do
+  const signIn = (flow && FLOW_OPTIONS[flow]) || enabled
+  // What was created, shown as the result; the sample has no store to add it to
+  const [created, setCreated] = useState<{ name: string; organizationUnit: string; methods: string[] } | null>(null)
 
   const close = () => navigate(`/o/${orgId}/applications`)
   const toggleAll = (method: Method, on: boolean) =>
@@ -356,8 +377,22 @@ export default function CreateApplication(): JSX.Element {
         />
       </FullScreenWizard.Header>
 
-      <FullScreenWizard.Content focusKey={wizard.activeStep}>
-        {wizard.activeStep === 'organizationUnit' && (
+      <FullScreenWizard.Content focusKey={created ? 'created' : wizard.activeStep}>
+        {created && (
+          <Stack spacing={2} sx={{ alignItems: 'flex-start' }}>
+            <IconTile>
+              <ShieldCheck size={20} />
+            </IconTile>
+            <Typography variant="h3" component="h1">
+              {created.name} is created
+            </Typography>
+            <Typography variant="body1" color="text.secondary">
+              In the {created.organizationUnit} organization unit. People sign in with{' '}
+              {created.methods.length > 0 ? created.methods.join(', ') : 'no method yet'}.
+            </Typography>
+          </Stack>
+        )}
+        {!created && wizard.activeStep === 'organizationUnit' && (
           <>
             <StepHeading title="Where does this application belong?">
               <Typography variant="body1" color="text.secondary">
@@ -379,7 +414,7 @@ export default function CreateApplication(): JSX.Element {
           </>
         )}
 
-        {wizard.activeStep === 'details' && (
+        {!created && wizard.activeStep === 'details' && (
           <>
             <StepHeading title="Name your application">
               <Typography variant="body1" color="text.secondary">
@@ -399,7 +434,7 @@ export default function CreateApplication(): JSX.Element {
           </>
         )}
 
-        {wizard.activeStep === 'security' && (
+        {!created && wizard.activeStep === 'security' && (
           <>
             <StepHeading title="Choose how people sign in to your application">
               <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
@@ -479,20 +514,51 @@ export default function CreateApplication(): JSX.Element {
       </FullScreenWizard.Content>
 
       <FullScreenWizard.Footer>
-        <Button variant="outlined" onClick={wizard.isFirst ? close : wizard.back} sx={{ mr: 'auto' }}>
-          {wizard.isFirst ? 'Cancel' : 'Back'}
-        </Button>
-        <Button
-          variant="contained"
-          startIcon={wizard.isLast ? <ShieldCheck size={18} /> : undefined}
-          onClick={wizard.isLast ? () => navigate(`/o/${orgId}/applications/1`) : wizard.next}
-        >
-          {wizard.isLast ? 'Create application' : 'Continue'}
-        </Button>
+        {created ? (
+          <>
+            <Button
+              variant="outlined"
+              onClick={() => {
+                setCreated(null)
+                wizard.goTo('organizationUnit')
+              }}
+              sx={{ mr: 'auto' }}
+            >
+              Create another
+            </Button>
+            <Button variant="contained" onClick={close}>
+              Go to applications
+            </Button>
+          </>
+        ) : (
+          <>
+            <Button variant="outlined" onClick={wizard.isFirst ? close : wizard.back} sx={{ mr: 'auto' }}>
+              {wizard.isFirst ? 'Cancel' : 'Back'}
+            </Button>
+            <Button
+              variant="contained"
+              startIcon={wizard.isLast ? <ShieldCheck size={18} /> : undefined}
+              onClick={
+                wizard.isLast
+                  ? () =>
+                      setCreated({
+                        name,
+                        organizationUnit,
+                        methods: METHODS.flatMap((method) => method.options)
+                          .filter((option) => signIn[option.id])
+                          .map((option) => option.label),
+                      })
+                  : wizard.next
+              }
+            >
+              {wizard.isLast ? 'Create application' : 'Continue'}
+            </Button>
+          </>
+        )}
       </FullScreenWizard.Footer>
 
       <FullScreenWizard.Preview>
-        <SignInPreview appName={name} enabled={enabled} />
+        <SignInPreview appName={name} enabled={signIn} />
       </FullScreenWizard.Preview>
     </FullScreenWizard>
   )

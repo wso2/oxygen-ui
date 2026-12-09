@@ -48,7 +48,7 @@ export default function Projects(): JSX.Element {
       <PageTitle>
         <PageTitle.Header>All projects</PageTitle.Header>
         <PageTitle.Actions>
-          <Button variant="contained" startIcon={<Plus size={18} />} onClick={() => navigate(`/o/${orgId}/projects/new`)}>
+          <Button variant="contained" startIcon={<Plus size={18} />} onClick={() => console.log('Add project clicked')}>
             Add project
           </Button>
         </PageTitle.Actions>

@@ -32,7 +32,8 @@ export default function GateLayout(): JSX.Element {
           sx={{
             position: 'fixed',
             top: '3.7rem',
-            left: '8rem',
+            // Nearer the edge on phones, where the login page's controls take the row below
+            left: { xs: '1rem', sm: '8rem' },
             // The same row height as the login page's top-right controls, so the two line up
             height: 46,
             alignItems: 'center',

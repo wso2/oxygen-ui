@@ -41,6 +41,6 @@ export const Default: Story = {
   play: async ({ canvas }) => {
     // An error that may pass on its own offers Retry in place of going home
     await expect(canvas.getByRole('button', { name: 'Retry' })).toBeVisible();
-    await expect(canvas.queryByRole('button', { name: 'Go to homepage' })).toBeNull();
+    await expect(canvas.queryByRole('link', { name: 'Go to homepage' })).toBeNull();
   },
 };

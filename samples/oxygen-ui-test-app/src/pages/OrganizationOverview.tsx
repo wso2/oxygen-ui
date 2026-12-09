@@ -31,7 +31,7 @@ import {
 } from '@wso2/oxygen-ui'
 import { ArrowRight, Bot, Box as BoxIcon, Group, Languages, Plus } from '@wso2/oxygen-ui-icons-react'
 import type { JSX, ReactNode } from 'react'
-import { Link as NavigateLink, useNavigate, useParams } from 'react-router'
+import { Link as NavigateLink, useParams } from 'react-router'
 import { mockOrganizations, mockProjects, mockUser } from '../mock-data'
 
 /** How many projects the overview lists before "More projects". */
@@ -105,7 +105,6 @@ function ActionRow({ children, to = '#' }: { children: ReactNode; to?: string })
 }
 
 export default function OrganizationOverview(): JSX.Element {
-  const navigate = useNavigate()
   const { orgId } = useParams<{ orgId: string }>()
   const organization = mockOrganizations.find((org) => org.orgId === orgId) ?? mockOrganizations[0]
   const projectsPath = `/o/${organization.orgId}/projects`
@@ -159,7 +158,7 @@ export default function OrganizationOverview(): JSX.Element {
             {mockProjects.length}
           </Typography>
           <Box sx={{ flex: 1 }} />
-          <Button variant="outlined" startIcon={<Plus size={18} />} onClick={() => navigate(`${projectsPath}/new`)}>
+          <Button variant="outlined" startIcon={<Plus size={18} />} onClick={() => console.log('Create project clicked')}>
             Create project
           </Button>
         </Stack>

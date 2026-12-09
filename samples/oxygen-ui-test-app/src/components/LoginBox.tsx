@@ -17,7 +17,7 @@
  */
 
 import type { JSX, ReactNode } from 'react'
-import { Box, Button, Divider, Link, Stack, Typography } from '@wso2/oxygen-ui'
+import { Box, Button, Divider, Stack, Typography } from '@wso2/oxygen-ui'
 import { Building2, ChoreoLabs, GitHub, Google } from '@wso2/oxygen-ui-icons-react'
 import { useNavigate } from 'react-router'
 
@@ -77,14 +77,15 @@ export default function LoginBox(): JSX.Element {
 
       <Divider sx={{ mt: 5, mb: 3 }} />
       <Typography variant="body2" color="text.secondary" sx={{ textAlign: 'center' }}>
+        {/* The sample has no policy pages, so the names are text, not links that go nowhere */}
         By continuing, you agree to the{' '}
-        <Link href="#terms" color="textPrimary">
+        <Box component="span" sx={{ color: 'text.primary', fontWeight: 500 }}>
           Terms of Service
-        </Link>{' '}
+        </Box>{' '}
         and{' '}
-        <Link href="#privacy" color="textPrimary">
+        <Box component="span" sx={{ color: 'text.primary', fontWeight: 500 }}>
           Privacy Policy
-        </Link>
+        </Box>
         .
       </Typography>
     </Box>

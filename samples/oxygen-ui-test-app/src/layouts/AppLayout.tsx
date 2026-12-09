@@ -83,7 +83,7 @@ function activeItemFor(path: string): string {
   if (/^\/o\/[^/]+\/applications(\/[^/]+)?$/.test(route)) return 'org-applications'
   if (route.endsWith('/integrations')) return 'integrations'
   // The integration editor and the create page belong to Integrations
-  if (route.includes('/components')) return 'integrations'
+  if (route.includes('/components') || route.endsWith('/component-list')) return 'integrations'
   return 'org-overview'
 }
 

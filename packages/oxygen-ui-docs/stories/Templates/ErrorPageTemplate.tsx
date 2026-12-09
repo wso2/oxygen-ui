@@ -22,6 +22,8 @@ import React from 'react';
 
 // The error page the 404 and 500 templates share. Not a story file, so it is not in the sidebar.
 export interface ErrorPageProps {
+  /** Where Go to homepage leads. It navigates, so it is a link. */
+  homeHref?: string;
   status: 404 | 500;
   title: string;
   message: string;
@@ -33,7 +35,7 @@ export interface ErrorPageProps {
  * then the main action, and a line to reach support. An error that may pass on its own, such as a 500,
  * offers Retry as the main action, in place of going home.
  */
-export const ErrorPage = ({ status, title, message, suggestion }: ErrorPageProps) => {
+export const ErrorPage = ({ status, title, message, suggestion, homeHref = '/' }: ErrorPageProps) => {
   const canRetry = status === 500;
   return (
     <Box sx={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', p: 3 }}>
@@ -58,7 +60,7 @@ export const ErrorPage = ({ status, title, message, suggestion }: ErrorPageProps
               Retry
             </Button>
           ) : (
-            <Button variant="contained" startIcon={<Home size={18} />}>
+            <Button variant="contained" href={homeHref} startIcon={<Home size={18} />}>
               Go to homepage
             </Button>
           )}

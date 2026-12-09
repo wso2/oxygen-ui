@@ -76,5 +76,6 @@ export default function IntegrationTypeCard({
     </Form.CardButton>
   )
 
-  return tooltipText ? <Tooltip title={tooltipText}>{card}</Tooltip> : card
+  // describeChild: the hint describes the card, and its title stays its name
+  return tooltipText ? <Tooltip title={tooltipText} describeChild>{card}</Tooltip> : card
 }
