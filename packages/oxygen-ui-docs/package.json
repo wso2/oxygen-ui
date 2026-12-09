@@ -19,7 +19,7 @@
     "documentation",
     "storybook"
   ],
-  "author": "WSO2 LLC",
+  "author": "Choreo Labs LLC",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
@@ -64,7 +64,22 @@
     "targets": {
       "build": {
         "dependsOn": [
-          "^build"
+          "^build",
+          {
+            "projects": [
+              "@wso2/oxygen-ui-test-app"
+            ],
+            "target": "build"
+          }
+        ],
+        "inputs": [
+          "production",
+          "^production",
+          "{workspaceRoot}/samples/oxygen-ui-test-app/**/*"
+        ],
+        "outputs": [
+          "{projectRoot}/dist",
+          "{projectRoot}/.storybook/public/sample"
         ]
       }
     }

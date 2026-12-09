@@ -71,12 +71,29 @@ function loadConfig() {
 
 const APP_CONFIG = loadConfig();
 
+// A runtime theme's path in config.js is relative to the app, not to the page. The development server's
+// BrowserRouter has nested paths such as /o/default/projects/default, against which a relative path breaks.
+// Production uses HashRouter, so its page path never changes and the relative path works as it is.
+function resolveThemeUrl(path: string): string {
+  if (import.meta.env.PROD) {
+    return path;
+  }
+  try {
+    return new URL(path, window.location.origin + import.meta.env.BASE_URL).href;
+  } catch {
+    // A malformed URL, such as `http://`: leave it as it is, so the theme loader rejects that theme
+    // and the app still starts with the built-in themes
+    return path;
+  }
+}
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <OxygenUIThemeProvider 
       themes={[
-        { key: 'acrylicPurple', label: 'Acrylic Purple Theme', theme: AcrylicPurpleTheme },
+        // Default comes first and is the theme the app opens in
         { key: 'default', label: 'Default Theme', theme: OxygenTheme },
+        { key: 'acrylicPurple', label: 'Acrylic Purple Theme', theme: AcrylicPurpleTheme },
         { key: 'highContrast', label: 'High Contrast Theme', theme: HighContrastTheme },
         { key: 'classic', label: 'Classic Theme', theme: ClassicTheme },
         { key: 'paleGray', label: 'Pale Gray Theme', theme: PaleGrayTheme },
@@ -84,7 +101,7 @@ createRoot(document.getElementById('root')!).render(
           (theme) => ({
             key: theme.key,
             label: theme.label,
-            theme: typeof theme.theme === 'string' ? theme.theme : createOxygenTheme(theme.theme),
+            theme: typeof theme.theme === 'string' ? resolveThemeUrl(theme.theme) : createOxygenTheme(theme.theme),
           })
         ) ?? [])
       ]}

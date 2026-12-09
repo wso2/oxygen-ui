@@ -382,10 +382,25 @@ export const SidebarItem: React.FC<SidebarItemProps> = ({
   // Parent should appear selected when collapsed and has an active child
   const shouldShowSelected = (isActive && !hasNestedItems) || (collapsed && hasActiveChild);
 
+  // With a link, the item button renders as the link element itself (a router Link or an <a>), so the
+  // item is one control: wrapping the button in the link would nest a focusable button inside a link,
+  // with two tab stops for one item.
+  const linkProps = link
+    ? { component: link.type as React.ElementType, ...(link.props as Record<string, unknown>) }
+    : {};
+  // The link's own click handler runs first, then the item's
+  const linkOnClick = (link?.props as { onClick?: (event: React.MouseEvent<HTMLElement>) => void } | undefined)
+    ?.onClick;
+  const handleItemClick = (event: React.MouseEvent<HTMLElement>) => {
+    linkOnClick?.(event);
+    handleClick(event);
+  };
+
   const buttonContent = (
     <SidebarItemButton
+      {...linkProps}
       selected={shouldShowSelected}
-      onClick={handleClick}
+      onClick={handleItemClick}
       ownerState={ownerState}
       sx={sx}
       aria-label={collapsed && tooltipLabel ? tooltipLabel : undefined}
@@ -407,14 +422,7 @@ export const SidebarItem: React.FC<SidebarItemProps> = ({
     </SidebarItemButton>
   );
 
-  // Wrap button content with link if provided
-  const wrappedContent = link ? (
-    <>
-      {React.cloneElement(link, {}, buttonContent)}
-    </>
-  ) : (
-    buttonContent
-  );
+  const wrappedContent = buttonContent;
 
   // For collapsed state with nested items, use a wrapper div for hover events
   const collapsedWithNested = collapsed && hasNestedItems;

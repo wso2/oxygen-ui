@@ -16,9 +16,10 @@
  * under the License.
  */
 
-import { Button, Divider, Form, PageTitle, PageContent, Stack } from '@wso2/oxygen-ui'
+import { Divider, Form, PageTitle, PageContent, Stack, Typography } from '@wso2/oxygen-ui'
 import { useState, type JSX } from 'react'
-import { Link as NavigateLink, useParams } from 'react-router'
+import { useParams } from 'react-router'
+import BackLink from '../components/BackLink'
 import { ExternalLinkIcon, Import, Network, WSO2 } from '@wso2/oxygen-ui-icons-react'
 import {
   IntegrationTypeCard,
@@ -35,15 +36,15 @@ export default function ComponentCreate(): JSX.Element {
   if (page === 'select-type') {
     return (
       <PageContent>
+        <BackLink to={`/o/${orgId}/projects/${id}/integrations`}>Back to integrations</BackLink>
         <PageTitle>
-          <PageTitle.BackButton component={<NavigateLink to={`/o/${orgId}/projects/${id}`} />} />
           <PageTitle.Header>Get started  with your Integration</PageTitle.Header>
           <PageTitle.SubHeader>Follow the steps below to create a new integration</PageTitle.SubHeader>
         </PageTitle>
 
-        <Stack maxWidth="xl" mx="auto" spacing={2}>
+        <Stack spacing={2} sx={{ maxWidth: 'xl', mx: 'auto' }}>
           <Stack direction="row" spacing={2}>
-            <Form.Stack direction="row" width="md">
+            <Form.Stack direction="row" sx={{ width: 'md' }}>
               <IntegrationTypeCard
                 icon={Network}
                 title="Create a new Integration"
@@ -78,10 +79,23 @@ export default function ComponentCreate(): JSX.Element {
                 description="Sample Integration 2"
                 icon={<WSO2 />}
               />
+              {/* The card is the control, so its label is text: a button inside it would be a second control */}
               <Form.CardButton alignItems="center" sx={{ width: 280 }}>
-                <Button variant="text" size="small" endIcon={<ExternalLinkIcon size={16} />}>
-                  View more samples..
-                </Button>
+                <Typography
+                  component="span"
+                  variant="button"
+                  // Orange text on a light surface uses the darker shade, as the theme's links do
+                  sx={(theme) => ({
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: 0.5,
+                    color: theme.vars?.palette.primary.main,
+                    ...theme.applyStyles('light', { color: theme.vars?.palette.primary.dark }),
+                  })}
+                >
+                  View more samples
+                  <ExternalLinkIcon size={16} aria-hidden />
+                </Typography>
               </Form.CardButton>
             </SampleIntegrationsSection>
           </Stack>
@@ -92,8 +106,8 @@ export default function ComponentCreate(): JSX.Element {
 
   return (
     <PageContent>
+      <BackLink onClick={() => setPage('select-type')}>Back to integration types</BackLink>
       <PageTitle>
-        <PageTitle.BackButton onClick={() => setPage('select-type')} />
         <PageTitle.Header>Import your Integration</PageTitle.Header>
         <PageTitle.SubHeader>Follow the steps below to import your integration</PageTitle.SubHeader>
       </PageTitle>

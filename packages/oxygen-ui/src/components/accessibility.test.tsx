@@ -49,6 +49,7 @@ import type { AppSwitcherFooterProps } from './AppSwitcher/AppSwitcherFooter';
 import NotificationPanel from './NotificationPanel/NotificationPanel';
 import { useNotificationPanel } from './NotificationPanel/context';
 import FullScreenWizard from './FullScreenWizard/FullScreenWizard';
+import { Sidebar } from './Sidebar';
 
 const renderWithTheme = (ui: React.ReactElement) =>
   render(<OxygenUIThemeProvider>{ui}</OxygenUIThemeProvider>);
@@ -186,6 +187,26 @@ describe('ThemeSwitcher', () => {
     );
 
     expect(screen.getByRole('combobox', { name: 'Theme' })).toBeDefined();
+  });
+
+  it('leaves no gap in the outline for a hidden label', () => {
+    const { container } = render(
+      <OxygenUIThemeProvider themes={[{ key: 'classic', label: 'Classic', theme: ClassicTheme }]}>
+        <ThemeSwitcher />
+      </OxygenUIThemeProvider>,
+    );
+
+    expect(container.querySelector('legend')?.textContent).not.toContain('Theme');
+  });
+
+  it('leaves a gap in the outline for a shown label', () => {
+    const { container } = render(
+      <OxygenUIThemeProvider themes={[{ key: 'classic', label: 'Classic', theme: ClassicTheme }]}>
+        <ThemeSwitcher showLabel />
+      </OxygenUIThemeProvider>,
+    );
+
+    expect(container.querySelector('legend')?.textContent).toBe('Theme');
   });
 });
 
@@ -1484,5 +1505,46 @@ describe('ContextSwitcher', () => {
     expect(screen.getByRole('listbox', {hidden: true})).toBeDefined();
     expect(screen.getByText('Choreo Labs')).toBeDefined();
     expect(screen.getByText('Invited organizations')).toBeDefined();
+  });
+});
+
+describe('Sidebar.Item', () => {
+  it('renders an item with a link as one link, without a button inside it', () => {
+    renderWithTheme(
+      <Sidebar activeItem="projects">
+        <Sidebar.Nav>
+          <Sidebar.Category>
+            <Sidebar.Item id="projects" link={<a href="/projects" />}>
+              <Sidebar.ItemLabel>Projects</Sidebar.ItemLabel>
+            </Sidebar.Item>
+          </Sidebar.Category>
+        </Sidebar.Nav>
+      </Sidebar>,
+    );
+
+    const link = screen.getByRole('link', { name: 'Projects' });
+    expect(link.getAttribute('href')).toBe('/projects');
+    expect(within(link).queryByRole('button')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Projects' })).toBeNull();
+  });
+
+  it('runs the link\'s own click handler, and the sidebar\'s', () => {
+    const onLinkClick = vi.fn();
+    const onSelect = vi.fn();
+    renderWithTheme(
+      <Sidebar activeItem="home" onSelect={onSelect}>
+        <Sidebar.Nav>
+          <Sidebar.Category>
+            <Sidebar.Item id="projects" link={<a href="#projects" onClick={onLinkClick} />}>
+              <Sidebar.ItemLabel>Projects</Sidebar.ItemLabel>
+            </Sidebar.Item>
+          </Sidebar.Category>
+        </Sidebar.Nav>
+      </Sidebar>,
+    );
+
+    fireEvent.click(screen.getByRole('link', { name: 'Projects' }));
+    expect(onLinkClick).toHaveBeenCalledTimes(1);
+    expect(onSelect).toHaveBeenCalledWith('projects');
   });
 });

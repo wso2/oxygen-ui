@@ -97,7 +97,9 @@ export default {
         ],
         'Animations',
         'Templates', [
-          'Overview',
+          'List Templates',
+          'Dashboard',
+          'Login',
           '*',
         ],
         'Utils', [

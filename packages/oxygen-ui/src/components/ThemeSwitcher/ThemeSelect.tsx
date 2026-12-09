@@ -18,6 +18,7 @@
 
 import { useId } from 'react';
 import { Select, MenuItem, FormControl, InputLabel, SelectChangeEvent } from '@mui/material';
+import type { SxProps, Theme } from '@mui/material/styles';
 import { visuallyHidden } from '@mui/utils';
 import { useThemeSwitcher } from '../../contexts/OxygenUIThemeProvider/OxygenUIThemeProvider';
 
@@ -76,16 +77,17 @@ export default function ThemeSelect({
     <FormControl size={size} variant={variant} sx={{ minWidth: 120, ...sx }}>
       {/* Keep the label visually hidden when showLabel is false so the
           select still has an accessible name (WCAG 4.1.2). */}
-      <InputLabel id={labelId} sx={showLabel ? undefined : visuallyHidden}>
+      <InputLabel id={labelId} sx={showLabel ? undefined : (visuallyHidden as SxProps<Theme>)}>
         {label}
       </InputLabel>
       <Select
         labelId={ labelId }
         value={ currentTheme }
         onChange={ handleChange }
-        // Keep label in sync with InputLabel so the outlined notch matches,
-        // even when the label is visually hidden.
-        label={ label }
+        // The outlined border leaves a gap (notch) for the label it is given, so it gets the label only
+        // when it shows. A hidden label would leave an empty gap in the border; labelId above still
+        // names the select for assistive technology.
+        label={ showLabel ? label : undefined }
       >
         { themes.map((themeOption) => (
           <MenuItem key={themeOption.key} value={themeOption.key}>

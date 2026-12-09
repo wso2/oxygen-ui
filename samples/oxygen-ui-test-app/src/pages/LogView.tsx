@@ -45,8 +45,9 @@ import {
   AlertTriangle,
   Info,
 } from '@wso2/oxygen-ui-icons-react'
-import { Link as NavigateLink, useParams } from 'react-router'
+import { useParams } from 'react-router'
 import { useState, type JSX } from 'react'
+import BackLink from '../components/BackLink'
 
 interface LogEntry {
   id: string
@@ -185,8 +186,8 @@ export default function LogView(): JSX.Element {
   return (
     <PageContent>
       {/* Header */}
+      <BackLink to={`/o/${orgId}/analytics`}>Back to analytics</BackLink>
       <PageTitle>
-        <PageTitle.BackButton component={<NavigateLink to={`/o/${orgId}/analytics`} />} />
         <PageTitle.Header>Activity Logs</PageTitle.Header>
         <PageTitle.SubHeader>View and monitor authentication events and system activities</PageTitle.SubHeader>
         <PageTitle.Actions>
@@ -226,8 +227,9 @@ export default function LogView(): JSX.Element {
             </Box>
 
             <FormControl sx={{ minWidth: 150 }}>
-              <FormLabel>Level</FormLabel>
-              <Select value={levelFilter} onChange={(e) => setLevelFilter(e.target.value)}>
+              <FormLabel id="level-label">Level</FormLabel>
+              <Select
+                labelId="level-label" value={levelFilter} onChange={(e) => setLevelFilter(e.target.value)}>
                 <MenuItem value="all">All Levels</MenuItem>
                 <MenuItem value="success">Success</MenuItem>
                 <MenuItem value="info">Info</MenuItem>
@@ -237,8 +239,9 @@ export default function LogView(): JSX.Element {
             </FormControl>
 
             <FormControl sx={{ minWidth: 180 }}>
-              <FormLabel>Component</FormLabel>
-              <Select value={componentFilter} onChange={(e) => setComponentFilter(e.target.value)}>
+              <FormLabel id="component-label">Component</FormLabel>
+              <Select
+                labelId="component-label" value={componentFilter} onChange={(e) => setComponentFilter(e.target.value)}>
                 <MenuItem value="all">All Components</MenuItem>
                 <MenuItem value="Authentication">Authentication</MenuItem>
                 <MenuItem value="MFA">MFA</MenuItem>
@@ -291,7 +294,7 @@ export default function LogView(): JSX.Element {
                           </Typography>
                         </Box>
 
-                        <Typography variant="body2" fontWeight={500}>
+                        <Typography variant="body2" sx={{ fontWeight: 500 }}>
                           {log.message}
                         </Typography>
 

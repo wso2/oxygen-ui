@@ -36,7 +36,7 @@ export default function IntegrationTypeCard({
   onClick,
 }: IntegrationTypeCardProps): JSX.Element {
   const Icon = icon;
-  return (
+  const card = (
     <Form.CardButton
       alignItems="center"
       onClick={onClick}
@@ -44,23 +44,22 @@ export default function IntegrationTypeCard({
     >
       <Form.CardHeader
         title={
-          <Stack direction="row" spacing={1} alignItems="center">
+          <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
             <Form.Subheader noWrap>{title}</Form.Subheader>
             {tooltipText && (
+              // A hint only: the tooltip is on the card, since a card button cannot hold another control
               <Form.DisappearingCardButtonContent>
-                <Tooltip title={tooltipText}>
-                  <CircleQuestionMark size={16} />
-                </Tooltip>
+                <CircleQuestionMark size={16} aria-hidden />
               </Form.DisappearingCardButtonContent>
             )}
           </Stack>
         }
       />
       <Form.CardContent>
-        <Box display="flex" py={2} justifyContent="center" alignItems="center">
+        <Box sx={{ display: 'flex', py: 2, justifyContent: 'center', alignItems: 'center' }}>
           <Icon size={140} className="integration-type-card-icon" />
         </Box>
-        <Box textAlign="center" width="100%">
+        <Box sx={{ textAlign: 'center', width: '100%' }}>
           <Typography
             variant="caption"
             sx={{
@@ -76,4 +75,7 @@ export default function IntegrationTypeCard({
       </Form.CardContent>
     </Form.CardButton>
   )
+
+  // describeChild: the hint describes the card, and its title stays its name
+  return tooltipText ? <Tooltip title={tooltipText} describeChild>{card}</Tooltip> : card
 }

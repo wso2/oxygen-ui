@@ -26,6 +26,10 @@ import { Default as LoginTemplate } from './LoginTemplate.stories';
 import { Default as CreateServiceFormTemplate } from './CreateServiceFormTemplate.stories';
 import { Default as WizardTemplate } from './WizardTemplate.stories';
 import { Default as FormValidationTemplate } from './FormValidationTemplate.stories';
+import { Default as ListingTemplate } from './Listing.stories';
+import { Default as NotFoundErrorPageTemplate } from './NotFoundErrorPage.stories';
+import { Default as ServerErrorPageTemplate } from './ServerErrorPage.stories';
+import { Default as FullScreenWizardTemplate } from './FullScreenWizard.stories';
 
 const meta: Meta = {
   title: 'Templates',
@@ -65,7 +69,7 @@ const templates: TemplateCard[] = [
   {
     id: 'login',
     title: 'Login',
-    description: 'A comprehensive login template with social login options and form validation',
+    description: 'A full-height split screen: what the product does, and a sign-in panel with Google, GitHub and SSO',
     previewUrl: '/templates/login',
     liveUrl: '/story/templates-login--default',
     component: LoginTemplate,
@@ -73,7 +77,7 @@ const templates: TemplateCard[] = [
   {
     id: 'dashboard',
     title: 'Dashboard',
-    description: 'A comprehensive dashboard template with stats cards, activity feed, and sidebar',
+    description: "An organization's home: a greeting, shortcut cards for shared settings, and the latest projects",
     previewUrl: '/templates/dashboard',
     liveUrl: '/story/templates-dashboard--default',
     component: DashboardTemplate,
@@ -81,7 +85,7 @@ const templates: TemplateCard[] = [
   {
     id: 'empty-state',
     title: 'Empty State',
-    description: 'A clean empty state template with centered call-to-action for new projects or features',
+    description: 'A list page with nothing in it yet: the status illustration, what is missing, and the one action that fills it',
     previewUrl: '/templates/empty-state',
     liveUrl: '/story/templates-empty-state--default',
     component: EmptyStateTemplate,
@@ -89,7 +93,7 @@ const templates: TemplateCard[] = [
   {
     id: 'tabbed-content',
     title: 'Tabbed Content',
-    description: 'A full-width content area with tab navigation for organized data sections',
+    description: 'A details page: an editable header with icon, name and type, then its settings in tabs',
     previewUrl: '/templates/tabbed-content',
     liveUrl: '/story/templates-tabbed-content--default',
     component: TabbedContentTemplate,
@@ -117,6 +121,38 @@ const templates: TemplateCard[] = [
     previewUrl: '/templates/form-validation',
     liveUrl: '/story/templates-form-validation--default',
     component: FormValidationTemplate,
+  },
+  {
+    id: 'listing',
+    title: 'Listing',
+    description: 'Items as card rows with an icon, tag, status and named row actions, and pagination',
+    previewUrl: '/templates/listing',
+    liveUrl: '/story/templates-listing--default',
+    component: ListingTemplate,
+  },
+  {
+    id: '404-error-page',
+    title: '404 Error Page',
+    description: 'A centred page-not-found page with the status illustration, Go back and Go to homepage',
+    previewUrl: '/templates/404-error-page',
+    liveUrl: '/story/templates-404-error-page--default',
+    component: NotFoundErrorPageTemplate,
+  },
+  {
+    id: '500-error-page',
+    title: '500 Error Page',
+    description: 'A centred server error page with the status illustration, Go back and Retry as the main action',
+    previewUrl: '/templates/500-error-page',
+    liveUrl: '/story/templates-500-error-page--default',
+    component: ServerErrorPageTemplate,
+  },
+  {
+    id: 'full-screen-wizard',
+    title: 'Full-Screen Wizard',
+    description: 'A create flow that takes over the screen, with breadcrumbs, step actions and a live preview of the choices',
+    previewUrl: '/templates/full-screen-wizard',
+    liveUrl: '/story/templates-full-screen-wizard--default',
+    component: FullScreenWizardTemplate,
   },
 ];
 
@@ -220,7 +256,7 @@ export const ListTemplates: Story = {
         </Typography>
       </Box>
 
-      <Grid container spacing={1} gap={4}>
+      <Grid container spacing={1} sx={{ gap: 4 }}>
         {templates.map((template) => (
           <Grid size={5}>
             <TemplatePreview template={template} />

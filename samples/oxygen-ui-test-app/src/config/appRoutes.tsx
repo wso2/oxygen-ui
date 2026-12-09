@@ -18,12 +18,15 @@
 
 import { type RouteProps, Navigate } from 'react-router'
 import DefaultLayout from '../layouts/DefaultLayout'
-import HomePage from '../pages/HomePage'
 import LoginPage from '../pages/LoginPage'
+import ComponentList from '../pages/ComponentList'
 import GateLayout from '../layouts/GateLayout'
 import ProjectOverview from '../pages/ProjectOverview'
 import ComponentCreate from '../pages/ComponentCreate'
-import ComponentList from '../pages/ComponentList'
+import Applications from '../pages/Applications'
+import ApplicationDetails from '../pages/ApplicationDetails'
+import CreateApplication from '../pages/CreateApplication'
+import Integrations from '../pages/Integrations'
 import EmptyComponentList from '../pages/EmptyComponentList'
 import LogView from '../pages/LogView'
 import LoginEditorView from '../pages/LoginEditorView'
@@ -32,7 +35,11 @@ import ErrorPage from '../pages/ErrorPage'
 import AppLayout from '../layouts/AppLayout'
 import AnalyticsOverview from '../pages/Analytics'
 import Projects from '../pages/Projects'
-import Organizations from '../pages/Organizations'
+import OrganizationOverview from '../pages/OrganizationOverview'
+import Groups from '../pages/Groups'
+import Connections from '../pages/Connections'
+import Translations from '../pages/Translations'
+import TranslationDetails from '../pages/TranslationDetails'
 
 /**
  * Interface representing an application route configuration.
@@ -75,7 +82,13 @@ export interface AppRoute extends Omit<RouteProps, 'children'> {
 const appRoutes: AppRoute[] = [
   {
     path: '/',
-    element: <Navigate to="/login" replace />,
+    // Lands on the first organization's overview
+    element: <Navigate to="/o/default" replace />,
+  },
+  {
+    // A full-screen wizard, outside the console layout
+    path: '/o/:orgId/applications/new',
+    element: <CreateApplication />,
   },
   {
     element: <GateLayout />,
@@ -92,9 +105,51 @@ const appRoutes: AppRoute[] = [
     element: <AppLayout />,
     children: [
       {
-        path: '/organizations',
-        element: <Organizations />,
-        label: 'Organizations',
+        path: '/o/:orgId',
+        element: <OrganizationOverview />,
+        label: 'Home',
+        showInNav: false,
+      },
+      {
+        path: '/o/:orgId/translations',
+        element: <Translations />,
+        label: 'Translations',
+        showInNav: false,
+      },
+      {
+        path: '/o/:orgId/translations/:code',
+        element: <TranslationDetails />,
+        label: 'Translation',
+        showInNav: false,
+      },
+      {
+        path: '/o/:orgId/connections',
+        element: <Connections />,
+        label: 'Connections',
+        showInNav: false,
+      },
+      {
+        path: '/o/:orgId/groups',
+        element: <Groups />,
+        label: 'Groups',
+        showInNav: false,
+      },
+      {
+        path: '/o/:orgId/applications',
+        element: <Applications />,
+        label: 'Applications',
+        showInNav: false,
+      },
+      {
+        path: '/o/:orgId/applications/:appId',
+        element: <ApplicationDetails />,
+        label: 'Application',
+        showInNav: false,
+      },
+      {
+        path: '/o/:orgId/projects/:id/integrations',
+        element: <Integrations />,
+        label: 'Integrations',
         showInNav: false,
       },
       {
@@ -116,9 +171,9 @@ const appRoutes: AppRoute[] = [
         showInNav: false,
       },
       {
-        path: '/o/:orgId/projects/:id/components',
+        path: '/o/:orgId/projects/:id/component-list',
         element: <ComponentList />,
-        label: 'Components',
+        label: 'Component List',
         showInNav: false,
       },
       {
@@ -152,7 +207,7 @@ const appRoutes: AppRoute[] = [
         showInNav: false,
       },
       {
-        path: '/settings',
+        path: '/o/:orgId/settings',
         element: <SettingsPage />,
         label: 'Organization Settings',
         showInNav: false,
@@ -162,12 +217,6 @@ const appRoutes: AppRoute[] = [
   {
     element: <DefaultLayout />,
     children: [
-      {
-        path: '/Home',
-        element: <HomePage />,
-        label: 'Home',
-        showInNav: false,
-      },
       {
         path: '/error',
         element: <ErrorPage />,

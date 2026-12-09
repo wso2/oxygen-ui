@@ -22,12 +22,13 @@ import {
   Card,
   CardContent,
   Typography,
-  IconButton,
   Grid,
+  StatusIllustration,
 } from '@wso2/oxygen-ui'
-import { ArrowLeft, Plus, FileText, Download, BookOpen } from '@wso2/oxygen-ui-icons-react'
+import { Plus, FileText, Download, BookOpen } from '@wso2/oxygen-ui-icons-react'
 import { useNavigate, useParams } from 'react-router'
 import type { JSX } from 'react'
+import BackLink from '../components/BackLink'
 
 interface QuickStartCard {
   icon: JSX.Element
@@ -39,7 +40,8 @@ interface QuickStartCard {
 
 export default function EmptyComponentList(): JSX.Element {
   const navigate = useNavigate()
-  const { id } = useParams<{ id: string }>()
+  const { id, orgId } = useParams<{ id: string; orgId: string }>()
+  const projectPath = `/o/${orgId}/projects/${id}`
 
   const quickStartCards: QuickStartCard[] = [
     {
@@ -47,7 +49,7 @@ export default function EmptyComponentList(): JSX.Element {
       title: 'Create Component',
       description: 'Start building your authentication flow from scratch',
       action: 'Create New',
-      onClick: () => navigate(`/projects/${id}/components/new`),
+      onClick: () => navigate(`${projectPath}/components/new`),
     },
     {
       icon: <Download size={32} />,
@@ -75,10 +77,8 @@ export default function EmptyComponentList(): JSX.Element {
   return (
     <Box sx={{ p: 3, maxWidth: '1400px', mx: 'auto' }}>
       {/* Header */}
+      <BackLink to={`${projectPath}/integrations`}>Back to integrations</BackLink>
       <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, mb: 4 }}>
-        <IconButton onClick={() => navigate(`/projects/${id}`)}>
-          <ArrowLeft size={20} />
-        </IconButton>
         <Box sx={{ flexGrow: 1 }}>
           <Typography variant="h4">Components</Typography>
           <Typography variant="body2" color="text.secondary">
@@ -89,21 +89,8 @@ export default function EmptyComponentList(): JSX.Element {
 
       {/* Empty State */}
       <Box sx={{ textAlign: 'center', py: 6 }}>
-        <Box
-          sx={{
-            width: 120,
-            height: 120,
-            borderRadius: '50%',
-            bgcolor: 'action.hover',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            mx: 'auto',
-            mb: 3,
-          }}
-        >
-          <FileText size={60} style={{ opacity: 0.5 }} />
-        </Box>
+        {/* The heading below says what is empty, so the illustration is decorative */}
+        <StatusIllustration status="no-records" width={360} decorative sx={{ mx: 'auto', mb: 3, display: 'block' }} />
 
         <Typography variant="h5" gutterBottom>
           No Components Yet
@@ -117,7 +104,7 @@ export default function EmptyComponentList(): JSX.Element {
           variant="contained"
           size="large"
           startIcon={<Plus size={20} />}
-          onClick={() => navigate(`/projects/${id}/components/new`)}
+          onClick={() => navigate(`${projectPath}/components/new`)}
           sx={{ mb: 6 }}
         >
           Create Your First Component

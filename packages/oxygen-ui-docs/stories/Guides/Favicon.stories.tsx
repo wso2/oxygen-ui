@@ -106,12 +106,11 @@ export const Overview: Story = {
           </Typography>
           <Stack spacing={2} sx={{ mt: 2 }}>
             {FAVICONS.map(({ file, theme, mark, background }) => (
-              <Stack key={file} direction="row" spacing={3} alignItems="center">
+              <Stack key={file} direction="row" spacing={3} sx={{ alignItems: 'center' }}>
                 <Stack
                   direction="row"
                   spacing={2}
-                  alignItems="flex-end"
-                  sx={{ p: 1.5, borderRadius: 1, border: 1, borderColor: 'divider', bgcolor: background }}
+                  sx={{ alignItems: 'flex-end', p: 1.5, borderRadius: 1, border: 1, borderColor: 'divider', bgcolor: background }}
                 >
                   {[32, 16].map((size) => (
                     <Box
@@ -133,7 +132,7 @@ export const Overview: Story = {
                   >
                     Download {file}
                   </Button>
-                  <Typography variant="caption" color="text.secondary" display="block" sx={{ mt: 1 }}>
+                  <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 1 }}>
                     {mark} mark, for {theme} browser themes. Sizes from 16×16 to 256×256.
                   </Typography>
                 </Box>

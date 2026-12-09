@@ -128,7 +128,7 @@ export default function LoginEditorView(): JSX.Element {
             bgcolor: 'background.paper',
           }}
         >
-          <IconButton onClick={() => navigate(`/o/${orgId}/projects/${id}`)}>
+          <IconButton aria-label="Back to integrations" onClick={() => navigate(`/o/${orgId}/projects/${id}/integrations`)}>
             <ArrowLeft size={20} />
           </IconButton>
           <Box sx={{ flexGrow: 1 }}>
@@ -189,8 +189,9 @@ export default function LoginEditorView(): JSX.Element {
                   <Typography variant="h6">Form Configuration</Typography>
 
                   <FormControl>
-                    <FormLabel>Title</FormLabel>
+                    <FormLabel htmlFor="editor-title">Title</FormLabel>
                     <TextField
+                      id="editor-title"
                       fullWidth
                       value={formConfig.title}
                       onChange={(e) => setFormConfig({ ...formConfig, title: e.target.value })}
@@ -198,8 +199,9 @@ export default function LoginEditorView(): JSX.Element {
                   </FormControl>
 
                   <FormControl>
-                    <FormLabel>Subtitle</FormLabel>
+                    <FormLabel htmlFor="editor-subtitle">Subtitle</FormLabel>
                     <TextField
+                      id="editor-subtitle"
                       fullWidth
                       value={formConfig.subtitle}
                       onChange={(e) => setFormConfig({ ...formConfig, subtitle: e.target.value })}
@@ -211,8 +213,9 @@ export default function LoginEditorView(): JSX.Element {
                   <Typography variant="subtitle1">Field Labels</Typography>
 
                   <FormControl>
-                    <FormLabel>Username Field</FormLabel>
+                    <FormLabel htmlFor="editor-username-field">Username Field</FormLabel>
                     <TextField
+                      id="editor-username-field"
                       fullWidth
                       value={formConfig.usernameLabel}
                       onChange={(e) => setFormConfig({ ...formConfig, usernameLabel: e.target.value })}
@@ -220,8 +223,9 @@ export default function LoginEditorView(): JSX.Element {
                   </FormControl>
 
                   <FormControl>
-                    <FormLabel>Password Field</FormLabel>
+                    <FormLabel htmlFor="editor-password-field">Password Field</FormLabel>
                     <TextField
+                      id="editor-password-field"
                       fullWidth
                       value={formConfig.passwordLabel}
                       onChange={(e) => setFormConfig({ ...formConfig, passwordLabel: e.target.value })}
@@ -229,8 +233,9 @@ export default function LoginEditorView(): JSX.Element {
                   </FormControl>
 
                   <FormControl>
-                    <FormLabel>Submit Button</FormLabel>
+                    <FormLabel htmlFor="editor-submit-button">Submit Button</FormLabel>
                     <TextField
+                      id="editor-submit-button"
                       fullWidth
                       value={formConfig.submitButton}
                       onChange={(e) => setFormConfig({ ...formConfig, submitButton: e.target.value })}
@@ -338,13 +343,14 @@ export default function LoginEditorView(): JSX.Element {
 
                 <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
                   <FormControl>
-                    <FormLabel>{formConfig.usernameLabel}</FormLabel>
-                    <TextField fullWidth placeholder={`Enter your ${formConfig.usernameLabel.toLowerCase()}`} />
+                    <FormLabel htmlFor="preview-username">{formConfig.usernameLabel}</FormLabel>
+                    <TextField id="preview-username" fullWidth placeholder={`Enter your ${formConfig.usernameLabel.toLowerCase()}`} />
                   </FormControl>
 
                   <FormControl>
-                    <FormLabel>{formConfig.passwordLabel}</FormLabel>
+                    <FormLabel htmlFor="preview-password">{formConfig.passwordLabel}</FormLabel>
                     <TextField
+                      id="preview-password"
                       fullWidth
                       type="password"
                       placeholder={`Enter your ${formConfig.passwordLabel.toLowerCase()}`}

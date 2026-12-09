@@ -2,7 +2,24 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <!-- Favicon, as in the Oxygen UI favicon guide: the black mark for light browser themes, the white mark for dark -->
+    <link id="app-favicon" rel="icon" href="/favicon-light.ico" sizes="any" />
+    <script>
+      (function () {
+        var link = document.getElementById('app-favicon');
+        var query = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+        if (!link || !query) return;
+        // Built from the link's own address, which Vite rewrites for the build's relative base
+        var light = link.href;
+        var dark = light.replace(/favicon-light\.ico$/, 'favicon.ico');
+        var apply = function () {
+          link.setAttribute('href', query.matches ? dark : light);
+        };
+        apply();
+        if (query.addEventListener) query.addEventListener('change', apply);
+        else if (query.addListener) query.addListener(apply);
+      })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!-- Start of loading application configurations -->

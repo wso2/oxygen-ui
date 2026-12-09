@@ -17,7 +17,8 @@
  */
 
 import { Outlet } from 'react-router'
-import { Box, ColorSchemeToggle, Layout, ParticleBackground, Stack, ThemeSwitcher } from '@wso2/oxygen-ui'
+import { Box, Layout, ParticleBackground, Stack } from '@wso2/oxygen-ui'
+import ThemeMenu from '../components/ThemeMenu'
 import type { JSX } from 'react'
 
 export default function GateLayout(): JSX.Element {
@@ -31,12 +32,15 @@ export default function GateLayout(): JSX.Element {
           sx={{
             position: 'fixed',
             top: '3.7rem',
-            left: '8rem',
+            // Nearer the edge on phones, where the login page's controls take the row below
+            left: { xs: '1rem', sm: '8rem' },
+            // The same row height as the login page's top-right controls, so the two line up
+            height: 46,
+            alignItems: 'center',
             zIndex: 2
           }}
         >
-          <ThemeSwitcher />
-          <ColorSchemeToggle />
+          <ThemeMenu />
         </Stack>
         <Outlet />
       </Box>

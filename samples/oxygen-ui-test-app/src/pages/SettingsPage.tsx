@@ -178,7 +178,7 @@ export default function SettingsPage(): JSX.Element {
                         <Button variant="outlined" size="small" sx={{ mb: 1 }}>
                           Change Logo
                         </Button>
-                        <Typography variant="caption" display="block" color="text.secondary">
+                        <Typography variant="caption" sx={{ display: 'block' }} color="text.secondary">
                           Recommended: Square image, at least 200x200px
                         </Typography>
                       </Box>
@@ -186,8 +186,9 @@ export default function SettingsPage(): JSX.Element {
                   </Box>
 
                   <FormControl>
-                    <FormLabel>Organization Name</FormLabel>
+                    <FormLabel htmlFor="organization-name">Organization Name</FormLabel>
                     <TextField
+                      id="organization-name"
                       fullWidth
                       value={generalSettings.organizationName}
                       onChange={(e) => {
@@ -198,8 +199,9 @@ export default function SettingsPage(): JSX.Element {
                   </FormControl>
 
                   <FormControl>
-                    <FormLabel>Display Name</FormLabel>
+                    <FormLabel htmlFor="display-name">Display Name</FormLabel>
                     <TextField
+                      id="display-name"
                       fullWidth
                       value={generalSettings.displayName}
                       onChange={(e) => {
@@ -210,8 +212,9 @@ export default function SettingsPage(): JSX.Element {
                   </FormControl>
 
                   <FormControl>
-                    <FormLabel>Description</FormLabel>
+                    <FormLabel htmlFor="description">Description</FormLabel>
                     <TextField
+                      id="description"
                       fullWidth
                       multiline
                       rows={3}
@@ -224,8 +227,9 @@ export default function SettingsPage(): JSX.Element {
                   </FormControl>
 
                   <FormControl>
-                    <FormLabel>Website</FormLabel>
+                    <FormLabel htmlFor="website">Website</FormLabel>
                     <TextField
+                      id="website"
                       fullWidth
                       type="url"
                       value={generalSettings.website}
@@ -239,8 +243,9 @@ export default function SettingsPage(): JSX.Element {
                   <Grid container spacing={2}>
                     <Grid size={{ xs: 12, md: 6 }}>
                       <FormControl fullWidth>
-                        <FormLabel>Industry</FormLabel>
+                        <FormLabel id="industry-label">Industry</FormLabel>
                         <Select
+                          labelId="industry-label"
                           value={generalSettings.industry}
                           onChange={(e) => {
                             setGeneralSettings({ ...generalSettings, industry: e.target.value })
@@ -258,8 +263,9 @@ export default function SettingsPage(): JSX.Element {
                     </Grid>
                     <Grid size={{ xs: 12, md: 6 }}>
                       <FormControl fullWidth>
-                        <FormLabel>Company Size</FormLabel>
+                        <FormLabel id="company-size-label">Company Size</FormLabel>
                         <Select
+                          labelId="company-size-label"
                           value={generalSettings.size}
                           onChange={(e) => {
                             setGeneralSettings({ ...generalSettings, size: e.target.value })
@@ -325,8 +331,9 @@ export default function SettingsPage(): JSX.Element {
                   </FormControl>
 
                   <FormControl>
-                    <FormLabel>Timezone</FormLabel>
+                    <FormLabel id="timezone-label">Timezone</FormLabel>
                     <Select
+                      labelId="timezone-label"
                       value={appearanceSettings.timezone}
                       onChange={(e) => {
                         setAppearanceSettings({ ...appearanceSettings, timezone: e.target.value })
@@ -343,8 +350,9 @@ export default function SettingsPage(): JSX.Element {
                   </FormControl>
 
                   <FormControl>
-                    <FormLabel>Date Format</FormLabel>
+                    <FormLabel id="date-format-label">Date Format</FormLabel>
                     <Select
+                      labelId="date-format-label"
                       value={appearanceSettings.dateFormat}
                       onChange={(e) => {
                         setAppearanceSettings({ ...appearanceSettings, dateFormat: e.target.value })
@@ -531,8 +539,9 @@ export default function SettingsPage(): JSX.Element {
                   </Box>
 
                   <FormControl>
-                    <FormLabel>Session Timeout (minutes)</FormLabel>
+                    <FormLabel htmlFor="session-timeout-minutes">Session Timeout (minutes)</FormLabel>
                     <TextField
+                      id="session-timeout-minutes"
                       type="number"
                       value={securitySettings.sessionTimeout}
                       onChange={(e) => {
@@ -562,8 +571,9 @@ export default function SettingsPage(): JSX.Element {
                   </Box>
 
                   <FormControl>
-                    <FormLabel>Allowed Email Domains</FormLabel>
+                    <FormLabel htmlFor="allowed-email-domains">Allowed Email Domains</FormLabel>
                     <TextField
+                      id="allowed-email-domains"
                       value={securitySettings.allowedDomains}
                       onChange={(e) => {
                         setSecuritySettings({ ...securitySettings, allowedDomains: e.target.value })
@@ -697,7 +707,7 @@ export default function SettingsPage(): JSX.Element {
                       primary="Production API Key"
                       secondary={
                         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mt: 1 }}>
-                          <Typography variant="body2" fontFamily="monospace">
+                          <Typography variant="body2" sx={{ fontFamily: 'monospace' }}>
                             sk_prod_••••••••••••••••
                           </Typography>
                           <Chip label="Active" size="small" color="success" />
@@ -723,7 +733,7 @@ export default function SettingsPage(): JSX.Element {
                       primary="Development API Key"
                       secondary={
                         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mt: 1 }}>
-                          <Typography variant="body2" fontFamily="monospace">
+                          <Typography variant="body2" sx={{ fontFamily: 'monospace' }}>
                             sk_dev_••••••••••••••••
                           </Typography>
                           <Chip label="Active" size="small" color="success" />

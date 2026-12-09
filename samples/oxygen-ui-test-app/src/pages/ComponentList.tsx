@@ -48,8 +48,9 @@ import {
   Lock,
   Inbox
 } from '@wso2/oxygen-ui-icons-react'
-import { useNavigate, useParams, Link as NavigateLink } from 'react-router'
+import { useNavigate, useParams } from 'react-router'
 import type { JSX } from 'react'
+import BackLink from '../components/BackLink'
 
 interface Component {
   id: string
@@ -294,15 +295,15 @@ export default function ComponentList(): JSX.Element {
   return (
     <PageContent>
       {/* Header */}
+      <BackLink to={`/o/${orgId}/projects/${id}`}>Back to project</BackLink>
       <PageTitle>
-        <PageTitle.BackButton component={<NavigateLink to={`/o/${orgId}/projects/${id}`} />} />
         <PageTitle.Header>Components</PageTitle.Header>
         <PageTitle.SubHeader>Manage authentication components for your project</PageTitle.SubHeader>
         <PageTitle.Actions>
           <Button variant="outlined" startIcon={<Download size={18} />}>
             Export
           </Button>
-          <Button variant="contained" startIcon={<Plus size={18} />} onClick={() => navigate(`/projects/${id}/components/new`)}>
+          <Button variant="contained" startIcon={<Plus size={18} />} onClick={() => navigate(`/o/${orgId}/projects/${id}/components/new`)}>
             New Component
           </Button>
         </PageTitle.Actions>
@@ -313,8 +314,9 @@ export default function ComponentList(): JSX.Element {
         <CardContent>
           <Box sx={{ display: 'flex', gap: 2, flexWrap: 'wrap', alignItems: 'end' }}>
             <FormControl sx={{ minWidth: 200 }}>
-              <FormLabel>Type</FormLabel>
-              <Select value={filterType} onChange={(e) => setFilterType(e.target.value)}>
+              <FormLabel id="type-label">Type</FormLabel>
+              <Select
+                labelId="type-label" value={filterType} onChange={(e) => setFilterType(e.target.value)}>
                 <MenuItem value="all">All Types</MenuItem>
                 <MenuItem value="Authentication">Authentication</MenuItem>
                 <MenuItem value="Authorization">Authorization</MenuItem>
@@ -325,8 +327,9 @@ export default function ComponentList(): JSX.Element {
             </FormControl>
 
             <FormControl sx={{ minWidth: 200 }}>
-              <FormLabel>Status</FormLabel>
-              <Select value={filterStatus} onChange={(e) => setFilterStatus(e.target.value)}>
+              <FormLabel id="status-label">Status</FormLabel>
+              <Select
+                labelId="status-label" value={filterStatus} onChange={(e) => setFilterStatus(e.target.value)}>
                 <MenuItem value="all">All Status</MenuItem>
                 <MenuItem value="active">Active</MenuItem>
                 <MenuItem value="inactive">Inactive</MenuItem>
@@ -398,7 +401,7 @@ export default function ComponentList(): JSX.Element {
                           <Button
                             variant="contained"
                             startIcon={<Plus size={16} />}
-                            onClick={() => navigate(`/projects/${id}/components/new`)}
+                            onClick={() => navigate(`/o/${orgId}/projects/${id}/components/new`)}
                           >
                             Create Component
                           </Button>
@@ -414,7 +417,7 @@ export default function ComponentList(): JSX.Element {
                     variant="card"
                     hover
                     clickable
-                    onClick={() => navigate(`/projects/${id}/components/${component.id}`)}
+                    onClick={() => navigate(`/o/${orgId}/projects/${id}/components/${component.id}`)}
                   >
                     <ListingTable.Cell>
                       <ListingTable.CellIcon
@@ -436,6 +439,7 @@ export default function ComponentList(): JSX.Element {
                       <ListingTable.RowActions visibility="hover">
                         <IconButton
                           size="small"
+                          aria-label={`Actions for ${component.name}`}
                           onClick={(e) => {
                             e.stopPropagation()
                             handleMenuOpen(e, component.id)
@@ -466,7 +470,7 @@ export default function ComponentList(): JSX.Element {
       <Menu anchorEl={anchorEl} open={Boolean(anchorEl)} onClose={handleMenuClose}>
         <MenuItem
           onClick={() => {
-            navigate(`/projects/${id}/components/${selectedComponent}`)
+            navigate(`/o/${orgId}/projects/${id}/components/${selectedComponent}`)
             handleMenuClose()
           }}
         >
@@ -474,7 +478,7 @@ export default function ComponentList(): JSX.Element {
         </MenuItem>
         <MenuItem
           onClick={() => {
-            navigate(`/projects/${id}/components/${selectedComponent}/edit`)
+            navigate(`/o/${orgId}/projects/${id}/components/${selectedComponent}/edit`)
             handleMenuClose()
           }}
         >

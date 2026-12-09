@@ -642,10 +642,25 @@ describe('DefaultTheme states', () => {
   };
   const cssClass = (element: HTMLElement) => element.className.split(' ').find((name) => name.startsWith('css-'))!;
 
-  it('gives links without a colour the default text colour, turning orange on hover', () => {
+  it('gives links without a colour the primary colour, underlined in that colour until hovered', () => {
     const { getByText } = render(
       <OxygenUIThemeProvider theme={DefaultTheme}>
         <Link href="/docs">Docs</Link>
+      </OxygenUIThemeProvider>
+    );
+    const className = cssClass(getByText('Docs'));
+    const css = renderedCss();
+
+    expect(lastValue(css, `.${className}{`, 'color', '')).toBe('var(--oxygen-palette-Link-primaryColor)');
+    expect(lastValue(css, `.${className}{`, 'text-decoration', '')).toBe('underline');
+    expect(lastValue(css, `.${className}{`, 'text-decoration-color', '')).toBe('currentColor');
+    expect(lastValue(css, `.${className}:hover{`, 'text-decoration', '')).toBe('none');
+  });
+
+  it('gives color="textPrimary" links the text colour, turning orange on hover', () => {
+    const { getByText } = render(
+      <OxygenUIThemeProvider theme={DefaultTheme}>
+        <Link href="/docs" color="textPrimary">Docs</Link>
       </OxygenUIThemeProvider>
     );
     const className = cssClass(getByText('Docs'));
@@ -695,7 +710,7 @@ describe('DefaultTheme states', () => {
   it.each([
     ['none', 'none', 'none'],
     ['hover', 'none', 'underline'],
-    ['always', 'underline', 'underline'],
+    ['always', 'underline', 'none'],
   ] as const)('follows underline="%s" on links', (underline, rest, hover) => {
     const { getByText } = render(
       <OxygenUIThemeProvider theme={DefaultTheme}>
@@ -710,8 +725,8 @@ describe('DefaultTheme states', () => {
     expect(lastValue(css, `.${className}:hover{`, 'text-decoration', restDecoration)).toBe(hover);
   });
 
-  it('underlines links on hover by default', () => {
-    expect(DefaultTheme.components?.MuiLink?.defaultProps?.underline).toBe('hover');
+  it('underlines links by default', () => {
+    expect(DefaultTheme.components?.MuiLink?.defaultProps?.underline).toBe('always');
   });
 
   // The last value of a property among rules whose selector list includes `selector`

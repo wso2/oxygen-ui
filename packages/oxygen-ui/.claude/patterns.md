@@ -99,7 +99,7 @@ function App() {
 
         <AppShell.Footer>
           <Footer>
-            <Footer.Copyright>© 2025 WSO2 LLC. All rights reserved.</Footer.Copyright>
+            <Footer.Copyright>© 2025 Choreo Labs LLC. All rights reserved.</Footer.Copyright>
           </Footer>
         </AppShell.Footer>
       </AppShell>
