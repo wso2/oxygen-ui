@@ -1,5 +1,16 @@
 # @wso2/oxygen-ui
 
+## 1.0.0
+
+### Major Changes
+
+- [#526](https://github.com/wso2/oxygen-ui/pull/526) [`ced895f`](https://github.com/wso2/oxygen-ui/commit/ced895fa713e0b3b14db608a5235b43d222dd080) Thanks [@jeradrutnam](https://github.com/jeradrutnam)! - Choreo Oxygen UI v1.0.0
+
+### Patch Changes
+
+- Updated dependencies [[`ced895f`](https://github.com/wso2/oxygen-ui/commit/ced895fa713e0b3b14db608a5235b43d222dd080)]:
+  - @wso2/oxygen-ui-icons-react@1.0.0
+
 ## 0.27.3
 
 ### Patch Changes
