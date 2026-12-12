@@ -17,7 +17,7 @@
  */
 
 import React from 'react';
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Card, CardContent, CardActions, CardMedia, Button, Typography } from '@wso2/oxygen-ui';
 
 const meta: Meta<typeof Card> = {

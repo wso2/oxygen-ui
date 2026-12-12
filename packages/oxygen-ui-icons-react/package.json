@@ -1,7 +1,7 @@
 {
   "name": "@wso2/oxygen-ui-icons-react",
-  "version": "0.25.0",
-  "description": "WSO2 Oxygen UI Icons - Powered with Lucide icons library",
+  "version": "1.0.0",
+  "description": "Choreo Oxygen UI Icons - Powered with Lucide icons library",
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",
@@ -25,7 +25,9 @@
   ],
   "sideEffects": [
     "*.css",
-    "dist/icons.css"
+    "dist/icons.css",
+    "dist/index.js",
+    "dist/index.cjs"
   ],
   "scripts": {
     "build": "pnpm clean && pnpm generate:icons && tsc -p tsconfig.json && node esbuild.config.js",
@@ -41,6 +43,8 @@
   },
   "keywords": [
     "wso2",
+    "choreo",
+    "choreo-labs",
     "oxygen-icons",
     "design-system",
     "lucide",
@@ -51,7 +55,7 @@
     "components",
     "icon-library"
   ],
-  "author": "WSO2 LLC",
+  "author": "Choreo Labs LLC",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",

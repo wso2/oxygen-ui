@@ -17,7 +17,7 @@
  */
 
 import { Description, Primary, Subtitle, Title } from '@storybook/addon-docs/blocks';
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Stack, Typography, CodeBlock, Box, Divider, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Paper } from '@wso2/oxygen-ui';
 import React from 'react';
 import CenterContentLayout from '../layouts/CenterContentLayout';
@@ -28,6 +28,7 @@ import CenterContentLayout from '../layouts/CenterContentLayout';
  */
 const meta: Meta = {
   title: 'Guides/Accessibility',
+  tags: ['dev'],
   parameters: {
     layout: 'centered',
     docs: {
@@ -145,7 +146,7 @@ export const Overview: Story = {
                 a maximum-contrast palette for users who need it — offer it via <code>ThemeSwitcher</code>.
               </li>
               <li>
-                <strong>Known exception:</strong> the brand primary <code>#FF7300</code> in the Classic and WSO2
+                <strong>Known exception:</strong> the brand primary <code>#FF7300</code> in the Classic
                 themes does not reach the 4.5:1 ratio required for normal-size text. Avoid orange text on light
                 backgrounds for essential content, or use a theme/palette override until the tracked palette
                 update lands.

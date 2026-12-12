@@ -17,7 +17,7 @@
  */
 
 import React from 'react';
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { DataGrid } from '@wso2/oxygen-ui';
 
 const { DataGrid: DataGridComponent } = DataGrid;

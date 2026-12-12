@@ -17,7 +17,7 @@
  */
 
 import * as React from 'react';
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
   Avatar,
   Box,
@@ -36,9 +36,8 @@ import {
   type HeaderBreadcrumbsLevelConfig,
   type HeaderBreadcrumbsValue,
 } from '@wso2/oxygen-ui';
-import { Box as BoxIcon, Building2, Plus, ScrollText } from '@wso2/oxygen-ui-icons-react';
-// Storybook's indexer fails to parse a JSX tag named `WSO2`.
-import { WSO2 as Wso2Logo } from '@wso2/oxygen-ui-icons-react';
+import { Box as BoxIcon, Building2, Plus, ScrollText, SquarePaddingTop } from '@wso2/oxygen-ui-icons-react';
+import { ChoreoLabs } from '@wso2/oxygen-ui-icons-react';
 
 /**
  * HeaderBreadcrumbs shows where the user is (organization / project / component) and
@@ -150,7 +149,7 @@ const orgAvatar = (name: string) => (
 
 const ORGANIZATIONS: HeaderBreadcrumbsItem[] = [
   { id: 'thunder-id', name: 'thunder-id', description: 'Owner', avatar: orgAvatar('thunder id') },
-  { id: 'wso2', name: 'WSO2', description: 'Member', avatar: orgAvatar('WSO2') },
+  { id: 'choreo-labs', name: 'Choreo Labs', description: 'Member', avatar: orgAvatar('Choreo Labs') },
   { id: 'personal', name: 'Personal', avatar: orgAvatar('Personal') },
 ];
 
@@ -165,7 +164,7 @@ const PROJECTS: Record<string, HeaderBreadcrumbsItem[]> = {
     { id: 'samples', name: 'samples' },
     { id: 'legacy-console', name: 'legacy-console', disabled: true, description: 'Archived' },
   ],
-  wso2: [
+  'choreo-labs': [
     { id: 'oxygen-ui', name: 'oxygen-ui', description: 'Design system' },
     { id: 'choreo', name: 'choreo' },
   ],
@@ -212,31 +211,10 @@ const createLevels = (): HeaderBreadcrumbsLevelConfig[] => [
   {
     id: 'component',
     label: 'Component',
-    icon: <ComponentIcon />,
+    icon: <SquarePaddingTop />,
     fetchItems: ({ parents, signal }) => delay(COMPONENTS[parents.project] ?? [], signal),
   },
 ];
-
-/**
- * Lucide's `square-padding-top`, drawn here because the bundled lucide-react predates it.
- * Swap for the `SquarePaddingTop` import once lucide-react is upgraded.
- */
-const ComponentIcon = () => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24"
-    height="24"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <rect x="3" y="3" width="18" height="18" rx="2" />
-    <path d="M8 7h8" />
-  </svg>
-);
 
 // --- Story helpers -----------------------------------------------------------
 
@@ -244,7 +222,7 @@ const InHeader = ({ children }: { children: React.ReactNode }) => (
   <Header>
     <Header.Brand>
       <Header.BrandLogo>
-        <Wso2Logo size={28} aria-label="WSO2" />
+        <ChoreoLabs size={28} aria-label="Choreo Labs" />
       </Header.BrandLogo>
     </Header.Brand>
     <Header.Switchers>{children}</Header.Switchers>
@@ -372,7 +350,7 @@ export const WithoutIcons: Story = {
 export const WithoutComponentLevel: Story = {
   render: () => (
     <Connected
-      defaultValue={{ organization: 'wso2', project: 'oxygen-ui' }}
+      defaultValue={{ organization: 'choreo-labs', project: 'oxygen-ui' }}
       levelIds={['organization', 'project']}
     />
   ),
@@ -405,7 +383,7 @@ const StoredState = () => {
   React.useEffect(() => subscribeHeaderBreadcrumbsState(setState, { key: SHARED_KEY }), []);
   return (
     <Box>
-      <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 1 }}>
+      <Stack direction="row" spacing={1} sx={{ alignItems: 'center', mb: 1 }}>
         <Typography variant="subtitle2">localStorage[&quot;{SHARED_KEY}&quot;]</Typography>
         <Button size="small" variant="text" onClick={() => clearHeaderBreadcrumbsState({ key: SHARED_KEY })}>
           Clear
@@ -495,7 +473,7 @@ export const UpdatingData: Story = {
             }}
           />
         </InHeader>
-        <Stack direction="row" spacing={1} sx={{ p: 3 }} flexWrap="wrap" useFlexGap>
+        <Stack direction="row" spacing={1} sx={{ flexWrap: 'wrap', p: 3 }} useFlexGap>
           <Button variant="contained" startIcon={<Plus size={16} />} onClick={createProject}>
             Create project
           </Button>
@@ -531,7 +509,7 @@ export const Uncontrolled: Story = {
   parameters: { layout: 'padded' },
   render: function UncontrolledStory() {
     const [value, setValue] = React.useState<HeaderBreadcrumbsValue>({
-      organization: 'wso2',
+      organization: 'choreo-labs',
       project: 'oxygen-ui',
     });
     return (

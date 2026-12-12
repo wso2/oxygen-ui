@@ -201,7 +201,7 @@ const SegmentCaret = styled('button', {
     justifyContent: 'center',
     padding: 0,
     paddingBottom: ownerState.labeled ? 9 : 0,
-    width: 20,
+    width: 24,
     '& svg': {
       transform: ownerState.open ? 'rotate(180deg)' : 'none',
       transition: theme.transitions.create('transform', {

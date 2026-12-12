@@ -16,7 +16,7 @@
  * under the License.
  */
 
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { CircularProgress, LinearProgress, Stack, Box } from '@wso2/oxygen-ui';
 import React from 'react';
 
@@ -71,7 +71,7 @@ export const CircularDeterminate: Story = {
 
 export const CircularSizes: Story = {
   render: () => (
-    <Stack direction="row" spacing={2} alignItems="center">
+    <Stack direction="row" spacing={2} sx={{ alignItems: 'center' }}>
       <CircularProgress size={20} aria-label="Loading" />
       <CircularProgress size={30} aria-label="Loading" />
       <CircularProgress aria-label="Loading" />

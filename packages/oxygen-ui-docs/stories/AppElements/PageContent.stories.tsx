@@ -16,7 +16,7 @@
  * under the License.
  */
 
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { AppShell, PageContent, Card, CardContent, Typography, Box, Footer, Sidebar } from '@wso2/oxygen-ui';
 import { FolderOpen } from '@wso2/oxygen-ui-icons-react';
 import React from 'react';
@@ -250,11 +250,13 @@ export const MultipleBlocks: Story = {
 
 const platformFooter = (
   <Footer variant="plain">
-    <Footer.Copyright>© 2026 WSO2 LLC.</Footer.Copyright>
+    <Footer.Copyright>© 2026 Choreo Labs.</Footer.Copyright>
     <Footer.Link href="#documentation">Documentation</Footer.Link>
     <Footer.Link href="#support">Support</Footer.Link>
     <Footer.Link href="#terms">Terms of Use</Footer.Link>
     <Footer.Link href="#privacy">Privacy Policy</Footer.Link>
+    <Footer.Link href="#cookie-policy">Cookie Policy</Footer.Link>
+    <Footer.Link onClick={() => undefined}>Cookie Settings</Footer.Link>
   </Footer>
 );
 
@@ -295,7 +297,7 @@ const ShellWithFooter: React.FC<{ projects: string[] }> = ({ projects }) => (
           Projects
         </Typography>
         <Typography variant="body1" color="text.secondary" sx={{ mb: 4 }}>
-          Projects group what you build across WSO2 platforms.
+          Projects group what you build across Choreo Labs platforms.
         </Typography>
         <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 3 }}>
           {projects.map(projectCard)}

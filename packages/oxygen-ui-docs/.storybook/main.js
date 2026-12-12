@@ -16,7 +16,7 @@
  * under the License.
  */
 
-import path from 'path';
+import path, { dirname } from 'path';
 import { fileURLToPath } from 'url';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -26,71 +26,94 @@ export default {
   stories: [
     '../stories/**/*.stories.@(js|jsx|ts|tsx|mdx)'
   ],
+
   staticDirs: ['public'],
+
   addons: [
-    '@storybook/addon-docs',
-    '@storybook/addon-links',
-    '@storybook/addon-a11y',
+    getAbsolutePath("@storybook/addon-docs"),
+    getAbsolutePath("@storybook/addon-links"),
+    getAbsolutePath("@storybook/addon-a11y"),
+    getAbsolutePath("@storybook/addon-vitest"),
   ],
+
   framework: {
-    name: '@storybook/react-webpack5',
+    name: getAbsolutePath("@storybook/react-vite"),
     options: {}
   },
-  docs: {
-    autodocs: true,
-  },
+
   typescript: {
     reactDocgen: "react-docgen-typescript"
   },
-  webpackFinal: async (config) => {
-    config.resolve = config.resolve || {};
-    config.resolve.alias = {
-      ...(config.resolve.alias || {}),
-      '@wso2/oxygen-ui': path.resolve(__dirname, '../../oxygen-ui/dist/index.js'),
-      '@wso2/oxygen-ui-icons-react': path.resolve(__dirname, '../../oxygen-ui-icons-react/dist/index.js'),
-      '@wso2/oxygen-ui-charts-react': path.resolve(__dirname, '../../oxygen-ui-charts-react/dist/index.js'),
-    };
 
-    config.module.rules = (config.module.rules || []).map((rule) => {
-      if (rule && typeof rule === 'object' && rule.test instanceof RegExp && rule.test.test('.svg')) {
-        return {
-          ...rule,
-          exclude: [/\.svg$/i, ...(Array.isArray(rule.exclude) ? rule.exclude : rule.exclude ? [rule.exclude] : [])],
-        };
-      }
+  async viteFinal(config) {
+    const { mergeConfig } = await import('vite');
+    const { default: svgr } = await import('vite-plugin-svgr');
 
-      return rule;
-    });
-
-    config.module.rules.push({
-      test: /\.svg$/i,
-      resourceQuery: /react/,
-      use: [
-        {
-          loader: '@svgr/webpack',
-          options: {
-            exportType: 'default',
-          },
-        },
-      ],
-    });
-
-    // Handle workspace packages - allow transpiling @wso2 packages
-    config.module.rules.push({
-      test: /\.(js|jsx|ts|tsx)$/,
-      exclude: /node_modules\/(?!@wso2)/,
-      use: {
-        loader: 'babel-loader',
-        options: {
-          presets: [
-            '@babel/preset-env',
-            '@babel/preset-react',
-            '@babel/preset-typescript',
-          ],
+    return mergeConfig(config, {
+      resolve: {
+        alias: {
+          '@wso2/oxygen-ui': path.resolve(__dirname, '../../oxygen-ui/dist/index.js'),
+          '@wso2/oxygen-ui-icons-react': path.resolve(__dirname, '../../oxygen-ui-icons-react/dist/index.js'),
+          '@wso2/oxygen-ui-charts-react': path.resolve(__dirname, '../../oxygen-ui-charts-react/dist/index.js'),
         },
       },
+      // `*.svg?react` imports become React components, matching the previous @svgr/webpack setup.
+      plugins: [svgr({ svgrOptions: { exportType: 'default' }, include: '**/*.svg?react' })],
     });
-    
-    return config;
-  }
+  },
+
+  storySorts: [
+    {
+      order: [
+        'Welcome',
+        'Getting Started',
+        'How To Contribute',
+        'Guides', [
+          'Accessibility',
+          '*',
+        ],
+        'App Elements', [
+          'App Shell',
+          'App Breadcrumbs',
+          'App Switcher',
+          'Header',
+          'Header Breadcrumbs',
+          'Footer',
+          'User Menu',
+          'Sidebar',
+          'Page Content',
+          'Page Title',
+          '*',
+          'useAppShell',
+        ],
+        'Tables',
+        'Inputs',
+        'Data Display',
+        '*',
+        'Theming', [
+          '*',
+          'useTheme',
+          'useThemeContent',
+        ],
+        'Animations',
+        'Templates', [
+          'List Templates',
+          'Dashboard',
+          'Login',
+          '*',
+        ],
+        'Utils', [
+          'Icons',
+          'Status Illustration',
+          '*',
+          'useMediaQuery',
+        ],
+        'MUI X',
+      ],
+    },
+  ],
+};
+
+function getAbsolutePath(value) {
+  return dirname(fileURLToPath(import.meta.resolve(`${value}/package.json`)));
 }

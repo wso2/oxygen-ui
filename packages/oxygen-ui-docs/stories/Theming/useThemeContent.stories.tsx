@@ -17,7 +17,7 @@
  */
 
 import React from 'react';
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
     OxygenUIThemeProvider,
     useThemeContent,
@@ -30,7 +30,9 @@ import {
     CardContent,
     Avatar,
     Chip,
-    extendTheme
+    extendTheme,
+    Alert,
+    AlertTitle
 } from '@wso2/oxygen-ui';
 import { Smartphone, Settings, Plus } from '@wso2/oxygen-ui-icons-react';
 
@@ -161,19 +163,21 @@ type Story = StoryObj;
 
 export const RequiredSetup: Story = {
   render: () => (
-    <Paper elevation={3} sx={{ p: 3, maxWidth: 500, bgcolor: 'warning.light' }}>
+    // The themed warning Alert stays readable in both colour schemes
+    <Alert severity="warning" sx={{ maxWidth: 500 }}>
+      <AlertTitle>Setup Required</AlertTitle>
       <Stack spacing={2}>
-        <Typography variant="h6" sx={{ color: 'common.black' }}>
-          ⚠️ Setup Required
-        </Typography>
         <Typography variant="body2">
           <strong>useThemeContent</strong> must be used within <code>OxygenUIThemeProvider</code> with multiple themes configured.
         </Typography>
-        <Typography variant="body2" component="pre" tabIndex={0} sx={{ 
-          bgcolor: 'background.paper', 
-          p: 2, 
+        <Typography variant="body2" component="pre" tabIndex={0} sx={{
+          bgcolor: 'background.paper',
+          color: 'text.primary',
+          p: 2,
+          m: 0,
           borderRadius: 1,
           overflow: 'auto',
+          fontFamily: 'monospace',
           fontSize: '0.75rem'
         }}>
 {`import { OxygenUIThemeProvider, useThemeContent } from "@wso2/oxygen-ui";
@@ -197,14 +201,14 @@ function MyComponent() {
 </OxygenUIThemeProvider>`}
         </Typography>
       </Stack>
-    </Paper>
+    </Alert>
   ),
 };
 
 export const WithStrings: Story = {
   render: () => (
     <OxygenUIThemeProvider themes={exampleThemes}>
-      <Stack spacing={3} alignItems="center" sx={{ minWidth: 400 }}>
+      <Stack spacing={3} sx={{ alignItems: 'center', minWidth: 400 }}>
         <ThemeSwitcher showLabel />
         <Paper elevation={2} sx={{ p: 3, bgcolor: 'background.paper', width: '100%' }}>
           <ThemeGreeting />
@@ -220,10 +224,10 @@ export const WithStrings: Story = {
 export const WithComponents: Story = {
   render: () => (
     <OxygenUIThemeProvider themes={exampleThemes}>
-      <Stack spacing={3} alignItems="center">
+      <Stack spacing={3} sx={{ alignItems: 'center' }}>
         <ThemeSwitcher showLabel />
         <Paper elevation={2} sx={{ p: 4, bgcolor: 'background.paper' }}>
-          <Stack spacing={2} alignItems="center">
+          <Stack spacing={2} sx={{ alignItems: 'center' }}>
             <ThemeIcon />
             <Typography variant="body2" color="text.secondary">
               Icon changes with theme
@@ -238,7 +242,7 @@ export const WithComponents: Story = {
 export const WithObjects: Story = {
   render: () => (
     <OxygenUIThemeProvider themes={exampleThemes}>
-      <Stack spacing={3} alignItems="center" sx={{ minWidth: 350 }}>
+      <Stack spacing={3} sx={{ alignItems: 'center', minWidth: 350 }}>
         <ThemeSwitcher showLabel />
         <Paper elevation={2} sx={{ p: 4, bgcolor: 'background.paper', width: '100%' }}>
           <ThemeConfig />
@@ -282,8 +286,8 @@ export const RealWorldExample: Story = {
         <Card sx={{ maxWidth: 400 }}>
           <CardContent>
             <Stack spacing={2}>
-              <Stack direction="row" spacing={2} alignItems="center" justifyContent="space-between">
-                <Stack direction="row" spacing={2} alignItems="center">
+              <Stack direction="row" spacing={2} sx={{ alignItems: 'center', justifyContent: 'space-between' }}>
+                <Stack direction="row" spacing={2} sx={{ alignItems: 'center' }}>
                   <Avatar sx={{ bgcolor: 'primary.main' }}>
                     {cardConfig.avatar}
                   </Avatar>
@@ -304,7 +308,7 @@ export const RealWorldExample: Story = {
 
     return (
       <OxygenUIThemeProvider themes={exampleThemes}>
-        <Stack spacing={3} alignItems="center">
+        <Stack spacing={3} sx={{ alignItems: 'center' }}>
           <ThemeSwitcher showLabel />
           <DashboardCard />
           <Typography variant="caption" color="text.secondary" sx={{ maxWidth: 400, textAlign: 'center' }}>
@@ -336,7 +340,7 @@ export const WithFallback: Story = {
 
     return (
       <OxygenUIThemeProvider themes={exampleThemes}>
-        <Stack spacing={3} alignItems="center" sx={{ minWidth: 450 }}>
+        <Stack spacing={3} sx={{ alignItems: 'center', minWidth: 450 }}>
           <ThemeSwitcher showLabel />
           <FallbackExample />
           <Typography variant="caption" color="text.secondary" sx={{ textAlign: 'center' }}>

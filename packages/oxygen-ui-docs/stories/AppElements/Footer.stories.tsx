@@ -17,7 +17,7 @@
  */
 
 import * as React from 'react';
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { AppShell, Footer, Box, Sidebar, Typography } from '@wso2/oxygen-ui';
 import { FolderOpen } from '@wso2/oxygen-ui-icons-react';
 
@@ -96,11 +96,13 @@ export const Plain: Story = {
     <Box sx={{ minHeight: 200, display: 'flex', flexDirection: 'column' }}>
       <Box sx={{ flex: 1 }} />
       <Footer variant="plain">
-        <Footer.Copyright>© {new Date().getFullYear()} WSO2 LLC.</Footer.Copyright>
+        <Footer.Copyright>© {new Date().getFullYear()} Choreo Labs.</Footer.Copyright>
         <Footer.Link href="#documentation">Documentation</Footer.Link>
         <Footer.Link href="#support">Support</Footer.Link>
         <Footer.Link href="#terms">Terms of Use</Footer.Link>
         <Footer.Link href="#privacy">Privacy Policy</Footer.Link>
+        <Footer.Link href="#cookie-policy">Cookie Policy</Footer.Link>
+        <Footer.Link onClick={() => undefined}>Cookie Settings</Footer.Link>
       </Footer>
     </Box>
   ),
@@ -139,11 +141,13 @@ export const PlainWithSidebar: Story = {
         </AppShell.Main>
         <AppShell.Footer>
           <Footer variant="plain">
-            <Footer.Copyright>© {new Date().getFullYear()} WSO2 LLC.</Footer.Copyright>
+            <Footer.Copyright>© {new Date().getFullYear()} Choreo Labs.</Footer.Copyright>
             <Footer.Link href="#documentation">Documentation</Footer.Link>
             <Footer.Link href="#support">Support</Footer.Link>
             <Footer.Link href="#terms">Terms of Use</Footer.Link>
             <Footer.Link href="#privacy">Privacy Policy</Footer.Link>
+            <Footer.Link href="#cookie-policy">Cookie Policy</Footer.Link>
+            <Footer.Link onClick={() => undefined}>Cookie Settings</Footer.Link>
           </Footer>
         </AppShell.Footer>
       </AppShell>
@@ -196,12 +200,12 @@ export const Complete: Story = {
     <Box sx={{ minHeight: 200, display: 'flex', flexDirection: 'column' }}>
       <Box sx={{ flex: 1 }} />
       <Footer>
-        <Footer.Copyright>© {new Date().getFullYear()} WSO2 LLC. All rights reserved.</Footer.Copyright>
+        <Footer.Copyright>© {new Date().getFullYear()} Choreo Labs. All rights reserved.</Footer.Copyright>
         <Footer.Divider />
         <Footer.Version>v3.0.0-beta.1</Footer.Version>
-        <Footer.Link href="https://wso2.com/terms">Terms & Conditions</Footer.Link>
-        <Footer.Link href="https://wso2.com/privacy">Privacy Policy</Footer.Link>
-        <Footer.Link href="https://docs.wso2.com">Documentation</Footer.Link>
+        <Footer.Link href="https://example.com/terms">Terms & Conditions</Footer.Link>
+        <Footer.Link href="https://example.com/privacy">Privacy Policy</Footer.Link>
+        <Footer.Link href="https://docs.example.com">Documentation</Footer.Link>
         <Footer.Link href="https://github.com/wso2">GitHub</Footer.Link>
       </Footer>
     </Box>

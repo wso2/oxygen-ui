@@ -17,7 +17,7 @@
  */
 
 import { Description, Primary, Subtitle, Title } from '@storybook/addon-docs/blocks';
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
   Stack,
   Typography,
@@ -41,6 +41,7 @@ import CenterContentLayout from '../../layouts/CenterContentLayout';
  */
 const meta: Meta = {
   title: 'Guides/Search Placement',
+  tags: ['dev'],
   parameters: {
     a11y: {
       // The brand orange fails contrast until the palette is fixed (#558)
@@ -124,7 +125,7 @@ function ListPageSample() {
           <Button variant="contained">Create project</Button>
         </PageTitle.Actions>
       </PageTitle>
-      <Stack direction="row" spacing={2} alignItems="center" sx={{ flexWrap: 'wrap', rowGap: 2 }}>
+      <Stack direction="row" spacing={2} sx={{ alignItems: 'center', flexWrap: 'wrap', rowGap: 2 }}>
         <SearchBar width="standard" placeholder="Search projects" />
         <Box sx={{ flexGrow: 1 }} />
         <Button variant="outlined" endIcon={<ChevronDown size={16} />}>

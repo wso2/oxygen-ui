@@ -1,6 +1,6 @@
 # @wso2/oxygen-ui-docs
 
-Documentation site for WSO2 Oxygen UI using Storybook.
+Documentation site for Choreo Oxygen UI using Storybook.
 
 ## Getting Started
 
@@ -46,7 +46,7 @@ The built site will be in the `storybook-static` directory.
 oxygen-ui-docs/
 ├── .storybook/          # Storybook configuration
 │   ├── main.js         # Main Storybook config
-│   ├── preview.js      # Preview configuration
+│   ├── preview.jsx     # Preview configuration
 │   └── manager.js      # Manager configuration
 ├── stories/            # Component stories
 │   ├── Inputs/

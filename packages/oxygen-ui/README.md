@@ -1,6 +1,6 @@
 # @wso2/oxygen-ui
 
-WSO2 Oxygen UI React component library - A comprehensive design system powered by Material-UI with TypeScript support.
+Choreo Oxygen UI React component library - A comprehensive design system powered by Material-UI with TypeScript support.
 
 ## Installation
 
@@ -490,4 +490,4 @@ For detailed information, see the generated files:
 
 ## License
 
-Apache-2.0 © WSO2 LLC
+Apache-2.0 © Choreo Labs LLC

@@ -16,7 +16,7 @@
  * under the License.
  */
 
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Avatar, AvatarGroup, Stack } from '@wso2/oxygen-ui';
 import { Box, Layers, Package, ShieldCheck, TriangleAlert } from '@wso2/oxygen-ui-icons-react';
 import React from 'react';
@@ -73,7 +73,7 @@ export const Variants: Story = {
 
 export const Sizes: Story = {
   render: () => (
-    <Stack direction="row" spacing={2} alignItems="center">
+    <Stack direction="row" spacing={2} sx={{ alignItems: 'center' }}>
       <Avatar sx={{ width: 24, height: 24, fontSize: '0.75rem' }}>S</Avatar>
       <Avatar>M</Avatar>
       <Avatar sx={{ width: 56, height: 56 }}>L</Avatar>

@@ -17,7 +17,7 @@
  */
 
 import {Description, Primary, Subtitle, Title} from '@storybook/addon-docs/blocks';
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Stack, Typography, CodeBlock, Box, Divider } from '@wso2/oxygen-ui';
 import React from 'react';
 import CenterContentLayout from '../layouts/CenterContentLayout';
@@ -28,6 +28,7 @@ import CenterContentLayout from '../layouts/CenterContentLayout';
  */
 const meta: Meta = {
   title: 'How To Contribute',
+  tags: ['dev'],
   parameters: {
     layout: 'centered',
     docs: {
@@ -127,7 +128,7 @@ export const CreateNewComponent: Story = {
   CustomCardDescription.displayName = 'CustomCard.Description';
   CustomCardDescription.defaultProps = {
     variant: 'body2',
-    paragraph: true,
+    sx: { mb: 2 },
   };
 
   export default CustomCardDescription;`}
@@ -295,7 +296,7 @@ export const CreateStory: Story = {
           <CodeBlock
             language="tsx"
             code={`// src/components/CustomCard/CustomCard.stories.tsx
-  import type { Meta, StoryObj } from '@storybook/react';
+  import type { Meta, StoryObj } from '@storybook/react-vite';
   import { CustomCard } from './CustomCard';
   import { Button, Stack } from '@wso2/oxygen-ui';
   import React from 'react';
@@ -441,7 +442,7 @@ export const CreateStory: Story = {
    */
   export const MultipleCards: Story = {
     render: () => (
-      <Stack direction="row" spacing={2} flexWrap="wrap" useFlexGap>
+      <Stack direction="row" spacing={2} useFlexGap sx={{ flexWrap: 'wrap' }}>
         <CustomCard>
           <CustomCard.Header>Card 1</CustomCard.Header>
           <CustomCard.Description>First card</CustomCard.Description>

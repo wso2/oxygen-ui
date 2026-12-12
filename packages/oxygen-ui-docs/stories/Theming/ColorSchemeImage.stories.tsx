@@ -17,7 +17,7 @@
  */
 
 import React from 'react';
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ColorSchemeImage, ColorSchemeToggle, Stack, Typography, Paper, Box } from '@wso2/oxygen-ui';
 
 const meta: Meta<typeof ColorSchemeImage> = {
@@ -58,7 +58,7 @@ type Story = StoryObj<typeof ColorSchemeImage>;
 
 export const Default: Story = {
   render: () => (
-    <Stack spacing={3} alignItems="center">
+    <Stack spacing={3} sx={{ alignItems: 'center' }}>
       <Typography variant="body2" color="text.secondary" sx={{ textAlign: 'center', maxWidth: 400 }}>
         Toggle the color scheme to see the illustration change
       </Typography>

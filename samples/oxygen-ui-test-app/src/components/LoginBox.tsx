@@ -1,5 +1,5 @@
 /**
- * Copyright (c) 2024, WSO2 LLC. (http://www.wso2.com).
+ * Copyright (c) 2025, WSO2 LLC. (https://www.wso2.com).
  *
  * WSO2 LLC. licenses this file to you under the Apache License,
  * Version 2.0 (the "License"); you may not use this file except
@@ -16,150 +16,78 @@
  * under the License.
  */
 
-import { useState, type JSX } from 'react';
-import {
-  Alert,
-  Box,
-  Button,
-  Checkbox,
-  Divider,
-  FormControlLabel,
-  IconButton,
-  InputAdornment,
-  InputLabel,
-  Link,
-  OutlinedInput,
-  Typography
-} from '@wso2/oxygen-ui';
-import { Eye, EyeOff, GitHub, Google } from '@wso2/oxygen-ui-icons-react'
-import {useNavigate} from 'react-router';
+import type { JSX, ReactNode } from 'react'
+import { Box, Button, Divider, Stack, Typography } from '@wso2/oxygen-ui'
+import { Building2, ChoreoLabs, GitHub, Google } from '@wso2/oxygen-ui-icons-react'
+import { useNavigate } from 'react-router'
 
+/** The product the sample console belongs to. */
+const PRODUCT_NAME = 'Oxygen UI'
+
+/** The sign-in panel: a provider to continue with, which also creates the account on first use. */
 export default function LoginBox(): JSX.Element {
-  const [error] = useState(false);
-  const navigate = useNavigate();
+  const navigate = useNavigate()
+  // The sample has no real sign-in, so every way in opens the console
+  const signIn = () => navigate('/o/default')
 
-  const [showPassword, setShowPassword] = useState(false);
-  const [username, setUsername] = useState("admin");
-  const [password, setPassword] = useState("admin");
-
-  const handleClickShowPassword = () => setShowPassword((show) => !show);
-
-  const handleMouseDownPassword = (event: React.MouseEvent<HTMLButtonElement>) => {
-    event.preventDefault();
-  };
-
-  const handleMouseUpPassword = (event: React.MouseEvent<HTMLButtonElement>) => {
-    event.preventDefault();
-  };
-
-  const handleLogin = (e: React.FormEvent) => {
-    e.preventDefault();
-    navigate('/organizations');
-  };
+  const providerButton = (label: string, icon: ReactNode) => (
+    <Button
+      fullWidth
+      variant="outlined"
+      size="large"
+      startIcon={icon}
+      onClick={signIn}
+      // White, with a dark label, in both colour schemes, as provider buttons usually are
+      sx={{
+        bgcolor: '#FFFFFF',
+        color: '#1F2328',
+        borderColor: 'rgba(31, 35, 40, 0.25)',
+        '&:hover, &.Mui-focusVisible, &:active': {
+          bgcolor: '#F2F3F5',
+          color: '#1F2328',
+          borderColor: 'rgba(31, 35, 40, 0.4)',
+        },
+      }}
+    >
+      {label}
+    </Button>
+  )
 
   return (
-    <form onSubmit={handleLogin}>
-      <Box sx={{ mb: 6 }}>
-        <Typography variant="h1" gutterBottom>
-          Login to Account
+    <Box>
+      <Stack spacing={2} sx={{ alignItems: 'center', textAlign: 'center', mb: 5 }}>
+        <ChoreoLabs size={48} aria-hidden />
+        <Typography variant="h4" component="h1" sx={{ fontWeight: 700 }}>
+          Sign in to {PRODUCT_NAME}
         </Typography>
-
-        <Typography>
-          Don&apos;t have an account <Link href="">Sign up!</Link>
+        <Typography variant="body1" color="text.secondary">
+          New here? Continue with Google, GitHub or SSO to create your account and start your 30-day trial. No credit
+          card required.
         </Typography>
-      </Box>
+      </Stack>
 
-      { error &&
-        <Alert severity="warning" sx={{ my: 2 }}>
-          You are about to access a non-secure site. Proceed with caution!
-        </Alert>
-      }
-          
-      <Box>
-        <Button
-          fullWidth
-          variant="contained"
-          startIcon={<Google />}
-          color="secondary"
-          sx={{ my: 1 }}
-        >
-          Continue with Google
-        </Button>
-        <Button
-          fullWidth
-          variant="contained"
-          startIcon={<GitHub />}
-          color="secondary"
-          sx={{ my: 1 }}
-        >
-          Continue with GitHub
-        </Button>
-      </Box>
+      <Stack spacing={2}>
+        {providerButton('Continue with Google', <Google />)}
+        {providerButton('Continue with GitHub', <GitHub />)}
+      </Stack>
 
-      <Divider sx={{ my: 3 }}>or</Divider>
+      <Divider sx={{ my: 4 }}>OR</Divider>
 
-      <Box display="flex" flexDirection="column" gap={2}>
-        <Box display="flex" flexDirection="column" gap={0.5}>
-          <InputLabel htmlFor="username">Username</InputLabel>
-          <OutlinedInput
-            type="text"
-            id="username"
-            name="username"
-            placeholder="Enter your username"
-            value={username}
-            onChange={(e) => setUsername(e.target.value)}
-            size="small"
-            required
-          />
+      {providerButton('Continue with SSO', <Building2 />)}
+
+      <Divider sx={{ mt: 5, mb: 3 }} />
+      <Typography variant="body2" color="text.secondary" sx={{ textAlign: 'center' }}>
+        {/* The sample has no policy pages, so the names are text, not links that go nowhere */}
+        By continuing, you agree to the{' '}
+        <Box component="span" sx={{ color: 'text.primary', fontWeight: 500 }}>
+          Terms of Service
+        </Box>{' '}
+        and{' '}
+        <Box component="span" sx={{ color: 'text.primary', fontWeight: 500 }}>
+          Privacy Policy
         </Box>
-        <Box display="flex" flexDirection="column" gap={0.5}>
-          <InputLabel htmlFor="password">Password</InputLabel>
-          <OutlinedInput
-            type={showPassword ? 'text' : 'password'}
-            endAdornment={
-              <InputAdornment position="end">
-                <IconButton
-                  aria-label={
-                    showPassword ? 'hide the password' : 'display the password'
-                  }
-                  onClick={handleClickShowPassword}
-                  onMouseDown={handleMouseDownPassword}
-                  onMouseUp={handleMouseUpPassword}
-                  edge="end"
-                >
-                  {showPassword ? <EyeOff /> : <Eye />}
-                </IconButton>
-              </InputAdornment>
-            }
-            id="password"
-            name="password"
-            placeholder="Enter your password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            size="small"
-            required
-          />
-        </Box>
-
-        <Box
-          sx={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-          }}
-        >
-          <FormControlLabel
-            control={<Checkbox name="remember-me-checkbox" />}
-            label="Remember me"
-          />
-          <Link href="">Forgot your password?</Link>
-        </Box>
-
-        <input type="hidden" id="sessionDataKey" name="sessionDataKey" value="" />
-        <Button variant="contained" color="primary" type="submit" fullWidth sx={{ mt: 2 }}>
-          Sign In
-        </Button>
-      </Box>
-    </form>
+        .
+      </Typography>
+    </Box>
   )
 }

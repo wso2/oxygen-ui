@@ -16,9 +16,8 @@
  * under the License.
  */
 
-import { extendTheme } from '@mui/material/styles';
 import type { TypographyVariant, TypographyVariantsOptions } from '@mui/material/styles';
-import OxygenThemeBase from '../OxygenThemeBase';
+import OxygenThemeBase, { gradientButtonVariants } from '../OxygenThemeBase';
 import { createOxygenTheme } from '../../utils/createOxygenTheme';
 import type { OxygenTheme } from '../OxygenThemeBase';
 
@@ -103,6 +102,14 @@ declare module '@mui/material/Chip' {
 
 const tagColors = ['primary', 'secondary', 'success', 'error', 'warning', 'info'] as const;
 
+// Palette colours whose `main` is a fill colour that is below 4.5:1 as text on light surfaces.
+// In light mode, text in these colours uses the `dark` shade instead.
+const fillOnlyColors = ['primary', 'warning'] as const;
+
+// Selected toggle buttons put coloured text on a tint of the same colour, which is darker than the
+// page, so every status colour needs its `dark` shade there.
+const toggleColors = ['primary', 'success', 'error', 'warning'] as const;
+
 // A tag keeps its own colours when clickable or deletable, instead of MUI's grey hover and delete icon
 const tagStyle = (backgroundColor: string, color: string) => ({
   backgroundColor,
@@ -150,9 +157,11 @@ const BrandColors = {
 const StatusColors = {
   light: {
     info: { main: BrandColors.midnightInk, contrastText: BrandColors.white },
-    success: { main: '#16A34A', dark: '#15803D', contrastText: BrandColors.white },
+    // Success and error mains are used both as text and as fills behind white labels, so they are
+    // the darkest shades that stay at 4.5:1 on Paper; the brighter brand shades remain as `light`.
+    success: { main: '#15803D', light: '#16A34A', dark: '#166534', contrastText: BrandColors.white },
     warning: { main: '#F5B300', dark: '#8A5A00', contrastText: BrandColors.midnightInk },
-    error: { main: '#E5484D', dark: '#B42318', contrastText: BrandColors.white },
+    error: { main: '#C81E1E', light: '#E5484D', dark: '#B42318', contrastText: BrandColors.white },
   },
   dark: {
     info: { main: BrandColors.white, contrastText: BrandColors.midnightInk },
@@ -203,9 +212,13 @@ const fieldHeight = { small: 40, medium: 48 };
 const fieldPadding = (height: number, inner = '0px') => `calc((${height}px - 1.4375em - ${inner}) / 2)`;
 
 // Matches the base theme's `light` Avatar variant, for the avatars the app shell styles itself
+// Signal is below 4.5:1 on its own light tint, so light mode uses Burn for the letter.
 const lightAvatar = ({ theme }: { theme: OxygenTheme }) => ({
   backgroundColor: `color-mix(in srgb, ${theme.vars.palette.primary.main} 12%, transparent)`,
   color: theme.vars.palette.primary.main,
+  ...theme.applyStyles('light', {
+    color: theme.vars.palette.primary.dark,
+  }),
 });
 
 // The base theme's typography variants each carry their own fontFamily, so set it on every variant.
@@ -354,7 +367,7 @@ const DefaultThemeColorSchemes = {
         // Status text in dark mode is the light shade on Ink; filled alerts keep the base colours
         successColor: '#4ADE80',
         successStandardBg: BrandColors.midnightInk,
-        successFilledBg: '#16A34A',
+        successFilledBg: '#15803D',
         successFilledColor: BrandColors.white,
         warningColor: '#FCD34D',
         warningStandardBg: BrandColors.midnightInk,
@@ -362,20 +375,12 @@ const DefaultThemeColorSchemes = {
         warningFilledColor: BrandColors.midnightInk,
         errorColor: '#FF7A7F',
         errorStandardBg: BrandColors.midnightInk,
-        errorFilledBg: '#E5484D',
+        errorFilledBg: '#C81E1E',
         errorFilledColor: BrandColors.white,
       },
     },
   },
 };
-
-// OxygenThemeBase is an already-built theme, so overriding only `main` on top of it keeps the
-// base orange's derived values (light/dark shades, colour channels, Alert, LinearProgress, Slider...).
-// Building the palettes on their own first gives createOxygenTheme a complete set that replaces them.
-const { colorSchemes } = extendTheme({
-  cssVarPrefix: 'oxygen', // Same as OxygenThemeBase, so derived values reference --oxygen-* variables
-  colorSchemes: DefaultThemeColorSchemes,
-});
 
 /**
  * Default Theme - exported as `OxygenTheme`, and used by `OxygenUIThemeProvider` when no theme is passed.
@@ -393,7 +398,9 @@ const { colorSchemes } = extendTheme({
  * ```
  */
 const DefaultThemeConfig = {
-  colorSchemes,
+  // createOxygenTheme builds these over the base palettes, so the shades and channels it works out
+  // come from these colours and not the base theme's
+  colorSchemes: DefaultThemeColorSchemes,
   typography: typographyVariants.reduce<TypographyVariantsOptions>(
     (typography, variant) => ({ ...typography, [variant]: { fontFamily } }),
     { fontFamily },
@@ -404,6 +411,32 @@ const DefaultThemeConfig = {
   gradient: {
     // Unused by the theme; kept flat for apps that read theme.gradient.primary
     primary: `linear-gradient(${BrandColors.signal}, ${BrandColors.signal})`,
+  },
+  // Code blocks use the theme's own colours: Flare/Burn orange for calls, the theme blue for keywords, the
+  // success green for strings, the warning amber for numbers and muted text for comments. Every token keeps
+  // WCAG AA 4.5:1 against its background (lowest: strings at 4.6:1 in light mode).
+  syntax: {
+    light: {
+      background: BrandColors.paper,
+      text: BrandColors.midnightInk,
+      comment: BrandColors.slate,
+      keyword: BrandColors.cobalt,
+      string: StatusColors.light.success.dark,
+      function: BrandColors.burn,
+      number: StatusColors.light.warning.dark,
+      operator: BrandColors.midnightInk,
+    },
+    // A near-black well on the navy page.
+    dark: {
+      background: BrandColors.void,
+      text: BrandColors.fog,
+      comment: BrandColors.midnightText3,
+      keyword: BrandColors.azure,
+      string: StatusColors.dark.success.main,
+      function: BrandColors.flare,
+      number: StatusColors.dark.warning.main,
+      operator: BrandColors.fog,
+    },
   },
   components: {
     MuiAvatar: {
@@ -491,64 +524,83 @@ const DefaultThemeConfig = {
         sizeSmall: { minHeight: 32 },
         sizeMedium: { minHeight: 40 },
         sizeLarge: { minHeight: 48 },
+      },
+      // The base theme's `gradient` color styles come first; a theme's own variants replace the base list.
+      variants: [
+        ...gradientButtonVariants,
+        // MUI v9 no longer applies combined keys such as `containedPrimary`, so each variant and colour pair
+        // is matched here.
         // Signal fill with a Midnight Ink label; on hover and press the fill stays and the label turns white
-        containedPrimary: ({ theme }: { theme: OxygenTheme }) => ({
-          backgroundColor: theme.vars.palette.primary.main,
-          color: theme.vars.palette.primary.contrastText,
-          '&:hover, &.Mui-focusVisible, &:active': {
+        {
+          props: { variant: 'contained', color: 'primary' },
+          style: ({ theme }: { theme: OxygenTheme }) => ({
             backgroundColor: theme.vars.palette.primary.main,
-            color: BrandColors.white,
-          },
-        }),
+            color: theme.vars.palette.primary.contrastText,
+            '&:hover, &.Mui-focusVisible, &:active': {
+              backgroundColor: theme.vars.palette.primary.main,
+              color: BrandColors.white,
+            },
+          }),
+        },
         // Burn outline (Signal in dark mode); fills with Signal on hover and Action with an Ink label when pressed
-        outlinedPrimary: ({ theme }: { theme: OxygenTheme }) => ({
-          borderColor: theme.vars.palette.Button?.outlinedColor,
-          color: theme.vars.palette.Button?.outlinedColor,
-          '&:hover, &.Mui-focusVisible': {
-            borderColor: theme.vars.palette.primary.main,
-            backgroundColor: theme.vars.palette.primary.main,
-            color: BrandColors.white,
-          },
-          '&:active': {
-            borderColor: BrandColors.action,
-            backgroundColor: BrandColors.action,
-            color: BrandColors.midnightInk,
-          },
-        }),
+        {
+          props: { variant: 'outlined', color: 'primary' },
+          style: ({ theme }: { theme: OxygenTheme }) => ({
+            borderColor: theme.vars.palette.Button?.outlinedColor,
+            color: theme.vars.palette.Button?.outlinedColor,
+            '&:hover, &.Mui-focusVisible': {
+              borderColor: theme.vars.palette.primary.main,
+              backgroundColor: theme.vars.palette.primary.main,
+              color: BrandColors.white,
+            },
+            '&:active': {
+              borderColor: BrandColors.action,
+              backgroundColor: BrandColors.action,
+              color: BrandColors.midnightInk,
+            },
+          }),
+        },
         // The guidelines have no text button, so it follows the link colours: Burn, then Ember on hover
         // (Signal and Flare in dark mode)
-        textPrimary: ({ theme }: { theme: OxygenTheme }) => ({
-          color: theme.vars.palette.Button?.outlinedColor,
-          '&:hover, &.Mui-focusVisible': {
-            color: theme.vars.palette.Button?.textHoverColor,
-          },
-        }),
+        {
+          props: { variant: 'text', color: 'primary' },
+          style: ({ theme }: { theme: OxygenTheme }) => ({
+            color: theme.vars.palette.Button?.outlinedColor,
+            '&:hover, &.Mui-focusVisible': {
+              color: theme.vars.palette.Button?.textHoverColor,
+            },
+          }),
+        },
         // Midnight Ink fill that darkens to Void on hover. Dark mode inverts it to a white fill whose
         // label turns Action on hover and Burn when pressed.
-        containedSecondary: ({ theme }: { theme: OxygenTheme }) => ({
-          backgroundColor: theme.vars.palette.secondary.main,
-          color: theme.vars.palette.secondary.contrastText,
-          '&:hover, &.Mui-focusVisible': {
-            backgroundColor: theme.vars.palette.Button?.containedSecondaryHoverBg,
-            color: theme.vars.palette.Button?.containedSecondaryHoverColor,
-          },
-          '&:active': {
-            backgroundColor: theme.vars.palette.Button?.containedSecondaryHoverBg,
-            color: theme.vars.palette.Button?.containedSecondaryActiveColor,
-          },
-        }),
-        // Ink outline (white in dark mode) that fills on hover and press
-        outlinedSecondary: ({ theme }: { theme: OxygenTheme }) => ({
-          borderColor: theme.vars.palette.secondary.main,
-          color: theme.vars.palette.secondary.main,
-          '&:hover, &.Mui-focusVisible, &:active': {
-            borderColor: theme.vars.palette.secondary.main,
+        {
+          props: { variant: 'contained', color: 'secondary' },
+          style: ({ theme }: { theme: OxygenTheme }) => ({
             backgroundColor: theme.vars.palette.secondary.main,
             color: theme.vars.palette.secondary.contrastText,
-          },
-        }),
-      },
-      variants: [
+            '&:hover, &.Mui-focusVisible': {
+              backgroundColor: theme.vars.palette.Button?.containedSecondaryHoverBg,
+              color: theme.vars.palette.Button?.containedSecondaryHoverColor,
+            },
+            '&:active': {
+              backgroundColor: theme.vars.palette.Button?.containedSecondaryHoverBg,
+              color: theme.vars.palette.Button?.containedSecondaryActiveColor,
+            },
+          }),
+        },
+        // Ink outline (white in dark mode) that fills on hover and press
+        {
+          props: { variant: 'outlined', color: 'secondary' },
+          style: ({ theme }: { theme: OxygenTheme }) => ({
+            borderColor: theme.vars.palette.secondary.main,
+            color: theme.vars.palette.secondary.main,
+            '&:hover, &.Mui-focusVisible, &:active': {
+              borderColor: theme.vars.palette.secondary.main,
+              backgroundColor: theme.vars.palette.secondary.main,
+              color: theme.vars.palette.secondary.contrastText,
+            },
+          }),
+        },
         // Outlined accent works like the other outlined buttons: a solid Burn outline that fills with
         // Burn and a white label on hover and keyboard focus, and darkens to Ember when pressed
         {
@@ -720,7 +772,40 @@ const DefaultThemeConfig = {
           style: ({ theme }: { theme: OxygenTheme }) =>
             tagStyle(theme.vars.palette[color].main, theme.vars.palette[color].contrastText),
         })),
+        // Outlined chips use the colour as label text; the border keeps the brand colour
+        ...fillOnlyColors.map((color) => ({
+          props: { variant: 'outlined' as const, color },
+          style: ({ theme }: { theme: OxygenTheme }) => theme.applyStyles('light', {
+            color: theme.vars.palette[color].dark,
+          }),
+        })),
       ],
+    },
+    MuiTypography: {
+      styleOverrides: {
+        root: ({ theme }: { theme: OxygenTheme }) => ({
+          variants: fillOnlyColors.map((color) => ({
+            props: { color },
+            style: theme.applyStyles('light', {
+              color: theme.vars.palette[color].dark,
+            }),
+          })),
+        }),
+      },
+    },
+    MuiToggleButton: {
+      styleOverrides: {
+        root: ({ theme }: { theme: OxygenTheme }) => ({
+          variants: toggleColors.map((color) => ({
+            props: { color },
+            style: theme.applyStyles('light', {
+              '&.Mui-selected': {
+                color: theme.vars.palette[color].dark,
+              },
+            }),
+          })),
+        }),
+      },
     },
     MuiCard: {
       styleOverrides: {
@@ -926,10 +1011,12 @@ const DefaultThemeConfig = {
     // Links without a `color` take the default text colour and turn orange on hover; links with a
     // palette `color` use the brand colour for it. The underline follows the `underline` prop, so
     // `none` never underlines; links default to underlining on hover.
+    // Links are primary coloured and underlined in the same colour, so they stand apart from the text
+    // around them. The underline goes on hover.
     MuiLink: {
       defaultProps: {
-        color: 'textPrimary',
-        underline: 'hover',
+        color: 'primary',
+        underline: 'always',
       },
       styleOverrides: {
         root: ({ theme }: { theme: OxygenTheme }) => ({
@@ -948,6 +1035,16 @@ const DefaultThemeConfig = {
                 color: theme.vars.palette.Link?.[`${color}Color`],
               },
             })),
+            {
+              // MUI tints an always-on underline; here it is the link's own colour, and hover removes it
+              props: { underline: 'always' },
+              style: {
+                textDecorationColor: 'currentColor',
+                '&:hover': {
+                  textDecoration: 'none',
+                },
+              },
+            },
           ],
           '&.Mui-focusVisible, &:focus-visible': {
             outline: `2px solid ${BrandColors.cobalt}`,

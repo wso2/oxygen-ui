@@ -89,12 +89,13 @@ const AppBreadcrumbsItem = styled(Typography, {
     return {
       whiteSpace: 'nowrap',
       textDecoration: 'none',
-      color: theme.vars?.palette.text.disabled ?? theme.palette.text.disabled,
+      // Non-link crumbs are still readable location text, so they need AA contrast.
+      // Italic (not a faded colour) marks them as non-interactive.
+      color: theme.vars?.palette.text.secondary ?? theme.palette.text.secondary,
       fontStyle: 'italic',
-      opacity: 0.7,
       '&:hover': {
         textDecoration: 'none',
-        color: theme.vars?.palette.text.disabled ?? theme.palette.text.disabled,
+        color: theme.vars?.palette.text.secondary ?? theme.palette.text.secondary,
       },
     };
   }

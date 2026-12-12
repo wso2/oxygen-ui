@@ -16,13 +16,15 @@
  * under the License.
  */
 
-import { Box, Button, Typography, Card, CardContent } from '@wso2/oxygen-ui'
-import { Home, RefreshCw, ArrowLeft, AlertCircle } from '@wso2/oxygen-ui-icons-react'
+import { Box, Button, Typography, Link, StatusIllustration, type StatusIllustrationProps } from '@wso2/oxygen-ui'
+import { Home, RefreshCw, ArrowLeft } from '@wso2/oxygen-ui-icons-react'
 import { useNavigate, useSearchParams } from 'react-router'
 import type { JSX } from 'react'
 
 interface ErrorType {
   code: string
+  /** The Oxygen UI illustration for this error */
+  illustration: StatusIllustrationProps['status']
   title: string
   message: string
   suggestion: string
@@ -31,42 +33,49 @@ interface ErrorType {
 const errorTypes: Record<string, ErrorType> = {
   '404': {
     code: '404',
+    illustration: 404,
     title: 'Page Not Found',
     message: "The page you're looking for doesn't exist or has been moved.",
     suggestion: 'Check the URL or navigate back to the homepage.',
   },
   '403': {
     code: '403',
+    illustration: 403,
     title: 'Access Denied',
     message: "You don't have permission to access this resource.",
     suggestion: 'Contact your administrator if you believe this is a mistake.',
   },
   '500': {
     code: '500',
+    illustration: 500,
     title: 'Internal Server Error',
     message: 'Something went wrong on our end. Please try again later.',
     suggestion: 'If the problem persists, contact support.',
   },
   'network': {
     code: 'Network Error',
+    illustration: 'failed',
     title: 'Connection Problem',
     message: 'Unable to connect to the server. Please check your internet connection.',
     suggestion: 'Try refreshing the page or check your network settings.',
   },
   'timeout': {
     code: 'Timeout',
+    illustration: 408,
     title: 'Request Timeout',
     message: 'The request took too long to complete.',
     suggestion: 'Please try again or check your connection.',
   },
   'unauthorized': {
     code: '401',
+    illustration: 401,
     title: 'Unauthorized',
     message: 'You need to be logged in to access this page.',
     suggestion: 'Please sign in to continue.',
   },
   'maintenance': {
     code: 'Maintenance',
+    illustration: 503,
     title: 'Under Maintenance',
     message: "We're currently performing scheduled maintenance.",
     suggestion: "We'll be back shortly. Please check back later.",
@@ -78,6 +87,7 @@ export default function ErrorPage(): JSX.Element {
   const [searchParams] = useSearchParams()
   const errorType = searchParams.get('type') || '404'
   const error = errorTypes[errorType] || errorTypes['404']
+  const canRetry = errorType === 'network' || errorType === 'timeout' || errorType === '500'
 
   const handleGoHome = () => {
     navigate('/')
@@ -94,6 +104,7 @@ export default function ErrorPage(): JSX.Element {
   return (
     <Box
       sx={{
+        position: 'relative',
         minHeight: '100vh',
         display: 'flex',
         alignItems: 'center',
@@ -102,38 +113,13 @@ export default function ErrorPage(): JSX.Element {
         p: 3,
       }}
     >
-      <Box sx={{ maxWidth: 600, width: '100%', textAlign: 'center' }}>
-        {/* Error Icon */}
-        <Box
-          sx={{
-            width: 120,
-            height: 120,
-            borderRadius: '50%',
-            bgcolor: 'error.light',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            mx: 'auto',
-            mb: 4,
-            opacity: 0.2,
-          }}
-        >
-          <AlertCircle size={60} style={{ color: 'currentColor' }} />
-        </Box>
-
-        {/* Error Code */}
-        <Typography
-          variant="h1"
-          sx={{
-            fontSize: { xs: '4rem', sm: '6rem' },
-            fontWeight: 700,
-            color: 'text.secondary',
-            mb: 2,
-            opacity: 0.5,
-          }}
-        >
-          {error.code}
-        </Typography>
+      <Box sx={{ maxWidth: 640, width: '100%', textAlign: 'center' }}>
+        {/* The illustration shows the status, and is named by it for screen readers */}
+        <StatusIllustration
+          status={error.illustration}
+          width="100%"
+          sx={{ maxWidth: 560, mx: 'auto', mb: 3, display: 'block' }}
+        />
 
         {/* Error Title */}
         <Typography variant="h4" gutterBottom sx={{ fontWeight: 600 }}>
@@ -151,60 +137,41 @@ export default function ErrorPage(): JSX.Element {
         </Typography>
 
         {/* Action Buttons */}
-        <Box sx={{ display: 'flex', gap: 2, justifyContent: 'center', flexWrap: 'wrap', mb: 4 }}>
-          <Button variant="contained" size="large" startIcon={<Home size={20} />} onClick={handleGoHome}>
-            Go to Homepage
-          </Button>
-          <Button variant="outlined" size="large" startIcon={<ArrowLeft size={20} />} onClick={handleGoBack}>
+        <Box sx={{ display: 'flex', gap: 2, justifyContent: 'center', flexWrap: 'wrap', mb: 3 }}>
+          <Button variant="outlined" startIcon={<ArrowLeft size={18} />} onClick={handleGoBack}>
             Go Back
           </Button>
-          {(errorType === 'network' || errorType === 'timeout' || errorType === '500') && (
-            <Button variant="outlined" size="large" startIcon={<RefreshCw size={20} />} onClick={handleRefresh}>
+          {/* An error that may pass on its own offers Retry as the main action, in place of going home */}
+          {canRetry ? (
+            <Button variant="contained" startIcon={<RefreshCw size={18} />} onClick={handleRefresh}>
               Retry
+            </Button>
+          ) : (
+            <Button variant="contained" startIcon={<Home size={18} />} onClick={handleGoHome}>
+              Go to Homepage
             </Button>
           )}
         </Box>
 
-        {/* Help Card */}
-        <Card variant="outlined">
-          <CardContent>
-            <Typography variant="subtitle2" gutterBottom>
-              Need Help?
-            </Typography>
-            <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
-              If you continue to experience issues, please contact our support team.
-            </Typography>
-            <Button variant="text" size="small">
-              Contact Support
-            </Button>
-          </CardContent>
-        </Card>
-
-        {/* Error Details (for development) */}
-        {import.meta.env.DEV && (
-          <Card variant="outlined" sx={{ mt: 2, textAlign: 'left' }}>
-            <CardContent>
-              <Typography variant="caption" color="text.secondary" gutterBottom>
-                Debug Information (Development Only)
-              </Typography>
-              <Box
-                sx={{
-                  mt: 1,
-                  p: 1,
-                  bgcolor: 'action.hover',
-                  borderRadius: 1,
-                  fontFamily: 'monospace',
-                  fontSize: '0.75rem',
-                }}
-              >
-                <div>Error Type: {errorType}</div>
-                <div>URL: {window.location.href}</div>
-                <div>Timestamp: {new Date().toISOString()}</div>
-              </Box>
-            </CardContent>
-          </Card>
-        )}
+        {/* Help, in one line so the page stays centred */}
+        <Typography variant="body2" color="text.secondary">
+          Still having trouble?{' '}
+          <Link href="#support">
+            Contact support
+          </Link>
+        </Typography>
       </Box>
+
+      {/* Development only. Pinned to the bottom so it does not push the centred content up. */}
+      {import.meta.env.DEV && (
+        <Typography
+          variant="caption"
+          color="text.disabled"
+          sx={{ position: 'absolute', bottom: 16, left: 0, right: 0, textAlign: 'center', fontFamily: 'monospace' }}
+        >
+          Error type: {errorType} · {window.location.href} · {new Date().toISOString()}
+        </Typography>
+      )}
     </Box>
   )
 }

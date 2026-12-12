@@ -18,7 +18,7 @@
 
 import { describe, it, expect } from 'vitest';
 import { createOxygenTheme } from './createOxygenTheme';
-import OxygenThemeBase from '../styles/OxygenThemeBase';
+import OxygenThemeBase, { type OxygenTheme } from '../styles/OxygenThemeBase';
 
 describe('createOxygenTheme', () => {
   it('keeps the base font variables when the typography is unchanged', () => {
@@ -63,5 +63,73 @@ describe('createOxygenTheme', () => {
 
     expect(child.font.body1).toBe('400 1rem/1.5 Parent');
     expect(child.font.body2).toBe('400 1rem/1.5 Child');
+  });
+});
+
+describe('createOxygenTheme palettes', () => {
+  const palette = (theme: OxygenTheme, scheme: 'light' | 'dark') =>
+    (theme.colorSchemes as Record<string, { palette: Record<string, any> }>)[scheme].palette;
+
+  it('works out the shades and channels of a colour from the new colour, not the base theme\'s', () => {
+    const theme = createOxygenTheme({ colorSchemes: { light: { palette: { primary: { main: '#00ff00' } } } } });
+
+    expect(palette(theme, 'light').primary.main).toBe('#00ff00');
+    expect(palette(theme, 'light').primary.mainChannel).toBe('0 255 0');
+    expect(palette(theme, 'light').primary.mainChannel).not.toBe(palette(OxygenThemeBase as OxygenTheme, 'light').primary.mainChannel);
+  });
+
+  it('works out MUI\'s component tints from the new colour', () => {
+    const base = createOxygenTheme({ colorSchemes: { dark: { palette: { primary: { main: '#ff0000' } } } } });
+    const child = createOxygenTheme({ colorSchemes: { dark: { palette: { primary: { main: '#0000ff' } } } } }, base);
+
+    expect(palette(child, 'dark').LinearProgress.primaryBg).not.toBe(palette(base, 'dark').LinearProgress.primaryBg);
+  });
+
+  it('keeps the base theme\'s colours that the config does not set', () => {
+    const base = createOxygenTheme({ colorSchemes: { light: { palette: { secondary: { main: '#123456' } } } } });
+    const child = createOxygenTheme({ colorSchemes: { light: { palette: { primary: { main: '#00ff00' } } } } }, base);
+
+    expect(palette(child, 'light').secondary.main).toBe('#123456');
+    expect(palette(child, 'light').secondary.mainChannel).toBe(palette(base, 'light').secondary.mainChannel);
+  });
+
+  it('keeps a theme\'s own keys under MUI\'s component keys', () => {
+    const base = createOxygenTheme({ colorSchemes: { light: { palette: { Button: { focusRing: '#abcdef' } } } } });
+    const child = createOxygenTheme({ colorSchemes: { light: { palette: { primary: { main: '#00ff00' } } } } }, base);
+
+    expect(palette(child, 'light').Button.focusRing).toBe('#abcdef');
+  });
+
+  it('keeps the base theme\'s fields of a colour the config sets in part', () => {
+    const base = createOxygenTheme({ colorSchemes: { light: { palette: { primary: { main: '#ff0000' } } } } });
+    const child = createOxygenTheme({ colorSchemes: { light: { palette: { primary: { dark: '#330000' } } } } }, base);
+
+    expect(palette(child, 'light').primary.main).toBe('#ff0000');
+    expect(palette(child, 'light').primary.dark).toBe('#330000');
+    expect(palette(child, 'light').primary.mainChannel).toBe('255 0 0');
+  });
+
+  it('works out the shades again for a new main colour', () => {
+    const base = createOxygenTheme({ colorSchemes: { light: { palette: { primary: { main: '#ff0000' } } } } });
+    const child = createOxygenTheme({ colorSchemes: { light: { palette: { primary: { main: '#0000ff' } } } } }, base);
+
+    expect(palette(child, 'light').primary.light).not.toBe(palette(base, 'light').primary.light);
+  });
+
+  it.each([{}, { dark: true }])('keeps the base theme\'s schemes when there is no scheme to build (%o)', (colorSchemes) => {
+    const base = createOxygenTheme({ colorSchemes: { light: { palette: { primary: { main: '#ff0000' } } } } });
+    const child = createOxygenTheme({ colorSchemes }, base);
+
+    expect(palette(child, 'light').primary.main).toBe('#ff0000');
+  });
+
+  it('keeps component values the base theme set itself when another colour changes', () => {
+    const base = createOxygenTheme({
+      colorSchemes: { light: { palette: { Alert: { successColor: '#15803d', successStandardBg: '#dcfce7' } } } },
+    });
+    const child = createOxygenTheme({ colorSchemes: { light: { palette: { primary: { main: '#00ff00' } } } } }, base);
+
+    expect(palette(child, 'light').Alert.successColor).toBe('#15803d');
+    expect(palette(child, 'light').Alert.successStandardBg).toBe('#dcfce7');
   });
 });

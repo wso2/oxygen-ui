@@ -16,7 +16,7 @@
  * under the License.
  */
 
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { CodeBlock } from '@wso2/oxygen-ui';
 import { Stack, Typography } from '@wso2/oxygen-ui';
 import React from 'react';
@@ -140,7 +140,7 @@ export const JSON: Story = {
   "version": "1.0.0",
   "description": "A design system built on MUI",
   "dependencies": {
-    "@mui/material": "^7.3.4",
+    "@mui/material": "^9.5.0",
     "react": "^19.2.0"
   }
 }`,

@@ -17,7 +17,7 @@
  */
 
 import { Description, Primary, Subtitle, Title } from '@storybook/addon-docs/blocks';
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
   Alert,
   AlertTitle,
@@ -43,6 +43,7 @@ import CenterContentLayout from '../../layouts/CenterContentLayout';
  */
 const meta: Meta = {
   title: 'Guides/Table Toolbar',
+  tags: ['dev'],
   parameters: {
     a11y: {
       // The brand orange fails contrast until the palette is fixed (#558)
@@ -158,7 +159,7 @@ function ToolbarSample() {
           }}
         />
       </ListingTable.Toolbar>
-      <Stack direction="row" spacing={1} alignItems="center" sx={{ px: 2, py: 1.5 }}>
+      <Stack direction="row" spacing={1} sx={{ alignItems: 'center', px: 2, py: 1.5 }}>
         <Chip label="Status: Active, Pending" size="small" onDelete={() => {}} />
         <Chip label="Role: Admin" size="small" onDelete={() => {}} />
         <Button size="small" variant="text">

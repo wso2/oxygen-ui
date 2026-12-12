@@ -17,7 +17,7 @@
  */
 
 import React, { useState } from 'react'
-import type { Meta, StoryObj } from '@storybook/react'
+import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
   Button,
   Box,
@@ -35,6 +35,8 @@ import { z } from 'zod'
 
 const meta: Meta = {
   title: 'Templates/Form Validation',
+  // Templates are full pages: one preview each, no docs page
+  tags: ['!autodocs', 'dev'],
   parameters: {
     a11y: {
       // Known WCAG AA exception: the brand primary color (#FF7300) does not
@@ -53,6 +55,7 @@ export default meta
 type Story = StoryObj
 
 export const Default: Story = {
+  name: 'Form Validation',
   render: () => {
     // Define validation schema using Zod
     const validationSchema = z
@@ -221,7 +224,7 @@ export const Default: Story = {
                           fullWidth
                         >
                           <MenuItem value="">Select an organization</MenuItem>
-                          <MenuItem value="wso2">WSO2</MenuItem>
+                          <MenuItem value="choreo-labs">Choreo Labs</MenuItem>
                           <MenuItem value="asgardeo">Asgardeo</MenuItem>
                           <MenuItem value="choreo">Choreo</MenuItem>
                         </Select>
@@ -262,7 +265,7 @@ export const Default: Story = {
                 />
 
                 {/* Form Actions */}
-                <Form.Stack direction="row" spacing={2} justifyContent="flex-end">
+                <Form.Stack direction="row" spacing={2} sx={{ justifyContent: 'flex-end' }}>
                   <Button
                     variant="text"
                     size="large"

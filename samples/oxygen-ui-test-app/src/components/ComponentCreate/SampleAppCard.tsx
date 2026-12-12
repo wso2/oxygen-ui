@@ -16,7 +16,7 @@
  * under the License.
  */
 
-import { Box, Button, Form, Stack, Typography } from '@wso2/oxygen-ui';
+import { Box, Button, Card, CardActions, CardContent, Form, Stack, Typography } from '@wso2/oxygen-ui';
 import { ExternalLinkIcon } from '@wso2/oxygen-ui-icons-react';
 import type { JSX } from 'react';
 
@@ -39,9 +39,10 @@ export default function SampleAppCard({
   onViewSource,
   hasQuickDeploy = true,
 }: SampleAppCardProps): JSX.Element {
+  // A plain card, not a card button: its own buttons are the actions, and a button may not hold buttons
   return (
-    <Form.CardButton sx={{ width: 280 }}>
-      <Form.CardContent>
+    <Card variant="outlined" sx={{ width: 280 }}>
+      <CardContent>
         <Stack spacing={1}>
           <Stack direction="row" spacing={1}>
             {<Box>{icon}</Box>}
@@ -60,8 +61,8 @@ export default function SampleAppCard({
             {description}
           </Typography>
         </Stack>
-      </Form.CardContent>
-      <Form.CardActions>
+      </CardContent>
+      <CardActions>
         {hasQuickDeploy && (
           <Button variant="outlined" size="small" onClick={onQuickDeploy}>
             Quick Deploy
@@ -75,7 +76,7 @@ export default function SampleAppCard({
         >
           Source
         </Button>
-      </Form.CardActions>
-    </Form.CardButton>
+      </CardActions>
+    </Card>
   )
 }

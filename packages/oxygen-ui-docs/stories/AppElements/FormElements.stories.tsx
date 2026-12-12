@@ -17,7 +17,7 @@
  */
 
 import React, { useState } from 'react'
-import type { Meta, StoryObj } from '@storybook/react'
+import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
   Button,
   IconButton,
@@ -98,7 +98,7 @@ export const TextInputWithAdornment: Story = {
               input: {
                 endAdornment: (
                   <InputAdornment position="end">
-                    <IconButton size="small" edge="end">
+                    <IconButton size="small" edge="end" aria-label="Edit component directory">
                       <PencilIcon size={16} />
                     </IconButton>
                   </InputAdornment>
@@ -146,7 +146,7 @@ export const TextInputMultiline: Story = {
  */
 export const SelectInputBasic: Story = {
   render: () => {
-    const [value, setValue] = useState('wso2')
+    const [value, setValue] = useState('choreo-labs')
     return (
       <Box sx={{ maxWidth: 400 }}>
         <Form.ElementWrapper label="Organization" name="organization">
@@ -156,7 +156,7 @@ export const SelectInputBasic: Story = {
             onChange={e => setValue(e.target.value as string)}
             fullWidth
           >
-            <MenuItem value="wso2">wso2</MenuItem>
+            <MenuItem value="choreo-labs">choreo-labs</MenuItem>
             <MenuItem value="asgardeo">asgardeo</MenuItem>
             <MenuItem value="choreo">choreo</MenuItem>
           </Select>
@@ -300,7 +300,7 @@ export const StackVertical: Story = {
  */
 export const StackHorizontal: Story = {
   render: () => {
-    const [org, setOrg] = useState('wso2')
+    const [org, setOrg] = useState('choreo-labs')
     const [repo, setRepo] = useState('banking-app')
 
     return (
@@ -312,7 +312,7 @@ export const StackHorizontal: Story = {
             onChange={e => setOrg(e.target.value as string)}
             fullWidth
           >
-            <MenuItem value="wso2">wso2</MenuItem>
+            <MenuItem value="choreo-labs">choreo-labs</MenuItem>
             <MenuItem value="asgardeo">asgardeo</MenuItem>
           </Select>
         </Form.ElementWrapper>
@@ -348,7 +348,7 @@ export const CardButtonBasic: Story = {
         <Form.CardButton onClick={() => setSelected(!selected)} selected={selected}>
           <Form.CardHeader
             title={
-              <Form.Stack direction="row" spacing={2} justifyContent="center" alignItems="center">
+              <Form.Stack direction="row" spacing={2} sx={{ justifyContent: 'center', alignItems: 'center' }}>
                 <BoxIcon size={32} />
                 <Form.Body>Python</Form.Body>
               </Form.Stack>
@@ -384,7 +384,7 @@ export const CardButtonGrid: Story = {
           >
             <Form.CardHeader
               title={
-                <Form.Stack direction="row" spacing={1} justifyContent="center" alignItems="center">
+                <Form.Stack direction="row" spacing={1} sx={{ justifyContent: 'center', alignItems: 'center' }}>
                   <BoxIcon size={24} />
                   <Form.Body>{option.label}</Form.Body>
                 </Form.Stack>

@@ -27,14 +27,11 @@ import React from "react";
 import {
   OxygenUIThemeProvider,
   useThemeSwitcher,
-  AcrylicOrangeTheme,
-  AcrylicPurpleTheme,
   ClassicTheme,
   HighContrastTheme,
   OxygenTheme,
   PaleGrayTheme,
   PaleIndigoTheme,
-  WSO2Theme,
   useColorScheme,
 } from "@wso2/oxygen-ui";
 import './docs.css';
@@ -95,7 +92,6 @@ const preview = {
     colorScheme: {
       name: 'Color Scheme',
       description: 'Global color scheme for components',
-      defaultValue: 'system',
       toolbar: {
         icon: 'circlehollow',
         items: [
@@ -110,16 +106,12 @@ const preview = {
     theme: {
       name: 'Theme',
       description: 'Global theme for components',
-      defaultValue: 'default',
       toolbar: {
         icon: 'paintbrush',
         items: [
           { value: 'default', title: 'Default' },
-          { value: 'wso2', title: 'WSO2' },
           { value: 'classic', title: 'Classic' },
           { value: 'highContrast', title: 'High Contrast' },
-          { value: 'acrylicOrange', title: 'Acrylic Orange' },
-          { value: 'acrylicPurple', title: 'Acrylic Purple' },
         ],
         showName: true,
         dynamicTitle: true,
@@ -133,14 +125,11 @@ const preview = {
       const themeKey = context.globals.theme ?? 'default';
 
       const themes = React.useMemo(() => [
-        { key: 'acrylicOrange', label: 'Acrylic Orange', theme: AcrylicOrangeTheme },
-        { key: 'acrylicPurple', label: 'Acrylic Purple', theme: AcrylicPurpleTheme },
         { key: 'classic', label: 'Classic', theme: ClassicTheme },
         { key: 'default', label: 'Default', theme: OxygenTheme },
         { key: 'highContrast', label: 'High Contrast', theme: HighContrastTheme },
         { key: 'paleGray', label: 'Pale Gray', theme: PaleGrayTheme },
         { key: 'paleIndigo', label: 'Pale Indigo', theme: PaleIndigoTheme },
-        { key: 'wso2', label: 'WSO2', theme: WSO2Theme },
       ], []);
 
       // Resolve system mode to actual light/dark based on OS preference
@@ -174,60 +163,14 @@ const preview = {
           values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'],
         },
       },
-      // Violations fail the story when run via the test-runner / CI.
+      // Violations fail the story when run via Vitest (`test:storybook`) / CI.
       // Individual stories with known, tracked issues may override this
       // with 'todo' and a comment linking to the follow-up issue.
       test: 'error',
     },
 
     backgrounds: {
-      disable: true,
-    },
-    options: {
-      storySort: {
-        order: [
-          'Welcome',
-          'Getting Started',
-          'How To Contribute',
-          'Guides', [
-            'Accessibility',
-            '*',
-          ],
-          'App Elements', [
-            'App Shell',
-            'App Breadcrumbs',
-            'App Switcher',
-            'Header',
-            'Header Breadcrumbs',
-            'User Menu',
-            'Sidebar',
-            'Footer',
-            'Page Content',
-            'Page Title',
-            '*',
-            'useAppShell',
-          ],
-          'Tables',
-          'Inputs',
-          'Data Display',
-          '*',
-          'Theming', [
-            '*',
-            'useTheme',
-            'useThemeContent',
-          ],
-          'Animations',
-          'Templates', [
-            'Overview',
-            '*',
-          ],
-          'Utils', [
-            '*',
-            'useMediaQuery',
-          ],
-          'MUI X'
-        ],
-      },
+      disabled: true,
     },
 
     controls: {
@@ -250,6 +193,12 @@ const preview = {
       ),
     },
   },
+
+  // Components are docs-only in the sidebar: every story renders on its component's Docs page
+  // (and still runs in the story tests), but '!dev' keeps the individual stories out of the
+  // sidebar. Guides and templates opt back in with tags: ['dev'].
+  tags: ['autodocs', '!dev'],
+  initialGlobals: { colorScheme: 'system', theme: 'default' }
 };
 
 export default preview;

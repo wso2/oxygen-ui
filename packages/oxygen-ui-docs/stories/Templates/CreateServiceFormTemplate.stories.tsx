@@ -17,7 +17,7 @@
  */
 
 import React, { useState } from 'react'
-import type { Meta, StoryObj } from '@storybook/react'
+import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
   Button,
   IconButton,
@@ -37,6 +37,8 @@ import {
 
 const meta: Meta = {
   title: 'Templates/Create Service Form',
+  // Templates are full pages: one preview each, no docs page
+  tags: ['!autodocs', 'dev'],
   parameters: {
     a11y: {
       // Known WCAG AA exceptions:
@@ -71,13 +73,14 @@ const buildPresets = [
   { id: 'php', label: 'PHP', icon: <BoxIcon size={32} /> },
   { id: 'ruby', label: 'Ruby', icon: <BoxIcon size={32} /> },
   { id: 'docker', label: 'Docker', icon: <BoxIcon size={32} /> },
-  { id: 'wso2mi', label: 'WSO2 MI', icon: <BoxIcon size={32} /> },
+  { id: 'mi', label: 'Micro Integrator', icon: <BoxIcon size={32} /> },
   { id: 'prismmock', label: 'Prism Mock', icon: <BoxIcon size={32} /> },
 ]
 
 export const Default: Story = {
+  name: 'Create Service Form',
   render: () => {
-    const [organization, setOrganization] = useState('wso2-oxigen')
+    const [organization, setOrganization] = useState('choreo-labs')
     const [repository, setRepository] = useState('banking-app')
     const [branch, setBranch] = useState('main')
     const [componentDirectory, setComponentDirectory] = useState('/')
@@ -101,7 +104,7 @@ export const Default: Story = {
                 onChange={e => setOrganization(e.target.value as string)}
                 fullWidth
               >
-                <MenuItem value="wso2">wso2</MenuItem>
+                <MenuItem value="choreo-labs">choreo-labs</MenuItem>
                 <MenuItem value="asgardeo">asgardeo</MenuItem>
               </Select>
             </Form.ElementWrapper>
@@ -219,8 +222,7 @@ export const Default: Story = {
                       <Form.Stack
                         direction="row"
                         spacing={2}
-                        justifyContent="center"
-                        alignItems="center"
+                        sx={{ justifyContent: 'center', alignItems: 'center' }}
                       >
                         {preset.icon}
                         <Form.Body>{preset.label}</Form.Body>

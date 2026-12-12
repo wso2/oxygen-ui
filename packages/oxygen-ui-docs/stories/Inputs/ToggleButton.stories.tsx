@@ -16,7 +16,7 @@
  * under the License.
  */
 
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ToggleButton, ToggleButtonGroup, Stack } from '@wso2/oxygen-ui';
 import React, { useState } from 'react';
 
@@ -121,7 +121,7 @@ export const Sizes: Story = {
   render: () => {
     const [alignment, setAlignment] = useState('left');
     return (
-      <Stack spacing={2} alignItems="flex-start">
+      <Stack spacing={2} sx={{ alignItems: 'flex-start' }}>
         <ToggleButtonGroup
           size="small"
           value={alignment}

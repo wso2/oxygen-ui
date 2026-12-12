@@ -1,5 +1,41 @@
 # @wso2/oxygen-ui-icons-react
 
+## 1.0.0
+
+### Major Changes
+
+- [#526](https://github.com/wso2/oxygen-ui/pull/526) [`ced895f`](https://github.com/wso2/oxygen-ui/commit/ced895fa713e0b3b14db608a5235b43d222dd080) Thanks [@jeradrutnam](https://github.com/jeradrutnam)! - Choreo Oxygen UI v1.0.0
+
+## 0.27.3
+
+### Patch Changes
+
+- [#721](https://github.com/wso2/oxygen-ui/pull/721) [`b88ea94`](https://github.com/wso2/oxygen-ui/commit/b88ea9486cdafa4e96a22f0567f044aaaf035972) Thanks [@jeradrutnam](https://github.com/jeradrutnam)! - Migrate to storybook v11
+
+## 0.27.2
+
+### Patch Changes
+
+- [#719](https://github.com/wso2/oxygen-ui/pull/719) [`bddcf18`](https://github.com/wso2/oxygen-ui/commit/bddcf185d197031e2e290c904414b90802f7483d) Thanks [@aruniw](https://github.com/aruniw)! - Reduce the docs favicon file size from 432 KB to 15 KB by keeping only the 16, 32 and 48 px sizes
+
+## 0.27.1
+
+### Patch Changes
+
+- [#717](https://github.com/wso2/oxygen-ui/pull/717) [`c2719b8`](https://github.com/wso2/oxygen-ui/commit/c2719b85b7a3690deab1362544fc39809171ac4e) Thanks [@aruniw](https://github.com/aruniw)! - Update the docs favicon with light and dark theme versions and add a Favicon usage guide + Use "Cookie Settings" casing in Footer examples
+
+## 0.27.0
+
+### Minor Changes
+
+- [#712](https://github.com/wso2/oxygen-ui/pull/712) [`f209097`](https://github.com/wso2/oxygen-ui/commit/f209097768c6f48fa4f28b057c57f4a3014d62ef) Thanks [@jeradrutnam](https://github.com/jeradrutnam)! - Add StatusIllustration component + Gradient Button Style + Style tweaks to TrialBadge and some fixes to AppSwitcher
+
+## 0.26.0
+
+### Minor Changes
+
+- [#707](https://github.com/wso2/oxygen-ui/pull/707) [`0732f84`](https://github.com/wso2/oxygen-ui/commit/0732f845c58e5a561aea51fc5faa69261b747399) Thanks [@jeradrutnam](https://github.com/jeradrutnam)! - Change WSO2 to Choreo Labs + New PageLoader Component
+
 ## 0.25.0
 
 ### Minor Changes

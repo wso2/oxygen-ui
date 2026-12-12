@@ -16,7 +16,7 @@
  * under the License.
  */
 
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Tabs, Tab, Box, Typography } from '@wso2/oxygen-ui';
 import React, { useState } from 'react';
 

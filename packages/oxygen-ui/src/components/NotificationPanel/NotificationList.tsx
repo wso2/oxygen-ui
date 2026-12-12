@@ -67,7 +67,7 @@ export const NotificationList: React.FC<NotificationListProps> = ({
         {childArray.map((child, index) => (
           <React.Fragment key={index}>
             {child}
-            {showDividers && index < childArray.length - 1 && <Divider />}
+            {showDividers && index < childArray.length - 1 && <Divider component="li" aria-hidden />}
           </React.Fragment>
         ))}
       </List>

@@ -16,7 +16,7 @@
  * under the License.
  */
 
-import type { Meta, StoryObj } from '@storybook/react'
+import type { Meta, StoryObj } from '@storybook/react-vite'
 import React from 'react'
 import { Stack } from '@wso2/oxygen-ui'
 import { SearchBarWithAdvancedFilter, SearchBar } from '@wso2/oxygen-ui'
