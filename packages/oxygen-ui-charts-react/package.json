@@ -1,6 +1,6 @@
 {
   "name": "@wso2/oxygen-ui-charts-react",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Choreo Oxygen UI Charts - React components",
   "type": "module",
   "main": "./dist/index.js",
