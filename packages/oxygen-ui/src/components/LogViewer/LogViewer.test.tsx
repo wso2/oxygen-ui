@@ -2860,15 +2860,22 @@ describe('LogViewer level marker color', () => {
 
   const colorOf = (level: string) => getComputedStyle(document.querySelector(`[data-level="${level}"]`) as HTMLElement).color;
 
-  it('follows the active color scheme: the main color on dark, the darker shade on light', () => {
-    renderWithTheme(<LogViewer entries={[entry('1', { level: 'info' }), entry('2', { level: 'error' })]} />);
+  it('takes its text color from the theme: readable shades in light, main in dark', () => {
+    renderWithTheme(
+      <LogViewer entries={[entry('1', { level: 'info' }), entry('2', { level: 'warn' }), entry('3', { level: 'error' })]} />,
+    );
+    // jsdom isn't consistent about the case of custom property names, so compare without case
+    const textColor = (color: string, shade: string) => `var(--oxygen-palette-${color}-${shade})`;
 
     document.documentElement.setAttribute('data-color-scheme', 'dark');
-    expect(colorOf('info')).toBe('var(--oxygen-palette-info-main)');
-    expect(colorOf('error')).toBe('var(--oxygen-palette-error-main)');
+    expect(colorOf('info').toLowerCase()).toBe(textColor('info', 'main'));
+    expect(colorOf('warn').toLowerCase()).toBe(textColor('warning', 'main'));
+    expect(colorOf('error').toLowerCase()).toBe(textColor('error', 'main'));
 
+    // The theme draws warning, too light as text on white, in its darker shade
     document.documentElement.setAttribute('data-color-scheme', 'light');
-    expect(colorOf('info')).toBe('var(--oxygen-palette-info-dark)');
-    expect(colorOf('error')).toBe('var(--oxygen-palette-error-dark)');
+    expect(colorOf('info').toLowerCase()).toBe(textColor('info', 'main'));
+    expect(colorOf('warn').toLowerCase()).toBe(textColor('warning', 'dark'));
+    expect(colorOf('error').toLowerCase()).toBe(textColor('error', 'main'));
   });
 });

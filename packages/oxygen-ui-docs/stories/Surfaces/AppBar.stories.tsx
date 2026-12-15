@@ -31,15 +31,6 @@ const meta: Meta<typeof AppBar> = {
   title: 'Surfaces/App Bar',
   component: AppBar,
   parameters: {
-    a11y: {
-      // Known WCAG AA exception: the brand primary color (#FF7300) does not
-      // meet the 4.5:1 text-contrast requirement in the default themes.
-      // Tracked in https://github.com/wso2/oxygen-ui/issues/558 — remove
-      // this override once the palette decision lands.
-      options: {
-        rules: { 'color-contrast': { enabled: false } },
-      },
-    },
     layout: 'fullscreen',
     docs: {
       description: {
@@ -60,7 +51,7 @@ export const Default: Story = {
     <Box sx={{ flexGrow: 1 }}>
       <AppBar position="static">
         <Toolbar>
-          <IconButton size="large" edge="start" color="inherit" sx={{ mr: 2 }}>
+          <IconButton aria-label="Open menu" size="large" edge="start" color="inherit" sx={{ mr: 2 }}>
             ☰
           </IconButton>
           <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
@@ -105,7 +96,7 @@ export const WithMenu: Story = {
     <Box sx={{ flexGrow: 1 }}>
       <AppBar position="static">
         <Toolbar>
-          <IconButton size="large" edge="start" color="inherit" sx={{ mr: 2 }}>
+          <IconButton aria-label="Open menu" size="large" edge="start" color="inherit" sx={{ mr: 2 }}>
             ☰
           </IconButton>
           <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
@@ -126,7 +117,7 @@ export const Dense: Story = {
     <Box sx={{ flexGrow: 1 }}>
       <AppBar position="static">
         <Toolbar variant="dense">
-          <IconButton edge="start" color="inherit" sx={{ mr: 2 }}>
+          <IconButton aria-label="Open menu" edge="start" color="inherit" sx={{ mr: 2 }}>
             ☰
           </IconButton>
           <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>

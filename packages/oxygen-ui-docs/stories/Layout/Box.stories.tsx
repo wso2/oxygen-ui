@@ -60,10 +60,10 @@ export const WithStyling: Story = {
       <Box sx={{ p: 2, border: '1px solid grey', borderRadius: 2 }}>
         Box with border and border radius
       </Box>
-      <Box sx={{ p: 2, bgcolor: 'success.dark', color: 'success.contrastText' }}>
+      <Box sx={{ p: 2, bgcolor: 'success.main', color: 'success.contrastText' }}>
         Box with success background
       </Box>
-      <Box sx={{ p: 2, bgcolor: 'error.dark', color: 'error.contrastText' }}>
+      <Box sx={{ p: 2, bgcolor: 'error.main', color: 'error.contrastText' }}>
         Box with error background
       </Box>
     </Stack>
@@ -95,7 +95,7 @@ export const WithFlexbox: Story = {
       <Box sx={{ p: 2, bgcolor: 'secondary.main', color: 'secondary.contrastText' }}>
         Item 2
       </Box>
-      <Box sx={{ p: 2, bgcolor: 'success.dark', color: 'success.contrastText' }}>
+      <Box sx={{ p: 2, bgcolor: 'success.main', color: 'success.contrastText' }}>
         Item 3
       </Box>
     </Box>
@@ -113,12 +113,12 @@ export const WithGrid: Story = {
         border: '1px solid grey',
       }}
     >
-      <Box sx={{ p: 2, bgcolor: 'primary.light', color: 'primary.contrastText' }}>Grid Item 1</Box>
-      <Box sx={{ p: 2, bgcolor: 'secondary.light', color: 'secondary.contrastText' }}>Grid Item 2</Box>
-      <Box sx={{ p: 2, bgcolor: 'success.dark', color: 'success.contrastText' }}>Grid Item 3</Box>
-      <Box sx={{ p: 2, bgcolor: 'warning.light', color: 'warning.contrastText' }}>Grid Item 4</Box>
-      <Box sx={{ p: 2, bgcolor: 'error.dark', color: 'error.contrastText' }}>Grid Item 5</Box>
-      <Box sx={{ p: 2, bgcolor: 'info.light', color: 'info.contrastText' }}>Grid Item 6</Box>
+      <Box sx={{ p: 2, bgcolor: 'primary.main', color: 'primary.contrastText' }}>Grid Item 1</Box>
+      <Box sx={{ p: 2, bgcolor: 'secondary.main', color: 'secondary.contrastText' }}>Grid Item 2</Box>
+      <Box sx={{ p: 2, bgcolor: 'success.main', color: 'success.contrastText' }}>Grid Item 3</Box>
+      <Box sx={{ p: 2, bgcolor: 'warning.main', color: 'warning.contrastText' }}>Grid Item 4</Box>
+      <Box sx={{ p: 2, bgcolor: 'error.main', color: 'error.contrastText' }}>Grid Item 5</Box>
+      <Box sx={{ p: 2, bgcolor: 'info.main', color: 'info.contrastText' }}>Grid Item 6</Box>
     </Box>
   ),
 };

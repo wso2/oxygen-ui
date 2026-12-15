@@ -17,6 +17,7 @@
  */
 
 import PaleBaseTheme from './PaleBaseTheme';
+import type { TextShadePalette } from '../OxygenThemeBase';
 import { createOxygenTheme } from '../../utils/createOxygenTheme';
 
 /**
@@ -33,10 +34,34 @@ import { createOxygenTheme } from '../../utils/createOxygenTheme';
  * </OxygenUIThemeProvider>
  * ```
  */
+/**
+ * Text, state and outline colours for each palette colour, where `main` is too light or too dark
+ * to reach 4.5:1 as text (WCAG 1.4.3) or 3:1 as a state or outline (WCAG 1.4.11).
+ */
+const PALE_GRAY_SHADES: { light: TextShadePalette; dark: TextShadePalette } = {
+  light: {
+    primary: '#212121',
+    secondary: '#616161',
+    error: '#C62828',
+    warning: '#B45309',
+    info: '#616161',
+    success: '#1B5E20',
+  },
+  dark: {
+    primary: '#E0E0E0',
+    secondary: '#9E9E9E',
+    error: '#EF5350',
+    warning: '#FFA726',
+    info: '#9E9E9E',
+    success: '#66BB6A',
+  },
+};
+
 const PaleGrayThemeConfig = {
   colorSchemes: {
     light: {
       palette: {
+        TextShade: PALE_GRAY_SHADES.light,
         primary: {
           main: '#212121',
           mainChannel: '33 33 33',
@@ -58,7 +83,8 @@ const PaleGrayThemeConfig = {
         },
         text: {
           primary: '#212121',
-          secondary: '#757575',
+          // #757575 is 4.2:1 on the #F5F5F5 background; #616161 is 5.7:1 (WCAG 1.4.3)
+          secondary: '#616161',
         },
         divider: '#E0E0E0',
         action: {
@@ -77,7 +103,7 @@ const PaleGrayThemeConfig = {
           main: '#ED6C02',
           light: '#FF9800',
           dark: '#E65100',
-          contrastText: '#ffffff',
+          contrastText: '#000000',
         },
         info: {
           main: '#616161',
@@ -95,6 +121,7 @@ const PaleGrayThemeConfig = {
     },
     dark: {
       palette: {
+        TextShade: PALE_GRAY_SHADES.dark,
         primary: {
           main: '#E0E0E0',
           mainChannel: '224 224 224',
@@ -129,7 +156,7 @@ const PaleGrayThemeConfig = {
           main: '#EF5350',
           light: '#E57373',
           dark: '#E53935',
-          contrastText: '#ffffff',
+          contrastText: '#000000',
         },
         warning: {
           main: '#FFA726',

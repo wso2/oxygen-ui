@@ -165,7 +165,7 @@ export const Default: Story = {
         Toggle the color scheme to see the SVG colors adapt
       </Typography>
       <Paper elevation={2} sx={{p: 3, bgcolor: 'background.paper'}}>
-        <ColorSchemeSVG width={400} height={200} viewBox="0 0 400 200">
+        <ColorSchemeSVG role="img" aria-label="Shapes in the theme colours" width={400} height={200} viewBox="0 0 400 200">
           <rect fill="background" width="400" height="200" />
           <circle fill="primary" cx="100" cy="100" r="40" />
           <rect fill="secondary" x="180" y="60" width="80" height="80" />
@@ -199,7 +199,7 @@ export const WithRelativeSVGFile: Story = {
         Dashboard illustration using an imported relative SVG file with theme color attributes
       </Typography>
       <Paper elevation={2} sx={{p: 3, bgcolor: 'background.paper'}}>
-        <ColorSchemeSVG svg={DashboardIllustration} height={250} width={400} />
+        <ColorSchemeSVG role="img" aria-label="Dashboard illustration" svg={DashboardIllustration} height={250} width={400} />
       </Paper>
     </Stack>
   ),
@@ -227,7 +227,7 @@ export const WithModeAwareSVGComponents: Story = {
         Relative light and dark SVG files can swap entire SVGs while still using theme-aware fills and strokes.
       </Typography>
       <Paper elevation={2} sx={{p: 3, bgcolor: 'background.paper'}}>
-        <ColorSchemeSVG svg={{light: DashboardIllustrationLight, dark: DashboardIllustrationDark}} height={250} width={400} />
+        <ColorSchemeSVG role="img" aria-label="Dashboard illustration" svg={{light: DashboardIllustrationLight, dark: DashboardIllustrationDark}} height={250} width={400} />
       </Paper>
     </Stack>
   ),
@@ -260,7 +260,7 @@ export function Example() {
         Dashboard illustration using an inline React SVG component passed to the svg prop
       </Typography>
       <Paper elevation={2} sx={{p: 3, bgcolor: 'background.paper'}}>
-        <ColorSchemeSVG svg={InlineDashboardIllustration} height={250} width={400} />
+        <ColorSchemeSVG role="img" aria-label="Dashboard illustration" svg={InlineDashboardIllustration} height={250} width={400} />
       </Paper>
     </Stack>
   ),
@@ -283,7 +283,7 @@ export const AllColorValues: Story = {
             <Typography variant="subtitle2" sx={{ mb: 2 }}>
               Theme Colors
             </Typography>
-            <ColorSchemeSVG width="100%" height={60}>
+            <ColorSchemeSVG role="img" aria-label="Swatches of the theme colours" width="100%" height={60}>
               <rect fill="primary" x="0" y="10" width="80" height="40" />
               <rect fill="secondary" x="100" y="10" width="80" height="40" />
               <rect fill="accent" x="200" y="10" width="80" height="40" />
@@ -310,7 +310,7 @@ export const AllColorValues: Story = {
             <Typography variant="subtitle2" sx={{ mb: 2 }}>
               Status Colors
             </Typography>
-            <ColorSchemeSVG width="100%" height={60}>
+            <ColorSchemeSVG role="img" aria-label="Swatches of the status colours" width="100%" height={60}>
               <rect fill="success" x="0" y="10" width="80" height="40" />
               <rect fill="error" x="100" y="10" width="80" height="40" />
               <rect fill="warning" x="200" y="10" width="80" height="40" />
@@ -337,7 +337,7 @@ export const AllColorValues: Story = {
             <Typography variant="subtitle2" sx={{ mb: 2 }}>
               Text Colors
             </Typography>
-            <ColorSchemeSVG width="100%" height={60}>
+            <ColorSchemeSVG role="img" aria-label="Samples of the text colours" width="100%" height={60}>
               <rect fill="background" width="100%" height="60" />
               <text fill="text-primary" x="50" y="25" fontSize="14" fontWeight="bold">
                 text-primary
@@ -358,7 +358,7 @@ export const AllColorValues: Story = {
             <Typography variant="subtitle2" sx={{ mb: 2 }}>
               Stroke Variants
             </Typography>
-            <ColorSchemeSVG width="100%" height={60}>
+            <ColorSchemeSVG role="img" aria-label="Circles outlined in theme colours" width="100%" height={60}>
               <circle stroke="primary" fill="none" cx="50" cy="30" r="20" strokeWidth="2" />
               <circle stroke="secondary" fill="none" cx="150" cy="30" r="20" strokeWidth="2" />
               <circle stroke="muted" fill="none" cx="250" cy="30" r="20" strokeWidth="2" />
@@ -386,7 +386,7 @@ export const ComplexIllustration: Story = {
         A more complex example showing how multiple color classes work together
       </Typography>
       <Paper elevation={2} sx={{p: 4, bgcolor: 'background.paper'}}>
-        <ColorSchemeSVG width={500} height={300} viewBox="0 0 500 300">
+        <ColorSchemeSVG role="img" aria-label="Landscape with mountains, a tree and a building" width={500} height={300} viewBox="0 0 500 300">
           {/* Sky/Background */}
           <rect fill="background" width="500" height="300" />
 

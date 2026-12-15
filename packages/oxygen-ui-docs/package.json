@@ -9,7 +9,9 @@
     "build": "node ./scripts/copy-sample-to-storybook.js && storybook build -o dist",
     "preview": "http-server dist",
     "test:storybook": "vitest run --project storybook",
-    "test:storybook:ci": "vitest run --project storybook"
+    "test:storybook:all": "node ./scripts/test-a11y-matrix.js",
+    "test:storybook:ci": "node ./scripts/check-a11y-exceptions.js && node ./scripts/test-a11y-matrix.js",
+    "check:a11y-exceptions": "node ./scripts/check-a11y-exceptions.js"
   },
   "keywords": [
     "wso2",

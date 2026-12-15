@@ -123,9 +123,10 @@ export const Default: Story = {
     <PageContent>
       <Typography variant="h2" component="h1" sx={{ fontWeight: 700, mb: 1 }}>
         Hello,{' '}
-        <Box component="span" sx={{ color: 'primary.main' }}>
+        {/* Typography's `color` prop: each theme draws primary text at 4.5:1, where the fill orange is lighter */}
+        <Typography component="span" variant="inherit" color="primary">
           Administrator
-        </Box>
+        </Typography>
       </Typography>
       <Typography variant="body1" color="text.secondary" sx={{ mb: 5 }}>
         Shared settings here apply to every project. Each project manages its resources in isolation and propagates

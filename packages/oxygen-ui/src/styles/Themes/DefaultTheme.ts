@@ -216,8 +216,9 @@ const fieldPadding = (height: number, inner = '0px') => `calc((${height}px - 1.4
 const lightAvatar = ({ theme }: { theme: OxygenTheme }) => ({
   backgroundColor: `color-mix(in srgb, ${theme.vars.palette.primary.main} 12%, transparent)`,
   color: theme.vars.palette.primary.main,
+  // Ember: Burn is 4.4:1 on the Signal tint, short of 4.5:1 for the initials
   ...theme.applyStyles('light', {
-    color: theme.vars.palette.primary.dark,
+    color: BrandColors.ember,
   }),
 });
 
@@ -459,6 +460,16 @@ const DefaultThemeConfig = {
         headerAvatar: lightAvatar,
       },
     },
+    // Signal is 3.4:1 as text on white, so the selected action's light-mode label takes Burn
+    MuiBottomNavigationAction: {
+      styleOverrides: {
+        root: ({ theme }: { theme: OxygenTheme }) => ({
+          ...theme.applyStyles('light', {
+            '&.Mui-selected': { color: theme.vars.palette.primary.dark },
+          }),
+        }),
+      },
+    },
     MuiButtonBase: {
       styleOverrides: {
         root: {
@@ -530,7 +541,8 @@ const DefaultThemeConfig = {
         ...gradientButtonVariants,
         // MUI v9 no longer applies combined keys such as `containedPrimary`, so each variant and colour pair
         // is matched here.
-        // Signal fill with a Midnight Ink label; on hover and press the fill stays and the label turns white
+        // Signal fill with a Midnight Ink label. The label stays Ink on hover and press: white on Signal
+        // is 3.4:1, below the 4.5:1 that WCAG 1.4.3 asks of text.
         {
           props: { variant: 'contained', color: 'primary' },
           style: ({ theme }: { theme: OxygenTheme }) => ({
@@ -538,11 +550,12 @@ const DefaultThemeConfig = {
             color: theme.vars.palette.primary.contrastText,
             '&:hover, &.Mui-focusVisible, &:active': {
               backgroundColor: theme.vars.palette.primary.main,
-              color: BrandColors.white,
+              color: theme.vars.palette.primary.contrastText,
             },
           }),
         },
-        // Burn outline (Signal in dark mode); fills with Signal on hover and Action with an Ink label when pressed
+        // Burn outline (Signal in dark mode); fills with Signal on hover and Action when pressed, with an
+        // Ink label on both fills (white on Signal is 3.4:1, below WCAG 1.4.3's 4.5:1)
         {
           props: { variant: 'outlined', color: 'primary' },
           style: ({ theme }: { theme: OxygenTheme }) => ({
@@ -551,7 +564,7 @@ const DefaultThemeConfig = {
             '&:hover, &.Mui-focusVisible': {
               borderColor: theme.vars.palette.primary.main,
               backgroundColor: theme.vars.palette.primary.main,
-              color: BrandColors.white,
+              color: theme.vars.palette.primary.contrastText,
             },
             '&:active': {
               borderColor: BrandColors.action,
@@ -601,6 +614,13 @@ const DefaultThemeConfig = {
             },
           }),
         },
+        // Burn is 3.6:1 as text on the dark ground, so dark-mode accent labels take Signal
+        {
+          props: { variant: 'text', color: 'accent' },
+          style: ({ theme }: { theme: OxygenTheme }) => ({
+            ...theme.applyStyles('dark', { color: theme.vars.palette.accent.light }),
+          }),
+        },
         // Outlined accent works like the other outlined buttons: a solid Burn outline that fills with
         // Burn and a white label on hover and keyboard focus, and darkens to Ember when pressed
         {
@@ -608,6 +628,7 @@ const DefaultThemeConfig = {
           style: ({ theme }: { theme: OxygenTheme }) => ({
             borderColor: theme.vars.palette.accent.main,
             color: theme.vars.palette.accent.main,
+            ...theme.applyStyles('dark', { color: theme.vars.palette.accent.light }),
             '&:hover, &.Mui-focusVisible': {
               borderColor: theme.vars.palette.accent.main,
               backgroundColor: theme.vars.palette.accent.main,
@@ -664,6 +685,11 @@ const DefaultThemeConfig = {
       styleOverrides: {
         paper: ({ theme }: { theme: OxygenTheme }) => ({
           background: theme.vars.palette.background.paper,
+          // The translucent light paper lets a temporary drawer's backdrop show through, which turns
+          // the surface grey and drops secondary text below 4.5:1 (WCAG 1.4.3). Solid white, like the Sidebar.
+          ...theme.applyStyles('light', {
+            background: BrandColors.white,
+          }),
         }),
       },
     },
@@ -907,7 +933,8 @@ const DefaultThemeConfig = {
         }),
         notchedOutline: ({ theme }: { theme: OxygenTheme }) => ({
           borderWidth: 1,
-          borderColor: theme.vars.palette.divider,
+          // The field's only outline: 3:1 against the surface (WCAG 1.4.11), unlike `divider`
+          borderColor: `rgba(${theme.vars.palette.common.onBackgroundChannel} / 0.46)`,
         }),
       },
     },
@@ -933,10 +960,12 @@ const DefaultThemeConfig = {
       styleOverrides: {
         root: ({ theme }: { theme: OxygenTheme }) => ({
           fontSize: theme.typography.body2.fontSize,
-          // Drop the ButtonBase focus ring: the menu clips its sides, leaving stray lines above and
-          // below the item. The focus background still marks the keyboard-focused item.
+          // A focus ring drawn inside the item, since the menu clips anything outside it. The focus
+          // background alone is about 1.3:1, too faint to mark focus (WCAG 1.4.11). The button ring
+          // colour suits each scheme, where Cobalt is too dark on dark menus.
           '&.Mui-focusVisible': {
-            outline: 'none',
+            outline: `2px solid ${theme.vars.palette.Button?.focusRing}`,
+            outlineOffset: -2,
           },
           // A neutral fill for the selected option, matching selected list items, instead of a primary tint.
           '&.Mui-selected, &.Mui-selected:hover, &.Mui-selected.Mui-focusVisible': {

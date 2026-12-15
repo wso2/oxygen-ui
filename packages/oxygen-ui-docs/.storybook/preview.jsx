@@ -198,7 +198,12 @@ const preview = {
   // (and still runs in the story tests), but '!dev' keeps the individual stories out of the
   // sidebar. Guides and templates opt back in with tags: ['dev'].
   tags: ['autodocs', '!dev'],
-  initialGlobals: { colorScheme: 'system', theme: 'default' }
+  // Story tests set the theme and color scheme per Vitest project (see vitest.config.js), so the
+  // a11y checks cover every theme in light and dark. The dev Storybook leaves them undefined.
+  initialGlobals: {
+    colorScheme: import.meta.env.STORYBOOK_TEST_SCHEME ?? 'system',
+    theme: import.meta.env.STORYBOOK_TEST_THEME ?? 'default',
+  }
 };
 
 export default preview;

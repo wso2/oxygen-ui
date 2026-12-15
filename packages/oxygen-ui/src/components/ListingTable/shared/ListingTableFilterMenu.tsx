@@ -126,6 +126,8 @@ const MenuContent: React.FC<MenuContentProps> = ({
       {searchable && (
         <Box ref={searchRef} sx={{ p: 1 }}>
           <SearchBarBase
+            // Opening the menu moves focus into it, onto its search field (menu focus management)
+            // eslint-disable-next-line jsx-a11y/no-autofocus
             autoFocus
             fullWidth
             value={query}

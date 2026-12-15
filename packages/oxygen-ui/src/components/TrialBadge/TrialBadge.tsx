@@ -572,6 +572,18 @@ const TrialBadge: React.FC<TrialBadgeProps> = ({
     closeTimer.current = setTimeout(() => setPanelOpen(false), CLOSE_DELAY_MS)
   }
   React.useEffect(() => () => clearTimeout(closeTimer.current), [])
+  // Escape closes the panel wherever focus is, also when it was opened by hovering (WCAG 1.4.13)
+  React.useEffect(() => {
+    if (!panelOpen) return undefined
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        clearTimeout(closeTimer.current)
+        setPanelOpen(false)
+      }
+    }
+    document.addEventListener('keydown', onKeyDown)
+    return () => document.removeEventListener('keydown', onKeyDown)
+  }, [panelOpen])
 
   // Keep the exact (possibly fractional) value for status and progress, and round up
   // only what is displayed, so 0.5 days left is not shown as an expired trial.
@@ -685,9 +697,6 @@ const TrialBadge: React.FC<TrialBadgeProps> = ({
       onFocus={openPanel}
       onBlur={event => {
         if (!event.currentTarget.contains(event.relatedTarget as Node | null)) closePanelSoon()
-      }}
-      onKeyDown={event => {
-        if (event.key === 'Escape') setPanelOpen(false)
       }}
     >
       {badge}

@@ -19,16 +19,31 @@
 import type {ESLint, Linter} from 'eslint';
 import noDirectMuiImportsRule from './rules/no-direct-mui-imports.js';
 import noDirectLucideImportsRule from './rules/no-direct-lucide-imports.js';
+import iconButtonHasAccessibleNameRule from './rules/icon-button-has-accessible-name.js';
+import formControlHasLabelRule from './rules/form-control-has-label.js';
+import imageHasAltTextRule from './rules/image-has-alt-text.js';
+import requireDataTestIdRule from './rules/require-data-testid.js';
+import {accessibilityConfig} from './configs/accessibility.js';
+
+export {OXYGEN_COMPONENT_ELEMENTS, OXYGEN_INPUT_COMPONENTS} from './configs/accessibility.js';
+export {DEFAULT_TESTID_COMPONENTS} from './rules/require-data-testid.js';
+
+// Set by esbuild from package.json, so it matches the published version.
+declare const PLUGIN_VERSION: string;
 
 const plugin: ESLint.Plugin = {
   meta: {
-    name: '@oxygen-ui/eslint-plugin',
-    version: '0.1.0',
+    name: '@wso2/eslint-plugin-oxygen-ui',
+    version: PLUGIN_VERSION,
   },
   configs: {} as Record<string, Linter.Config>,
   rules: {
     'no-direct-mui-imports': noDirectMuiImportsRule,
     'no-direct-lucide-imports': noDirectLucideImportsRule,
+    'icon-button-has-accessible-name': iconButtonHasAccessibleNameRule,
+    'form-control-has-label': formControlHasLabelRule,
+    'image-has-alt-text': imageHasAltTextRule,
+    'require-data-testid': requireDataTestIdRule,
   },
 };
 
@@ -41,14 +56,14 @@ const recommendedConfig: Linter.Config = {
     '@oxygen-ui/no-direct-mui-imports': [
       'error',
       {
-        suggestedPackage: '@oxygen-ui/react',
+        suggestedPackage: '@wso2/oxygen-ui',
         allowedPackages: ['@mui/x-data-grid', '@mui/x-date-pickers'],
       },
     ],
     '@oxygen-ui/no-direct-lucide-imports': [
       'error',
       {
-        suggestedPackage: '@oxygen-ui/react-icons',
+        suggestedPackage: '@wso2/oxygen-ui-icons-react',
       },
     ],
   },
@@ -57,6 +72,28 @@ const recommendedConfig: Linter.Config = {
 // Assign configs
 if (plugin.configs) {
   plugin.configs.recommended = recommendedConfig;
+  // Opt-in: test ids on every interactive component that handles events
+  plugin.configs.testing = {
+    plugins: {
+      '@oxygen-ui': plugin,
+    },
+    rules: {
+      '@oxygen-ui/require-data-testid': 'error',
+    },
+  };
+  plugin.configs.accessibility = {
+    ...accessibilityConfig,
+    plugins: {
+      ...accessibilityConfig.plugins,
+      '@oxygen-ui': plugin,
+    },
+    rules: {
+      ...accessibilityConfig.rules,
+      '@oxygen-ui/icon-button-has-accessible-name': 'error',
+      '@oxygen-ui/form-control-has-label': 'error',
+      '@oxygen-ui/image-has-alt-text': 'error',
+    },
+  };
 }
 
 export default plugin;

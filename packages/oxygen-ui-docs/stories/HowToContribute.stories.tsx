@@ -16,7 +16,6 @@
  * under the License.
  */
 
-import {Description, Primary, Subtitle, Title} from '@storybook/addon-docs/blocks';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Stack, Typography, CodeBlock, Box, Divider } from '@wso2/oxygen-ui';
 import React from 'react';
@@ -28,19 +27,10 @@ import CenterContentLayout from '../layouts/CenterContentLayout';
  */
 const meta: Meta = {
   title: 'How To Contribute',
-  tags: ['dev'],
+  // Only the pages themselves, no Docs entry that repeats the first one
+  tags: ['dev', '!autodocs'],
   parameters: {
-    layout: 'centered',
-    docs: {
-      page: () => (
-        <>
-          <Title />
-          <Subtitle />
-          <Description />
-          <Primary />
-        </>
-      ),
-    },
+    layout: 'fullscreen',
   },
 };
 
@@ -609,7 +599,8 @@ export const AccessibilityPolicy: Story = {
           </Typography>
           <Typography variant="body2" color="text.secondary">
             Oxygen UI targets WCAG 2.1 AA. Every story runs automated axe-core checks, locally in the
-            Accessibility addon panel and in CI on every pull request.
+            Accessibility addon panel and in CI on every pull request, in every shipped theme in both
+            light and dark mode.
           </Typography>
         </Box>
 
@@ -622,7 +613,8 @@ export const AccessibilityPolicy: Story = {
           <Typography variant="body2" color="text.secondary" component="div">
             <ul>
               <li>All stories must pass the accessibility checks. CI fails on new violations.</li>
-              <li>Icon-only controls must have an accessible name (an <code>aria-label</code>, not just a tooltip).</li>
+              <li>Icon-only controls must have an accessible name (an <code>aria-label</code>, not just a tooltip). Oxygen's <code>IconButton</code> requires one in its types.</li>
+              <li>Coloured text uses the <code>color</code> prop of <code>Typography</code>, <code>Link</code> or <code>Button</code>, which every theme draws at 4.5:1, not <code>main</code> in <code>sx</code>; text on a fill uses that fill's <code>contrastText</code>. Where a theme's colour is too light as text, the theme draws it darker in its own component overrides.</li>
               <li>Interactive elements must be real buttons/links — never a <code>div</code> or <code>span</code> with <code>onClick</code>.</li>
               <li>Custom wrappers must spread <code>...props</code> to their root and forward refs, so consumers can pass <code>aria-*</code> attributes and anchor menus/popovers.</li>
               <li>Decorative icons need <code>aria-hidden="true"</code>.</li>
@@ -640,8 +632,13 @@ export const AccessibilityPolicy: Story = {
             code={`# Interactive: open the Accessibility panel in Storybook
   pnpm storybook
 
-  # CI-equivalent: build Storybook, then run the full suite
-  pnpm build:storybook
+  # One theme and colour scheme (default: Default theme, light)
+  pnpm --filter @wso2/oxygen-ui-docs test:storybook
+
+  # Another theme or scheme
+  STORYBOOK_TEST_THEME=classic STORYBOOK_TEST_SCHEME=dark pnpm --filter @wso2/oxygen-ui-docs test:storybook
+
+  # CI-equivalent: the exceptions check, then every theme in light and dark
   pnpm --filter @wso2/oxygen-ui-docs test:storybook:ci`}
           />
         </Box>
@@ -669,7 +666,10 @@ export const AccessibilityPolicy: Story = {
   };`}
           />
           <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
-            The full audit report and open findings live in <code>packages/oxygen-ui-docs/ACCESSIBILITY.md</code>.
+            CI counts these overrides. A new one fails the build until it is added, with its reason, to the
+            allowlist in <code>packages/oxygen-ui-docs/scripts/check-a11y-exceptions.js</code>, so every
+            exception gets a reviewer's attention. The full audit report and open findings live in{' '}
+            <code>packages/oxygen-ui-docs/ACCESSIBILITY.md</code>.
           </Typography>
         </Box>
       </Stack>

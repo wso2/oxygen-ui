@@ -16,7 +16,6 @@
  * under the License.
  */
 
-import { Description, Primary, Subtitle, Title } from '@storybook/addon-docs/blocks';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Stack, Typography, CodeBlock, Box, Divider, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Paper } from '@wso2/oxygen-ui';
 import React from 'react';
@@ -27,20 +26,11 @@ import CenterContentLayout from '../layouts/CenterContentLayout';
  * application is responsible for.
  */
 const meta: Meta = {
-  title: 'Guides/Accessibility',
-  tags: ['dev'],
+  title: 'Guides/Accessibility/Overview',
+  // Only the page itself, no Docs entry that repeats it
+  tags: ['dev', '!autodocs'],
   parameters: {
-    layout: 'centered',
-    docs: {
-      page: () => (
-        <>
-          <Title />
-          <Subtitle />
-          <Description />
-          <Primary />
-        </>
-      ),
-    },
+    layout: 'fullscreen',
   },
 };
 
@@ -58,7 +48,16 @@ const keyboardMap: Array<{ component: string; interaction: string }> = [
   { component: 'SearchBarWithAdvancedFilter', interaction: 'Filter button is labeled and opens an MUI Popover with focus management; Escape closes it.' },
 ];
 
+const responsibilities: Array<{ library: string; app: string }> = [
+  { library: 'Names for its own built-in controls (toggles, close buttons, overflow menus).', app: 'A name for every icon-only control and label-less field you render.' },
+  { library: 'Theme text colours that reach 4.5:1 in every theme and scheme, checked by axe on every story.', app: 'Text colours of your own: use contrastText on fills, and the color prop of Typography, Link and Button for coloured text.' },
+  { library: 'Keyboard operation and focus management of its menus, dialogs, drawers and tabs.', app: 'A logical page order, headings and landmarks, and focus moved after your own route changes.' },
+  { library: 'Error and helper text linked to fields by Form.ElementWrapper.', app: 'Clear error messages, and announcing results of actions (for example with liveAnnouncement).' },
+  { library: 'Reduced-motion handling for its transitions and animations.', app: 'Text alternatives for your images and media, and content that reflows at 400% zoom.' },
+];
+
 export const Overview: Story = {
+  name: 'Overview',
   render: () => (
     <CenterContentLayout>
       <Stack spacing={3}>
@@ -69,12 +68,37 @@ export const Overview: Story = {
           <Typography variant="body2" color="text.secondary">
             Oxygen UI builds on Material UI and targets WCAG 2.1 AA. Wrapper components preserve MUI's
             keyboard and screen reader behavior, and every story in this Storybook is checked with
-            axe-core (see the Accessibility panel below any story). This page documents what the library
-            guarantees and what your application must provide.
+            axe-core in every shipped theme, in both light and dark mode (see the Accessibility panel below
+            any story). No library can make an application conform by itself: this page documents what
+            the library guarantees and what your application must provide.
           </Typography>
         </Box>
 
         <Divider />
+
+        <Box>
+          <Typography variant="h6" gutterBottom>
+            What the Library Covers, and What You Cover
+          </Typography>
+          <TableContainer component={Paper} variant="outlined">
+            <Table size="small" aria-label="Accessibility responsibilities of the library and of your application">
+              <TableHead>
+                <TableRow>
+                  <TableCell>Oxygen UI</TableCell>
+                  <TableCell>Your application</TableCell>
+                </TableRow>
+              </TableHead>
+              <TableBody>
+                {responsibilities.map((row) => (
+                  <TableRow key={row.library}>
+                    <TableCell sx={{ verticalAlign: 'top' }}>{row.library}</TableCell>
+                    <TableCell sx={{ verticalAlign: 'top' }}>{row.app}</TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </TableContainer>
+        </Box>
 
         <Box>
           <Typography variant="h6" gutterBottom>
@@ -85,8 +109,13 @@ export const Overview: Story = {
           </Typography>
           <CodeBlock
             language="tsx"
-            code={`// Icon-only buttons: always pass aria-label
+            code={`// Icon-only buttons: TypeScript requires aria-label or aria-labelledby
 <IconButton aria-label="Delete user"><TrashIcon /></IconButton>
+
+// A Tooltip does not name the button; repeat its text in aria-label
+<Tooltip title="Settings">
+  <IconButton aria-label="Settings"><SettingsIcon /></IconButton>
+</Tooltip>
 
 // ComplexSelect without a label prop
 <ComplexSelect slotProps={{ input: { 'aria-label': 'Organization' } }} ... />
@@ -105,7 +134,9 @@ export const Overview: Story = {
           <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
             <code>ColorSchemeToggle</code>, <code>Header.Toggle</code>, <code>UserMenu.Trigger</code>,
             notification close/dismiss buttons, and <code>SearchBar</code> ship with sensible default
-            labels that you can override via <code>aria-label</code> props.
+            labels that you can override via <code>aria-label</code> props. <code>Form.CardButton</code> takes
+            its name from its content. In development, <code>IconButton</code> logs a warning when the
+            rendered button still has no name.
           </Typography>
         </Box>
 
@@ -146,10 +177,19 @@ export const Overview: Story = {
                 a maximum-contrast palette for users who need it — offer it via <code>ThemeSwitcher</code>.
               </li>
               <li>
-                <strong>Known exception:</strong> the brand primary <code>#FF7300</code> in the Classic
-                themes does not reach the 4.5:1 ratio required for normal-size text. Avoid orange text on light
-                backgrounds for essential content, or use a theme/palette override until the tracked palette
-                update lands.
+                The brand orange <code>#FF7300</code> is kept as a fill. Filled orange buttons and chips use
+                black text (7.7:1), as white text on orange is only 2.7:1.
+              </li>
+              <li>
+                Where a palette colour is used as text, a state or an outline, each theme draws it in a
+                darker shade, such as <code>#B25000</code> for Classic orange on light backgrounds. For your
+                own coloured text, use the <code>color</code> prop of <code>Typography</code>,{' '}
+                <code>Link</code> or <code>Button</code>, not <code>primary.main</code> in <code>sx</code>.
+              </li>
+              <li>
+                Put text on a fill with that fill's <code>contrastText</code>: <code>primary.main</code> with{' '}
+                <code>primary.contrastText</code>. The <code>light</code> and <code>dark</code> shades are not
+                paired with <code>contrastText</code>.
               </li>
               <li>
                 Focus indicators are never suppressed by the themes; MUI's <code>:focus-visible</code> styling
@@ -176,9 +216,29 @@ export const Overview: Story = {
           </Typography>
           <Typography variant="body2" color="text.secondary">
             <code>Form.ElementWrapper</code> links its label to the wrapped field automatically — including
-            MUI <code>Select</code>, which cannot be labeled with <code>htmlFor</code> alone. For error
-            messages, use the field's <code>error</code> and <code>helperText</code> props so the message is
-            associated via <code>aria-describedby</code> and announced when the field is focused.
+            MUI <code>Select</code>, which cannot be labeled with <code>htmlFor</code> alone. Pass{' '}
+            <code>helperText</code>, <code>error</code> and <code>required</code> to the wrapper: it shows the
+            message, links it to the field with <code>aria-describedby</code>, and marks the field invalid, so
+            a screen reader reads the error when the field is focused.
+          </Typography>
+          <CodeBlock
+            language="tsx"
+            code={`<Form.ElementWrapper label="Display name" name="displayName" helperText="Enter a display name." error required>
+  <TextField id="displayName" value={value} onChange={onChange} />
+</Form.ElementWrapper>`}
+          />
+        </Box>
+
+        <Box>
+          <Typography variant="h6" gutterBottom>
+            Checking Your Application and Writing a VPAT
+          </Typography>
+          <Typography variant="body2" color="text.secondary">
+            <strong>Building Accessible Products</strong> (in this section) sets up the same checks Oxygen UI
+            runs on itself: the <code>accessibility</code> config of <code>@wso2/eslint-plugin-oxygen-ui</code>,
+            axe in component and page tests, and both on every pull request. <strong>VPAT and
+            Conformance</strong> explains how to write your product's VPAT, with Oxygen UI's conformance to
+            each WCAG 2.1 criterion to download as evidence.
           </Typography>
         </Box>
 

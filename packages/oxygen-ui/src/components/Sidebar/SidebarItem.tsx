@@ -309,6 +309,17 @@ export const SidebarItem: React.FC<SidebarItemProps> = ({
 
   React.useEffect(() => () => clearCloseTimeout(), [clearCloseTimeout]);
 
+  // A hover-opened menu does not take focus, so the popover's own Escape handling never sees the
+  // key. Listen on the document instead, so Escape closes it wherever focus is (WCAG 1.4.13).
+  React.useEffect(() => {
+    if (!popoverOpen || popoverOpenedByClick) return undefined;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') closePopover();
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [popoverOpen, popoverOpenedByClick, closePopover]);
+
   // Expanding the sidebar unmounts the collapsed popover UI; clear leftover
   // anchor state so collapsing again does not reopen the menu without a new
   // hover or click.

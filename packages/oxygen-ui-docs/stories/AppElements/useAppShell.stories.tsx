@@ -41,15 +41,6 @@ const meta: Meta = {
   title: 'App Elements/useAppShell',
   tags: ['autodocs'],
   parameters: {
-    a11y: {
-      // Known WCAG AA exception: the brand primary color (#FF7300) does not
-      // meet the 4.5:1 text-contrast requirement in the default themes.
-      // Tracked in https://github.com/wso2/oxygen-ui/issues/558 — remove
-      // this override once the palette decision lands.
-      options: {
-        rules: { 'color-contrast': { enabled: false } },
-      },
-    },
     docs: {
       description: {
         component: `
@@ -105,7 +96,7 @@ const NotificationButton: React.FC = () => {
   
   return (
     <Tooltip title="Notifications">
-      <IconButton
+      <IconButton aria-label="Notifications"
         onClick={actions.toggleNotificationPanel}
         size="small"
         sx={{ color: 'text.secondary' }}

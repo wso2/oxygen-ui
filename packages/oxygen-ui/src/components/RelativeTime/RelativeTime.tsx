@@ -128,7 +128,8 @@ const RelativeTime: React.FC<RelativeTimeProps> = ({
 
   return (
     <Tooltip title={tooltip} describeChild>
-      {/* tabIndex makes the tooltip reachable for keyboard users */}
+      {/* tabIndex makes the tooltip reachable for keyboard users (WCAG 1.4.13) */}
+      {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex */}
       <Box component="span" tabIndex={0} sx={{ display: 'inline-flex' }}>
         {content}
       </Box>

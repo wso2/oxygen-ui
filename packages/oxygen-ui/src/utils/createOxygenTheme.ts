@@ -152,7 +152,13 @@ function buildColorSchemes(
       }
     });
 
-    input[name] = { ...scheme, palette: deepmerge(kept, configPalette) };
+    // Building the scheme again fills in MUI's defaults for what the config leaves out, so carry the
+    // base's own `opacity` tokens over (such as `switchTrack`), with the config's on top.
+    const baseOpacity = baseSchemes[name]?.opacity;
+    const opacity = isObject(baseOpacity)
+      ? deepmerge(baseOpacity, isObject(scheme.opacity) ? scheme.opacity : {})
+      : scheme.opacity;
+    input[name] = { ...scheme, ...(opacity ? { opacity } : {}), palette: deepmerge(kept, configPalette) };
     explicit[name] = deepmerge(givenByBase, configPalette);
   });
 

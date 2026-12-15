@@ -28,7 +28,7 @@ const noDirectMuiImportsRule: Rule.RuleModule = {
   meta: {
     type: 'problem',
     docs: {
-      description: 'Disallow direct imports from MUI packages (@mui/*), suggest using @oxygen-ui/react instead',
+      description: 'Disallow direct imports from MUI packages (@mui/*), suggest using @wso2/oxygen-ui instead',
       category: 'Best Practices',
       recommended: true,
     },
@@ -90,7 +90,7 @@ const noDirectMuiImportsRule: Rule.RuleModule = {
           },
           fix(fixer: Rule.RuleFixer) {
             // For subpath imports like "import Box from '@mui/material/Box'" or "import { DataGrid } from '@mui/x-data-grid'"
-            // Convert to: "import {Box} from '@oxygen-ui/react'"
+            // Convert to: "import {Box} from '@wso2/oxygen-ui'"
             if (componentName && node.specifiers.length === 1 && node.specifiers[0].type === 'ImportDefaultSpecifier') {
               const importedName = node.specifiers[0].local.name;
               const newImport = `import {${importedName}} from '${suggestedPackage}'`;

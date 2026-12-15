@@ -19,9 +19,20 @@
 import * as React from 'react';
 import Box from '@mui/material/Box';
 import IconButton from '@mui/material/IconButton';
+import Typography from '@mui/material/Typography';
 import { ChevronDown, ChevronRight } from '@wso2/oxygen-ui-icons-react';
 
 const inherit = { fontFamily: 'inherit', fontSize: 'inherit' } as const;
+
+/**
+ * A value in a palette color. `Typography`'s `color` prop is used, not `sx`, so the theme draws the
+ * color at a readable contrast (4.5:1) where its `main` is too light as text.
+ */
+const ColoredValue: React.FC<{ color: 'info' | 'warning'; children: React.ReactNode }> = ({ color, children }) => (
+  <Typography component="span" variant="inherit" color={color} sx={inherit}>
+    {children}
+  </Typography>
+);
 
 interface JsonTreeProps {
   value: unknown;
@@ -45,23 +56,17 @@ const JsonTree: React.FC<JsonTreeProps> = ({ value, depth = 0, expandLabel, coll
   }
   if (value instanceof Date) {
     return (
-      <Box component="span" sx={{ ...inherit, color: 'info.main' }}>
-        {Number.isNaN(value.getTime()) ? String(value) : value.toISOString()}
-      </Box>
+      <ColoredValue color="info">{Number.isNaN(value.getTime()) ? String(value) : value.toISOString()}</ColoredValue>
     );
   }
   if (typeof value === 'string') {
     return (
-      <Box component="span" sx={{ ...inherit, color: 'warning.main' }}>
-        &quot;{value}&quot;
-      </Box>
+      <ColoredValue color="warning">&quot;{value}&quot;</ColoredValue>
     );
   }
   if (typeof value !== 'object') {
     return (
-      <Box component="span" sx={{ ...inherit, color: 'info.main' }}>
-        {String(value)}
-      </Box>
+      <ColoredValue color="info">{String(value)}</ColoredValue>
     );
   }
 

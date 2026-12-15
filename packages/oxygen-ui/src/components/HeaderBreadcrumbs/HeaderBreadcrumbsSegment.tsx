@@ -134,7 +134,9 @@ const SegmentName = styled('button', {
       outline: 'none',
     },
     '&:focus-visible': {
-      outline: `2px solid ${palette.primary.main}`,
+      outline: `2px solid ${(theme.vars || theme).palette.primary.dark}`,
+      // The darker primary reaches 3:1 on light surfaces (WCAG 1.4.11), as `main` does on dark ones
+      ...theme.applyStyles('dark', { outlineColor: (theme.vars || theme).palette.primary.main }),
       outlineOffset: 1,
     },
   };
@@ -216,7 +218,9 @@ const SegmentCaret = styled('button', {
       outline: 'none',
     },
     '&:focus-visible': {
-      outline: `2px solid ${palette.primary.main}`,
+      outline: `2px solid ${(theme.vars || theme).palette.primary.dark}`,
+      // The darker primary reaches 3:1 on light surfaces (WCAG 1.4.11), as `main` does on dark ones
+      ...theme.applyStyles('dark', { outlineColor: (theme.vars || theme).palette.primary.main }),
       outlineOffset: 1,
     },
   };
@@ -280,7 +284,9 @@ const SegmentOpen = styled('button', {
       outline: 'none',
     },
     '&:focus-visible': {
-      outline: `2px solid ${palette.primary.main}`,
+      outline: `2px solid ${(theme.vars || theme).palette.primary.dark}`,
+      // The darker primary reaches 3:1 on light surfaces (WCAG 1.4.11), as `main` does on dark ones
+      ...theme.applyStyles('dark', { outlineColor: (theme.vars || theme).palette.primary.main }),
       outlineOffset: 1,
     },
   };
@@ -603,6 +609,8 @@ export const HeaderBreadcrumbsSegment: React.FC<HeaderBreadcrumbsSegmentProps> =
         {searchable && (
           <Box sx={{ px: 1.5, pb: 1 }}>
             <TextField
+              // Opening the menu moves focus into it, onto its search field (menu focus management)
+              // eslint-disable-next-line jsx-a11y/no-autofocus
               autoFocus
               fullWidth
               size="small"

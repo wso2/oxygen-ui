@@ -21,6 +21,7 @@ import tsPlugin from '@typescript-eslint/eslint-plugin';
 import tsParser from '@typescript-eslint/parser';
 import reactPlugin from 'eslint-plugin-react';
 import reactHooksPlugin from 'eslint-plugin-react-hooks';
+import oxygenUIPlugin from '@wso2/eslint-plugin-oxygen-ui';
 
 export default [
   {
@@ -67,5 +68,12 @@ export default [
         version: 'detect',
       },
     },
+  },
+  // The same accessibility rules Oxygen UI offers its consumers (WCAG 2.1 checks that
+  // can be made from source). Tests render broken markup on purpose, so they are left out.
+  {
+    files: ['src/**/*.tsx'],
+    ignores: ['**/*.test.tsx'],
+    ...oxygenUIPlugin.configs.accessibility,
   },
 ];

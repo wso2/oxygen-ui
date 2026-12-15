@@ -97,6 +97,7 @@
     "@typescript-eslint/parser": "catalog:",
     "@vitest/ui": "catalog:",
     "@wso2/esbuild-plugin-inline-css-fonts": "workspace:^",
+    "@wso2/eslint-plugin-oxygen-ui": "workspace:*",
     "@wso2/oxygen-ui-icons-react": "workspace:^",
     "esbuild": "catalog:",
     "eslint": "catalog:",

@@ -290,15 +290,6 @@ const meta: Meta<typeof ListingTable> = {
   title: 'App Elements/ListingTable',
   component: ListingTable,
   parameters: {
-    a11y: {
-      // Known WCAG AA exception: the brand primary color (#FF7300) does not
-      // meet the 4.5:1 text-contrast requirement in the default themes.
-      // Tracked in https://github.com/wso2/oxygen-ui/issues/558 — remove
-      // this override once the palette decision lands.
-      options: {
-        rules: { 'color-contrast': { enabled: false } },
-      },
-    },
     layout: 'centered',
     docs: {
       description: {
@@ -642,7 +633,7 @@ export const ProductionExample: Story = {
                     <ListingTable.Cell align="center">
                       <ListingTable.RowActions visibility="hover">
                         <Tooltip title="Edit">
-                          <IconButton
+                          <IconButton aria-label="Edit"
                             size="small"
                             onClick={(e) => {
                               e.stopPropagation();
@@ -653,7 +644,7 @@ export const ProductionExample: Story = {
                           </IconButton>
                         </Tooltip>
                         <Tooltip title="Delete">
-                          <IconButton
+                          <IconButton aria-label="Delete"
                             size="small"
                             color="error"
                             onClick={(e) => {
@@ -1116,22 +1107,22 @@ export const DataGridRowActions: Story = {
         renderCell: ({ row }) => (
           <ListingTable.RowActions visibility="hover">
             <Tooltip title="View Details">
-              <IconButton size="small" onClick={(e) => handleAction('View', row.id, e)}>
+              <IconButton aria-label="View Details" size="small" onClick={(e) => handleAction('View', row.id, e)}>
                 <ExternalLink size={16} />
               </IconButton>
             </Tooltip>
             <Tooltip title="Edit">
-              <IconButton size="small" onClick={(e) => handleAction('Edit', row.id, e)}>
+              <IconButton aria-label="Edit" size="small" onClick={(e) => handleAction('Edit', row.id, e)}>
                 <Edit size={16} />
               </IconButton>
             </Tooltip>
             <Tooltip title="Delete">
-              <IconButton size="small" color="error" onClick={(e) => handleAction('Delete', row.id, e)}>
+              <IconButton aria-label="Delete" size="small" color="error" onClick={(e) => handleAction('Delete', row.id, e)}>
                 <Trash2 size={16} />
               </IconButton>
             </Tooltip>
             <Tooltip title="More Options">
-              <IconButton size="small" onClick={(e) => handleAction('More', row.id, e)}>
+              <IconButton aria-label="More Options" size="small" onClick={(e) => handleAction('More', row.id, e)}>
                 <MoreVertical size={16} />
               </IconButton>
             </Tooltip>
@@ -2071,22 +2062,22 @@ export const RowActions: Story = {
                 <ListingTable.Cell align="center">
                   <ListingTable.RowActions visibility="hover">
                     <Tooltip title="View Details">
-                      <IconButton size="small" onClick={(e) => handleAction('View', component.id, e)}>
+                      <IconButton aria-label="View Details" size="small" onClick={(e) => handleAction('View', component.id, e)}>
                         <ExternalLink size={16} />
                       </IconButton>
                     </Tooltip>
                     <Tooltip title="Edit">
-                      <IconButton size="small" onClick={(e) => handleAction('Edit', component.id, e)}>
+                      <IconButton aria-label="Edit" size="small" onClick={(e) => handleAction('Edit', component.id, e)}>
                         <Edit size={16} />
                       </IconButton>
                     </Tooltip>
                     <Tooltip title="Delete">
-                      <IconButton size="small" color="error" onClick={(e) => handleAction('Delete', component.id, e)}>
+                      <IconButton aria-label="Delete" size="small" color="error" onClick={(e) => handleAction('Delete', component.id, e)}>
                         <Trash2 size={16} />
                       </IconButton>
                     </Tooltip>
                     <Tooltip title="More Options">
-                      <IconButton size="small" onClick={(e) => handleAction('More', component.id, e)}>
+                      <IconButton aria-label="More Options" size="small" onClick={(e) => handleAction('More', component.id, e)}>
                         <MoreVertical size={16} />
                       </IconButton>
                     </Tooltip>
@@ -2511,7 +2502,7 @@ export const ProviderFullFeatured: Story = {
                     <ListingTable.Cell align="center">
                       <ListingTable.RowActions visibility="hover">
                         <Tooltip title="Edit">
-                          <IconButton
+                          <IconButton aria-label="Edit"
                             size="small"
                             onClick={(e) => {
                               e.stopPropagation();
@@ -2522,7 +2513,7 @@ export const ProviderFullFeatured: Story = {
                           </IconButton>
                         </Tooltip>
                         <Tooltip title="Delete">
-                          <IconButton
+                          <IconButton aria-label="Delete"
                             size="small"
                             color="error"
                             onClick={(e) => {

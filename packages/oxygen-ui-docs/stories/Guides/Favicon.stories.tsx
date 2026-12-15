@@ -16,7 +16,6 @@
  * under the License.
  */
 
-import { Description, Primary, Subtitle, Title } from '@storybook/addon-docs/blocks';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Stack, Typography, CodeBlock, Box, Divider, Button } from '@wso2/oxygen-ui';
 import { Download } from '@wso2/oxygen-ui-icons-react';
@@ -53,28 +52,10 @@ const USAGE_SNIPPET = `<link id="app-favicon" rel="icon" href="/favicon-light.ic
  */
 const meta: Meta = {
   title: 'Guides/Favicon',
-  tags: ['dev'],
+  // Only the page itself, no Docs entry that repeats it
+  tags: ['dev', '!autodocs'],
   parameters: {
-    a11y: {
-      // Known WCAG AA exception: the brand primary color (#FF7300) does not
-      // meet the 4.5:1 text-contrast requirement in the default themes.
-      // Tracked in https://github.com/wso2/oxygen-ui/issues/558 — remove
-      // this override once the palette decision lands.
-      options: {
-        rules: { 'color-contrast': { enabled: false } },
-      },
-    },
-    layout: 'centered',
-    docs: {
-      page: () => (
-        <>
-          <Title />
-          <Subtitle />
-          <Description />
-          <Primary />
-        </>
-      ),
-    },
+    layout: 'fullscreen',
   },
 };
 
@@ -82,6 +63,7 @@ export default meta;
 type Story = StoryObj;
 
 export const Overview: Story = {
+  name: 'Favicon',
   render: () => (
     <CenterContentLayout>
       <Stack spacing={3}>

@@ -308,6 +308,7 @@ export default function ProjectOverview(): JSX.Element {
                 </Stack>
                 <Stack spacing={1.25}>
                   {group.links.map((link) => (
+                    // eslint-disable-next-line jsx-a11y/anchor-is-valid -- placeholder: the sample has no pages for these yet
                     <Link
                       key={link.label}
                       href="#"

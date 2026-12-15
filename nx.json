@@ -27,7 +27,8 @@
     },
     "lint": {
       "cache": true,
-      "inputs": ["default"]
+      "dependsOn": ["^build"],
+      "inputs": ["default", "^production"]
     },
     "typecheck": {
       "cache": true,

@@ -226,7 +226,7 @@ jobs:
         id: install-playwright
         run: pnpm --filter @wso2/oxygen-ui-docs exec playwright install --with-deps chromium
 
-      - name: ♿ Run Storybook Accessibility Tests
+      - name: ♿ Run Storybook Accessibility Tests (exceptions check, every theme in light and dark)
         id: storybook-a11y
         run: pnpm --filter @wso2/oxygen-ui-docs test:storybook:ci
 

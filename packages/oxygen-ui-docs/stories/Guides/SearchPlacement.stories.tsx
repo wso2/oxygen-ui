@@ -16,7 +16,6 @@
  * under the License.
  */
 
-import { Description, Primary, Subtitle, Title } from '@storybook/addon-docs/blocks';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
   Stack,
@@ -41,25 +40,10 @@ import CenterContentLayout from '../../layouts/CenterContentLayout';
  */
 const meta: Meta = {
   title: 'Guides/Search Placement',
-  tags: ['dev'],
+  // Only the page itself, no Docs entry that repeats it
+  tags: ['dev', '!autodocs'],
   parameters: {
-    a11y: {
-      // The brand orange fails contrast until the palette is fixed (#558)
-      options: {
-        rules: { 'color-contrast': { enabled: false } },
-      },
-    },
-    layout: 'centered',
-    docs: {
-      page: () => (
-        <>
-          <Title />
-          <Subtitle />
-          <Description />
-          <Primary />
-        </>
-      ),
-    },
+    layout: 'fullscreen',
   },
 };
 
@@ -151,6 +135,7 @@ function ListPageSample() {
 }
 
 export const Overview: Story = {
+  name: 'Search Placement',
   render: () => (
     <CenterContentLayout>
       <Stack spacing={3}>
