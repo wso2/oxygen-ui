@@ -20,7 +20,7 @@ import { Divider, Form, PageTitle, PageContent, Stack, Typography } from '@wso2/
 import { useState, type JSX } from 'react'
 import { useParams } from 'react-router'
 import BackLink from '../components/BackLink'
-import { ExternalLinkIcon, Import, Network, WSO2 } from '@wso2/oxygen-ui-icons-react'
+import { ChoreoLabs, ExternalLinkIcon, Import, Network } from '@wso2/oxygen-ui-icons-react'
 import {
   IntegrationTypeCard,
   IntegrationWizard,
@@ -65,19 +65,19 @@ export default function ComponentCreate(): JSX.Element {
                 title="Sample Integration 1"
                 subtitle="Sample Integration 1"
                 description="Sample Integration 1"
-                icon={<WSO2 />}
+                icon={<ChoreoLabs />}
               />
               <SampleAppCard
                 title="Sample Integration 2"
                 subtitle="Sample Integration 2"
                 description="Sample Integration 2"
-                icon={<WSO2 />}
+                icon={<ChoreoLabs />}
               />
               <SampleAppCard
                 title="Sample Integration 2"
                 subtitle="Sample Integration 2"
                 description="Sample Integration 2"
-                icon={<WSO2 />}
+                icon={<ChoreoLabs />}
               />
               {/* The card is the control, so its label is text: a button inside it would be a second control */}
               <Form.CardButton alignItems="center" sx={{ width: 280 }}>

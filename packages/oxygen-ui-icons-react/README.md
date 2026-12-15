@@ -49,7 +49,6 @@ Browse the complete collection at [lucide.dev/icons](https://lucide.dev/icons)
 
 ### Custom Brand Icons
 - `ChoreoLabs` - Choreo Labs mark
-- `WSO2` - WSO2 logo icon
 - Third-party marks: `Bitbucket`, `Facebook`, `GitHub`, `GitLab`, `Google`, `Lambda`, `MCP`
 
 ## Example with Material-UI
