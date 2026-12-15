@@ -1,9 +1,9 @@
 # Status illustrations, orbit style
 
-Source SVGs for `StatusIllustration`: 23 illustrations, 400 x 300.
+Source SVGs for `StatusIllustration`: 24 illustrations, 400 x 300.
 
 - HTTP: 200, 201, 204, 301, 302, 304, 400, 401, 403, 404, 405, 408, 409, 422, 429, 500, 502, 503, 504.
-- States: state-no-records, state-failed, state-unsuccessful, state-mail-sent.
+- States: state-no-records, state-failed, state-unsuccessful, state-mail-sent, state-create-project.
 
 These files are not bundled. The React components in `../illustrations` are generated from them:
 

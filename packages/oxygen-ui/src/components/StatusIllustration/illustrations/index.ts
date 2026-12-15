@@ -39,6 +39,7 @@ import Http500Illustration from './Http500Illustration';
 import Http502Illustration from './Http502Illustration';
 import Http503Illustration from './Http503Illustration';
 import Http504Illustration from './Http504Illustration';
+import CreateProjectIllustration from './CreateProjectIllustration';
 import FailedIllustration from './FailedIllustration';
 import MailSentIllustration from './MailSentIllustration';
 import NoRecordsIllustration from './NoRecordsIllustration';
@@ -48,7 +49,7 @@ import UnsuccessfulIllustration from './UnsuccessfulIllustration';
 export type StatusIllustrationHttpStatus = 200 | 201 | 204 | 301 | 302 | 304 | 400 | 401 | 403 | 404 | 405 | 408 | 409 | 422 | 429 | 500 | 502 | 503 | 504;
 
 /** Application states that have an illustration. */
-export type StatusIllustrationState = 'failed' | 'mail-sent' | 'no-records' | 'unsuccessful';
+export type StatusIllustrationState = 'create-project' | 'failed' | 'mail-sent' | 'no-records' | 'unsuccessful';
 
 export type StatusIllustrationStatus = StatusIllustrationHttpStatus | StatusIllustrationState;
 
@@ -73,6 +74,7 @@ export const STATUS_ILLUSTRATIONS: Record<StatusIllustrationStatus, {component: 
   502: {component: Http502Illustration, label: '502 Bad gateway'},
   503: {component: Http503Illustration, label: '503 Service unavailable'},
   504: {component: Http504Illustration, label: '504 Gateway timeout'},
+  'create-project': {component: CreateProjectIllustration, label: 'Create project'},
   'failed': {component: FailedIllustration, label: 'Failed'},
   'mail-sent': {component: MailSentIllustration, label: 'Mail sent'},
   'no-records': {component: NoRecordsIllustration, label: 'No records found'},

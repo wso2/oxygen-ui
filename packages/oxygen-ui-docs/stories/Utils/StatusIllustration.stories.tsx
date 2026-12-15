@@ -24,7 +24,7 @@ import React from 'react';
 const HTTP_STATUSES: StatusIllustrationStatus[] = [
   200, 201, 204, 301, 302, 304, 400, 401, 403, 404, 405, 408, 409, 422, 429, 500, 502, 503, 504,
 ];
-const STATES: StatusIllustrationStatus[] = ['no-records', 'failed', 'unsuccessful', 'mail-sent'];
+const STATES: StatusIllustrationStatus[] = ['no-records', 'failed', 'unsuccessful', 'mail-sent', 'create-project'];
 
 /**
  * StatusIllustration shows an illustration for an HTTP status code or a common application state,
