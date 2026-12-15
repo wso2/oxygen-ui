@@ -64,6 +64,9 @@ interface CustomThemeProperties {
   };
 }
 
+/** A theme's text, state and outline colour for each palette colour (see `Palette.TextShade`). */
+export type TextShadePalette = Partial<Record<'primary' | 'secondary' | 'error' | 'warning' | 'info' | 'success', string>>;
+
 // Extend MUI Theme to include custom properties
 declare module '@mui/material/styles' {
   interface Theme extends CustomThemeProperties {}
@@ -80,8 +83,15 @@ declare module '@mui/material/styles' {
      * that needs a single color, such as an icon.
      */
     gradient: Palette['primary'] & { start: string; end: string };
+    /**
+     * Set by themes whose palette `main` colours are too light (or dark) to read as text: the colour
+     * each one is drawn in as text, a control state or a focused outline, per colour scheme. The theme's
+     * own component overrides use it; `main` stays for fills.
+     */
+    TextShade?: TextShadePalette;
   }
   interface PaletteOptions {
+    TextShade?: TextShadePalette;
     blue?: PaletteOptions['primary'];
     gradient?: PaletteOptions['primary'] & { start?: string; end?: string };
   }
@@ -323,7 +333,14 @@ const OxygenThemeBase = extendTheme({
   shadows: Array(25).fill('none') as Shadows,
   colorSchemes: {
     light: {
+      // The Switch track (off) is the switch's only outline: MUI's 0.38 is 2.7:1 on white.
+      // 0.45 reaches 3:1 (WCAG 1.4.11) on the light surfaces of every theme.
+      opacity: { switchTrack: 0.45 },
       palette: {
+        // MUI works out the text colour on a fill (`contrastText`, and the filled Alert, Snackbar and
+        // Tooltip text) as white unless white is below this ratio. MUI's default, 3, lets white text
+        // through at 3:1; WCAG 1.4.3 asks 4.5:1 for normal text.
+        contrastThreshold: 4.5,
         primary: {
           main: OxygenUIPrimitives.primaryColor,
           contrastText: '#ffffff',
@@ -351,7 +368,10 @@ const OxygenThemeBase = extendTheme({
       },
     },
     dark: {
+      // MUI's 0.3 is 2.5:1 on dark surfaces; 0.4 reaches 3:1 (WCAG 1.4.11).
+      opacity: { switchTrack: 0.4 },
       palette: {
+        contrastThreshold: 4.5,
         primary: {
           main: OxygenUIPrimitives.primaryColor,
           contrastText: '#ffffff',
@@ -380,6 +400,23 @@ const OxygenThemeBase = extendTheme({
     },
   },
   components: {
+    // A keyboard focus ring on every button-like control (buttons, icon buttons, list items, chips,
+    // tabs, checkboxes), in the text colour so it reaches 3:1 on any surface (WCAG 2.4.7, 1.4.11).
+    // MUI shows focus only as a faint tint. Themes may draw their own ring instead.
+    MuiButtonBase: {
+      styleOverrides: {
+        root: ({ theme }) => ({
+          '&.Mui-focusVisible': {
+            outline: `2px solid ${(theme.vars || theme).palette.text.primary}`,
+            outlineOffset: 2,
+          },
+          // Inside the item: a menu clips anything drawn outside it
+          '&.MuiMenuItem-root.Mui-focusVisible': {
+            outlineOffset: -2,
+          },
+        }),
+      },
+    },
     MuiAccordionSummary: {
       defaultProps: {
         expandIcon: React.createElement(ChevronDown),
@@ -424,20 +461,14 @@ const OxygenThemeBase = extendTheme({
     MuiBreadcrumbs: {
       styleOverrides: {
         // Only the current (last) level is highlighted; parent levels are muted.
+        // Parents are not dimmed with opacity: it takes text.secondary below 4.5:1
+        // as soon as the breadcrumbs sit on a tinted surface (WCAG 1.4.3).
         li: ({ theme }) => ({
           color: (theme.vars || theme).palette.text.secondary,
           '&:last-child': {
             color: (theme.vars || theme).palette.text.primary,
             fontWeight: theme.typography.fontWeightBold,
           },
-          // Some themes (e.g. Acrylic) use nearly identical primary and secondary
-          // text colors, so dim the parents further. Dark mode only: in light mode
-          // any opacity drops parent links below the 4.5:1 contrast minimum.
-          ...theme.applyStyles('dark', {
-            '&:not(:last-child)': {
-              opacity: 0.7,
-            },
-          }),
         }),
         separator: ({ theme }) => ({
           color: (theme.vars || theme).palette.text.disabled,

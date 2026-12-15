@@ -188,11 +188,9 @@ export const Tag: Story = {
 export const Disabled: Story = {
   parameters: {
     a11y: {
-      // WCAG 1.4.3 exempts inactive UI components from contrast requirements, but the
-      // chip label isn't marked disabled itself, so axe can't apply the exemption.
-      options: {
-        rules: { 'color-contrast': { enabled: false } },
-      },
+      // Not a violation: WCAG 1.4.3 exempts the text of inactive (disabled) controls, which are
+      // dimmed on purpose. axe can't tell a disabled Chip apart, since it is a div.
+      options: { rules: { 'color-contrast': { enabled: false } } },
     },
   },
   render: () => (

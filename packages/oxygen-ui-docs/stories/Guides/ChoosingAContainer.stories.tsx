@@ -16,7 +16,6 @@
  * under the License.
  */
 
-import { Description, Primary, Subtitle, Title } from '@storybook/addon-docs/blocks';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Stack, Typography, CodeBlock, Box, Divider, ListingTable } from '@wso2/oxygen-ui';
 import React from 'react';
@@ -27,19 +26,10 @@ import CenterContentLayout from '../../layouts/CenterContentLayout';
  */
 const meta: Meta = {
   title: 'Guides/Choosing a Container',
-  tags: ['dev'],
+  // Only the page itself, no Docs entry that repeats it
+  tags: ['dev', '!autodocs'],
   parameters: {
-    layout: 'centered',
-    docs: {
-      page: () => (
-        <>
-          <Title />
-          <Subtitle />
-          <Description />
-          <Primary />
-        </>
-      ),
-    },
+    layout: 'fullscreen',
   },
 };
 
@@ -119,6 +109,7 @@ function DoDont({ dos, donts }: DoDontProps) {
 }
 
 export const Overview: Story = {
+  name: 'Choosing a Container',
   render: () => (
     <CenterContentLayout>
       <Stack spacing={3}>

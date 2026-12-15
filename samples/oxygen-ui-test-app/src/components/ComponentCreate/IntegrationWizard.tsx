@@ -118,7 +118,7 @@ export default function IntegrationWizard(): JSX.Element {
                 input: {
                   endAdornment: (
                     <InputAdornment position="end">
-                      <IconButton size="small" edge="end">
+                      <IconButton size="small" edge="end" aria-label="Edit component directory">
                         <PencilIcon size={16} />
                       </IconButton>
                     </InputAdornment>
@@ -155,7 +155,7 @@ export default function IntegrationWizard(): JSX.Element {
                 input: {
                   endAdornment: (
                     <InputAdornment position="end">
-                      <IconButton size="small">
+                      <IconButton size="small" aria-label="Name help">
                         <CircleQuestionMark size={16} />
                       </IconButton>
                     </InputAdornment>

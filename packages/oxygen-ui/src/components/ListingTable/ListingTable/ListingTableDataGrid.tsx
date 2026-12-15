@@ -85,7 +85,9 @@ const StyledDataGrid = styled(DataGrid)(({ theme }) => ({
     outline: 'none',
   },
   '& .MuiDataGrid-cell:focus-visible, & .MuiDataGrid-columnHeader:focus-visible': {
-    outline: `2px solid ${(theme.vars || theme).palette.primary.main}`,
+    outline: `2px solid ${(theme.vars || theme).palette.primary.dark}`,
+    // The darker primary reaches 3:1 on light surfaces (WCAG 1.4.11), as `main` does on dark ones
+    ...theme.applyStyles('dark', { outlineColor: (theme.vars || theme).palette.primary.main }),
     outlineOffset: -2,
   },
 })) as typeof DataGrid;

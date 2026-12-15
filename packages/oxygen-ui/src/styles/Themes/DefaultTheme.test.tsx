@@ -187,7 +187,7 @@ describe('DefaultTheme states', () => {
 
   const renderedCss = () => Array.from(document.querySelectorAll('style')).map((style) => style.textContent).join('');
 
-  it('keeps the Signal fill and turns the label white on hover, keyboard focus and press on primary buttons', () => {
+  it('keeps the Signal fill and the Ink label on hover, keyboard focus and press on primary buttons (white is 3.4:1)', () => {
     render(
       <OxygenUIThemeProvider theme={DefaultTheme}>
         <Button variant="contained">Contained</Button>
@@ -195,11 +195,11 @@ describe('DefaultTheme states', () => {
     );
 
     expect(renderedCss()).toMatch(
-      /:hover,[^{]*\.Mui-focusVisible,[^{]*:active\{background-color:var\(--oxygen-palette-primary-main\);color:#FFFFFF;/
+      /:hover,[^{]*\.Mui-focusVisible,[^{]*:active\{background-color:var\(--oxygen-palette-primary-main\);color:var\(--oxygen-palette-primary-contrastText\);/
     );
   });
 
-  it('fills outlined primary buttons with Signal on hover and Action with an Ink label when pressed', () => {
+  it('fills outlined primary buttons with Signal on hover and Action when pressed, both with an Ink label', () => {
     render(
       <OxygenUIThemeProvider theme={DefaultTheme}>
         <Button variant="outlined">Read the Article</Button>
@@ -208,7 +208,7 @@ describe('DefaultTheme states', () => {
     const css = renderedCss();
 
     expect(css).toMatch(/\{[^}]*border-color:var\(--oxygen-palette-Button-outlinedColor\);color:var\(--oxygen-palette-Button-outlinedColor\);/);
-    expect(css).toMatch(/:hover,[^{]*\.Mui-focusVisible\{border-color:var\(--oxygen-palette-primary-main\);background-color:var\(--oxygen-palette-primary-main\);color:#FFFFFF;/);
+    expect(css).toMatch(/:hover,[^{]*\.Mui-focusVisible\{border-color:var\(--oxygen-palette-primary-main\);background-color:var\(--oxygen-palette-primary-main\);color:var\(--oxygen-palette-primary-contrastText\);/);
     expect(css).toMatch(/:active\{border-color:#D83B00;background-color:#D83B00;color:#0B1633;/);
   });
 
@@ -518,7 +518,7 @@ describe('DefaultTheme states', () => {
     ]);
   });
 
-  it('keeps the focus ring off menu items, which mark focus with a background instead', () => {
+  it('draws the focus ring inside menu items, since the focus background alone is too faint (WCAG 1.4.11)', () => {
     render(
       <OxygenUIThemeProvider theme={DefaultTheme}>
         <MenuList><MenuItem>Development</MenuItem></MenuList>
@@ -527,7 +527,7 @@ describe('DefaultTheme states', () => {
     const css = renderedCss();
 
     // The MenuItem rule must come after the ButtonBase ring so it wins at equal specificity.
-    expect(css).toMatch(/MuiMenuItem-root\.Mui-focusVisible\{outline:2px solid #1F4FFF;[^}]*\}[\s\S]*MuiMenuItem-root\.Mui-focusVisible\{outline:none;/);
+    expect(css).toMatch(/MuiMenuItem-root\.Mui-focusVisible\{outline:2px solid #1F4FFF;[^}]*\}[\s\S]*MuiMenuItem-root\.Mui-focusVisible\{outline:2px solid var\(--oxygen-palette-Button-focusRing\);outline-offset:-2px;/);
     expect(css).toMatch(/MuiMenuItem-root\.Mui-focusVisible\{background-color:var\(--oxygen-palette-action-focus\);/);
   });
 

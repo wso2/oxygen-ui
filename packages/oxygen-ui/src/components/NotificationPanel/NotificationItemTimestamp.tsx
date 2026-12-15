@@ -28,7 +28,8 @@ const NotificationItemTimestampRoot = styled(Typography, {
   name: 'MuiNotificationPanel',
   slot: 'ItemTimestamp',
 })<{ component?: React.ElementType }>(({ theme }) => ({
-  color: (theme.vars || theme).palette.text.disabled,
+  // text.secondary, not text.disabled: a timestamp is content, so it needs 4.5:1 (WCAG 1.4.3)
+  color: (theme.vars || theme).palette.text.secondary,
   fontSize: 11,
 }));
 
@@ -48,7 +49,7 @@ export interface NotificationItemTimestampProps {
  * Displays when the notification was created.
  *
  * Theme tokens used:
- * - `text.disabled` - Timestamp text color
+ * - `text.secondary` - Timestamp text color
  *
  * @example
  * ```tsx

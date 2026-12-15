@@ -1547,4 +1547,28 @@ describe('Sidebar.Item', () => {
     expect(onLinkClick).toHaveBeenCalledTimes(1);
     expect(onSelect).toHaveBeenCalledWith('projects');
   });
+
+  it('closes a hover-opened menu of the collapsed sidebar on Escape, with focus elsewhere (WCAG 1.4.13)', () => {
+    renderWithTheme(
+      <Sidebar collapsed activeItem="home" expandedMenus={{}}>
+        <Sidebar.Nav>
+          <Sidebar.Category>
+            <Sidebar.Item id="settings">
+              <Sidebar.ItemLabel>Settings</Sidebar.ItemLabel>
+              <Sidebar.Item id="profile">
+                <Sidebar.ItemLabel>Profile</Sidebar.ItemLabel>
+              </Sidebar.Item>
+            </Sidebar.Item>
+          </Sidebar.Category>
+        </Sidebar.Nav>
+      </Sidebar>,
+    );
+
+    fireEvent.mouseEnter(screen.getByRole('button', { name: /Settings/ }));
+    expect(screen.getByRole('menuitem', { name: 'Profile' })).toBeDefined();
+
+    fireEvent.keyDown(document.body, { key: 'Escape' });
+
+    expect(screen.queryByRole('menuitem', { name: 'Profile' })).toBeNull();
+  });
 });

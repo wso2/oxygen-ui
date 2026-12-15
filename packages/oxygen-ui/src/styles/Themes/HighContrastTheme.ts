@@ -243,6 +243,16 @@ const buttonStateVariants = [
 const HighContrastThemeConfig = {
   colorSchemes: HighContrastColorSchemes,
   components: {
+    // Field borders keep the theme's strong divider (7:1 on white, 8.6:1 on black), above the
+    // default theme's 3:1 field border
+    MuiOutlinedInput: {
+      styleOverrides: {
+        notchedOutline: ({ theme }: { theme: OxygenTheme }) => ({
+          borderWidth: 1,
+          borderColor: theme.vars.palette.divider,
+        }),
+      },
+    },
     MuiLink: {
       styleOverrides: {
         root: (props: { theme: OxygenTheme }) => {

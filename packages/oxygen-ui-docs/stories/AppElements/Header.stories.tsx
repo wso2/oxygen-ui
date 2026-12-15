@@ -275,12 +275,12 @@ export const Complete: Story = {
         <Header.Actions>
           <ColorSchemeToggle />
           <Tooltip title="Help">
-            <IconButton size="small" sx={{ color: 'text.secondary' }}>
+            <IconButton aria-label="Help" size="small" sx={{ color: 'text.secondary' }}>
               <HelpCircle size={20} />
             </IconButton>
           </Tooltip>
           <Tooltip title="Notifications">
-            <IconButton size="small" sx={{ color: 'text.secondary' }}>
+            <IconButton aria-label="Notifications" size="small" sx={{ color: 'text.secondary' }}>
               <Badge badgeContent={5} color="error">
                 <Bell size={20} />
               </Badge>

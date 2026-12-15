@@ -139,10 +139,10 @@ export default function LoginEditorView(): JSX.Element {
           </Box>
 
           <Box sx={{ display: 'flex', gap: 1 }}>
-            <IconButton size="small" title="Undo">
+            <IconButton size="small" title="Undo" aria-label="Undo">
               <Undo size={18} />
             </IconButton>
-            <IconButton size="small" title="Redo">
+            <IconButton size="small" title="Redo" aria-label="Redo">
               <Redo size={18} />
             </IconButton>
           </Box>

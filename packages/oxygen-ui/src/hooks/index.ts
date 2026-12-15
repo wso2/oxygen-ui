@@ -33,3 +33,8 @@ export type {
   UseNotificationsOptions,
   UseNotificationsReturn,
 } from './useNotifications/useNotifications';
+
+export {
+  useAccessibleNameWarning,
+  getAccessibleName,
+} from './useAccessibleNameWarning/useAccessibleNameWarning';

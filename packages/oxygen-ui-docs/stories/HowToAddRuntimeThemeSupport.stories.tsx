@@ -19,7 +19,6 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Stack, Typography, CodeBlock, Box, Divider } from '@wso2/oxygen-ui';
-import {Description, Primary, Subtitle, Title} from '@storybook/addon-docs/blocks';
 import CenterContentLayout from '../layouts/CenterContentLayout';
 
 /**
@@ -28,19 +27,10 @@ import CenterContentLayout from '../layouts/CenterContentLayout';
  */
 const meta: Meta = {
   title: 'How To Add Runtime Theme Support',
-  tags: ['dev'],
+  // Only the pages themselves, no Docs entry that repeats the first one
+  tags: ['dev', '!autodocs'],
   parameters: {
     layout: 'fullscreen',
-    docs: {
-      page: () => (
-        <>
-          <Title />
-          <Subtitle />
-          <Description />
-          <Primary />
-        </>
-      ),
-    },
   },
 };
 
@@ -194,7 +184,7 @@ export const Overview: Story = {
           </Stack>
         </Box>
 
-        <Box sx={{ bgcolor: 'info.main', p: 2, borderRadius: 1, mt: 2 }}>
+        <Box sx={{ bgcolor: 'info.main', color: 'info.contrastText', p: 2, borderRadius: 1, mt: 2 }}>
           <Typography variant="body2" sx={{ fontWeight: 'medium', mb: 2 }}>
             📖 Follow the Steps Below
           </Typography>
@@ -415,7 +405,7 @@ export const Step3_IndexHTML: Story = {
 </html>`}
       />
 
-      <Box sx={{ bgcolor: 'warning.main', p: 2, borderRadius: 1 }}>
+      <Box sx={{ bgcolor: 'warning.main', color: 'warning.contrastText', p: 2, borderRadius: 1 }}>
         <Typography variant="body2" sx={{ fontWeight: 'medium' }}>
           ⚠️ Load Order is Critical
         </Typography>
@@ -660,7 +650,7 @@ export const Step6_Security: Story = {
 </OxygenUIThemeProvider>`}
       />
 
-      <Box sx={{ bgcolor: 'info.main', p: 2, borderRadius: 1, mt: 3 }}>
+      <Box sx={{ bgcolor: 'info.main', color: 'info.contrastText', p: 2, borderRadius: 1, mt: 3 }}>
         <Typography variant="body2" sx={{ fontWeight: 'medium', mb: 2 }}>
           🔒 Security Features
         </Typography>
@@ -790,7 +780,7 @@ export const CompleteExample: Story = {
 
       <Divider />
 
-      <Box sx={{ bgcolor: 'info.main', p: 2, borderRadius: 1 }}>
+      <Box sx={{ bgcolor: 'info.main', color: 'info.contrastText', p: 2, borderRadius: 1 }}>
         <Typography variant="body2" sx={{ fontWeight: 'medium', mb: 2 }}>
           🚀 Next Steps
         </Typography>

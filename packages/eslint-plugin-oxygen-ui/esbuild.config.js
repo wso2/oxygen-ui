@@ -16,7 +16,11 @@
  * under the License.
  */
 
+import {readFileSync} from 'node:fs';
 import {build} from 'esbuild';
+
+const {version} = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'));
+const define = {PLUGIN_VERSION: JSON.stringify(version)};
 
 await build({
   entryPoints: ['src/index.ts'],
@@ -26,7 +30,8 @@ await build({
   format: 'esm',
   target: ['esnext'],
   platform: 'node',
-  external: ['eslint'],
+  external: ['eslint', 'eslint-plugin-jsx-a11y'],
+  define,
   logLevel: 'info',
 });
 
@@ -38,7 +43,8 @@ await build({
   format: 'cjs',
   target: ['esnext'],
   platform: 'node',
-  external: ['eslint'],
+  external: ['eslint', 'eslint-plugin-jsx-a11y'],
+  define,
   logLevel: 'info',
 });
 

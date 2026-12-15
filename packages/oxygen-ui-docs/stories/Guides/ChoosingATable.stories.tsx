@@ -16,7 +16,6 @@
  * under the License.
  */
 
-import { Description, Primary, Subtitle, Title } from '@storybook/addon-docs/blocks';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Stack, Typography, CodeBlock, Box, Divider, ListingTable, Chip } from '@wso2/oxygen-ui';
 import type { ListingTableDataGridProps } from '@wso2/oxygen-ui';
@@ -29,28 +28,10 @@ import CenterContentLayout from '../../layouts/CenterContentLayout';
  */
 const meta: Meta = {
   title: 'Guides/Choosing a Table',
-  tags: ['dev'],
+  // Only the page itself, no Docs entry that repeats it
+  tags: ['dev', '!autodocs'],
   parameters: {
-    a11y: {
-      // Known WCAG AA exception: the default theme's success and error colours (#16A34A, #E5484D)
-      // do not meet the 4.5:1 text-contrast requirement on light surfaces.
-      // Tracked in https://github.com/wso2/oxygen-ui/issues/558 — remove
-      // this override once the palette decision lands.
-      options: {
-        rules: { 'color-contrast': { enabled: false } },
-      },
-    },
-    layout: 'centered',
-    docs: {
-      page: () => (
-        <>
-          <Title />
-          <Subtitle />
-          <Description />
-          <Primary />
-        </>
-      ),
-    },
+    layout: 'fullscreen',
   },
 };
 
@@ -213,6 +194,7 @@ function DataTableSample() {
 }
 
 export const Overview: Story = {
+  name: 'Choosing a Table',
   render: () => (
     <CenterContentLayout>
       <Stack spacing={3}>

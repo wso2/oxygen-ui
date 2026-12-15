@@ -1,8 +1,7 @@
 {
   "name": "@wso2/eslint-plugin-oxygen-ui",
-  "private": true,
-  "version": "0.0.1",
-  "description": "ESLint plugin to prevent @mui and lucide-react direct imports in Oxygen UI based projects.",
+  "version": "1.0.1",
+  "description": "ESLint plugin that enforces Oxygen UI best practices in projects built with Oxygen UI.",
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -25,10 +24,25 @@
     "oxygen-ui",
     "material-ui",
     "lucide-react",
-    "imports"
+    "imports",
+    "accessibility",
+    "a11y",
+    "wcag"
   ],
   "author": "Choreo Labs LLC",
   "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/wso2/oxygen-ui.git",
+    "directory": "packages/eslint-plugin-oxygen-ui"
+  },
+  "homepage": "https://github.com/wso2/oxygen-ui/tree/main/packages/eslint-plugin-oxygen-ui#readme",
+  "bugs": {
+    "url": "https://github.com/wso2/oxygen-ui/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "peerDependencies": {
     "eslint": "^8.0.0 || ^9.0.0"
   },
@@ -36,18 +50,28 @@
     "@types/eslint": "catalog:",
     "@types/estree": "1.0.6",
     "esbuild": "catalog:",
+    "eslint": "catalog:",
     "rimraf": "catalog:",
     "typescript": "catalog:"
   },
   "scripts": {
     "build": "rm -rf dist && node esbuild.config.js && tsc --emitDeclarationOnly --outDir dist",
-    "clean": "rm -rf dist"
+    "clean": "rm -rf dist",
+    "test": "node --test test/*.test.js"
   },
   "nx": {
     "targets": {
       "build": {
         "dependsOn": []
+      },
+      "test": {
+        "dependsOn": [
+          "build"
+        ]
       }
     }
+  },
+  "dependencies": {
+    "eslint-plugin-jsx-a11y": "6.10.2"
   }
 }

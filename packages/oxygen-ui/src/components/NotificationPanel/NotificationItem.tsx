@@ -51,9 +51,8 @@ const NotificationItemRoot = styled(ListItem, {
   backgroundColor: ownerState.read
     ? 'transparent'
     : (theme.vars || theme).palette.action.hover,
-  '&:hover': {
-    backgroundColor: (theme.vars || theme).palette.action.selected,
-  },
+  // The item button shows hover itself. A second fill here darkened a hovered unread item until its
+  // secondary text fell below 4.5:1.
 }));
 
 /**
@@ -172,7 +171,6 @@ const separateChildren = (children: React.ReactNode): {
  *
  * Theme tokens used:
  * - `action.hover` - Unread notification background
- * - `action.selected` - Hover state
  * - `primary.main` - Unread indicator dot
  * - `text.secondary` - Message text
  * - `text.disabled` - Timestamp text

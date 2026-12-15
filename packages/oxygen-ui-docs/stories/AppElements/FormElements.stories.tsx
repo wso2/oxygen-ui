@@ -18,6 +18,7 @@
 
 import React, { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { expect } from 'storybook/test'
 import {
   Button,
   IconButton,
@@ -110,6 +111,107 @@ export const TextInputWithAdornment: Story = {
         </Form.ElementWrapper>
       </Box>
     )
+  },
+}
+
+/**
+ * TextInput - Helper text. ElementWrapper links the text to the field with
+ * `aria-describedby`, so a screen reader reads it with the field.
+ */
+export const TextInputWithHelperText: Story = {
+  render: () => {
+    const [value, setValue] = useState('')
+    return (
+      <Box sx={{ maxWidth: 400 }}>
+        <Form.ElementWrapper
+          label="Display Name"
+          name="displayNameHelp"
+          helperText="Shown to other members of your organization."
+        >
+          <TextField
+            id="displayNameHelp"
+            value={value}
+            onChange={e => setValue(e.target.value)}
+            fullWidth
+          />
+        </Form.ElementWrapper>
+      </Box>
+    )
+  },
+  play: async ({ canvas }) => {
+    const input = canvas.getByRole('textbox', { name: 'Display Name' })
+    await expect(input).toHaveAccessibleDescription('Shown to other members of your organization.')
+    await expect(input).not.toBeInvalid()
+  },
+}
+
+/**
+ * TextInput - Required field with an error. The field is marked invalid and
+ * the error message is its description.
+ */
+export const TextInputWithError: Story = {
+  render: () => {
+    const [value, setValue] = useState('')
+    return (
+      <Box sx={{ maxWidth: 400 }}>
+        <Form.ElementWrapper
+          label="Display Name"
+          name="displayNameError"
+          helperText="Enter a display name."
+          error
+          required
+        >
+          <TextField
+            id="displayNameError"
+            value={value}
+            onChange={e => setValue(e.target.value)}
+            fullWidth
+          />
+        </Form.ElementWrapper>
+      </Box>
+    )
+  },
+  play: async ({ canvas }) => {
+    const input = canvas.getByRole('textbox', { name: /Display Name/ })
+    await expect(input).toBeInvalid()
+    await expect(input).toBeRequired()
+    await expect(input).toHaveAccessibleDescription('Enter a display name.')
+  },
+}
+
+/**
+ * SelectInput - Required select with an error.
+ */
+export const SelectInputWithError: Story = {
+  render: () => {
+    const [value, setValue] = useState('')
+    return (
+      <Box sx={{ maxWidth: 400 }}>
+        <Form.ElementWrapper
+          label="Organization"
+          name="organizationError"
+          helperText="Select an organization."
+          error
+          required
+        >
+          <Select
+            id="organizationError"
+            value={value}
+            onChange={e => setValue(e.target.value as string)}
+            displayEmpty
+            fullWidth
+          >
+            <MenuItem value="">None</MenuItem>
+            <MenuItem value="acme">Acme Corp</MenuItem>
+            <MenuItem value="globex">Globex</MenuItem>
+          </Select>
+        </Form.ElementWrapper>
+      </Box>
+    )
+  },
+  play: async ({ canvas }) => {
+    const select = canvas.getByRole('combobox', { name: /Organization/ })
+    await expect(select).toHaveAccessibleDescription('Select an organization.')
   },
 }
 
@@ -357,6 +459,13 @@ export const CardButtonBasic: Story = {
         </Form.CardButton>
       </Box>
     )
+  },
+  play: async ({ canvas, userEvent }) => {
+    // The card's content names the button, and aria-pressed reports selection.
+    const card = canvas.getByRole('button', { name: 'Python' })
+    await expect(card).toHaveAttribute('aria-pressed', 'false')
+    await userEvent.click(card)
+    await expect(card).toHaveAttribute('aria-pressed', 'true')
   },
 }
 

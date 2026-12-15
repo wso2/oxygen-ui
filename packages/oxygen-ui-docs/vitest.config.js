@@ -24,6 +24,13 @@ import { playwright } from '@vitest/browser-playwright';
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 
+// The theme and color scheme the stories render in, as keyed in .storybook/preview.jsx. One run tests
+// one combination: Storybook's Vitest plugin shares its preview build between projects in a run, so a
+// project per theme would leak one project's theme into another. scripts/test-a11y-matrix.js runs
+// every combination.
+const theme = process.env.STORYBOOK_TEST_THEME ?? 'default';
+const scheme = process.env.STORYBOOK_TEST_SCHEME ?? 'light';
+
 // Runs every story (render, play function and a11y checks) as a Vitest browser test.
 // Replaces @storybook/test-runner, which Storybook 11 no longer supports.
 export default defineConfig({
@@ -32,6 +39,11 @@ export default defineConfig({
       {
         extends: true,
         plugins: [storybookTest({ configDir: path.join(dirname, '.storybook') })],
+        // Read by `initialGlobals` in .storybook/preview.jsx. The dev Storybook leaves them undefined.
+        define: {
+          'import.meta.env.STORYBOOK_TEST_THEME': JSON.stringify(theme),
+          'import.meta.env.STORYBOOK_TEST_SCHEME': JSON.stringify(scheme),
+        },
         test: {
           name: 'storybook',
           browser: {

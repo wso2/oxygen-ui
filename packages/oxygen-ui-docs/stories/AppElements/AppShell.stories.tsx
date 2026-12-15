@@ -283,7 +283,7 @@ const NotificationButton: React.FC<{ count: number }> = ({ count }) => {
   
   return (
     <Tooltip title="Notifications">
-      <IconButton
+      <IconButton aria-label="Notifications"
         onClick={actions.toggleNotificationPanel}
         size="small"
         sx={{ color: 'text.secondary' }}
@@ -355,15 +355,6 @@ const meta: Meta<AppShellArgs> = {
   title: 'App Elements/App Shell',
   tags: ['autodocs'],
   parameters: {
-    a11y: {
-      // Known WCAG AA exception: the brand primary color (#FF7300) does not
-      // meet the 4.5:1 text-contrast requirement in the default themes.
-      // Tracked in https://github.com/wso2/oxygen-ui/issues/558 — remove
-      // this override once the palette decision lands.
-      options: {
-        rules: { 'color-contrast': { enabled: false } },
-      },
-    },
     layout: 'fullscreen',
     docs: {
       description: {
@@ -551,7 +542,7 @@ export const Playground: Story = {
               )}
               <ColorSchemeToggle />
               <Tooltip title="Help & Support">
-                <IconButton
+                <IconButton aria-label="Help & Support"
                   onClick={() => console.log('Help clicked')}
                   size="small"
                   sx={{ color: 'text.secondary' }}

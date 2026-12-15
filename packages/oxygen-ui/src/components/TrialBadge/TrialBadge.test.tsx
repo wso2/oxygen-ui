@@ -99,6 +99,17 @@ describe('TrialBadge', () => {
       expect(screen.queryByText('Components left')).toBeNull();
     });
 
+    it('closes on Escape when opened by hovering, with focus elsewhere on the page (WCAG 1.4.13)', () => {
+      const { container } = renderBadge({ daysLeft: 10, usage });
+
+      fireEvent.mouseEnter(container.firstElementChild as Element);
+      expect(screen.getByText('Components left')).toBeTruthy();
+
+      fireEvent.keyDown(document.body, { key: 'Escape' });
+
+      expect(screen.queryByText('Components left')).toBeNull();
+    });
+
     it('colors each bar by the share of the limit taken', () => {
       const { container } = renderBadge({
         daysLeft: 10,

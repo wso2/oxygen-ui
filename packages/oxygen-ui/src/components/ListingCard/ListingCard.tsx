@@ -21,6 +21,7 @@ import { Box as BoxIcon, Trash2 } from '@wso2/oxygen-ui-icons-react';
 import { Avatar, Box, Card, CardActionArea, CardContent, IconButton, Tooltip, Typography } from '@mui/material';
 import type { CardProps, TooltipProps, TypographyProps } from '@mui/material';
 import RelativeTime from '../RelativeTime';
+import type { Theme } from '@mui/material/styles';
 
 /**
  * Props for the ListingCard component
@@ -336,7 +337,14 @@ const ListingCard: React.FC<ListingCardProps> = ({
 
   // The hover and selected highlight is an inset outline, so the theme's own card border (and its
   // width) is left alone and the layout does not shift.
-  const highlight = { outline: '1px solid', outlineColor: 'primary.main', outlineOffset: '-1px' };
+  // The outline marks the selected card, so it is 3:1 against the card (WCAG 1.4.11): the darker
+  // primary in light mode, `main` in dark mode.
+  const highlight = (theme: Theme) => ({
+    outline: '1px solid',
+    outlineColor: (theme.vars || theme).palette.primary.dark,
+    outlineOffset: '-1px',
+    ...theme.applyStyles('dark', { outlineColor: (theme.vars || theme).palette.primary.main }),
+  });
 
   return (
     <Card
@@ -358,7 +366,7 @@ const ListingCard: React.FC<ListingCardProps> = ({
         onKeyDown?.(event);
       }}
       sx={[
-        {
+        (theme: Theme) => ({
           position: 'relative',
           display: 'flex',
           flexDirection: 'column',
@@ -367,10 +375,10 @@ const ListingCard: React.FC<ListingCardProps> = ({
           // Fills its grid cell, so cards in a row have the same height.
           height: '100%',
           transition: 'transform 150ms ease, box-shadow 150ms ease',
-          '&:hover': { ...highlight, boxShadow: 4, transform: 'translateY(-2px)' },
+          '&:hover': { ...highlight(theme), boxShadow: 4, transform: 'translateY(-2px)' },
           '@media (prefers-reduced-motion: reduce)': { transition: 'none', '&:hover': { transform: 'none' } },
           '&:hover .ListingCard-actions, &:focus-within .ListingCard-actions': { opacity: 1 },
-        },
+        }),
         selected && highlight,
         ...(Array.isArray(sx) ? sx : [sx]),
       ]}

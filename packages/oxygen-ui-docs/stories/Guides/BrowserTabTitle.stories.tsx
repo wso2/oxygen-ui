@@ -16,7 +16,6 @@
  * under the License.
  */
 
-import { Description, Primary, Subtitle, Title } from '@storybook/addon-docs/blocks';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Stack, Typography, CodeBlock, Box, Divider } from '@wso2/oxygen-ui';
 import React from 'react';
@@ -26,20 +25,11 @@ import CenterContentLayout from '../../layouts/CenterContentLayout';
  * How to write a consistent browser tab title for every page in your application.
  */
 const meta: Meta = {
-  title: 'Guides/Browser Tab Title',
-  tags: ['dev'],
+  title: 'Guides/Browser Tab/Title',
+  // Only the page itself, no Docs entry that repeats it
+  tags: ['dev', '!autodocs'],
   parameters: {
-    layout: 'centered',
-    docs: {
-      page: () => (
-        <>
-          <Title />
-          <Subtitle />
-          <Description />
-          <Primary />
-        </>
-      ),
-    },
+    layout: 'fullscreen',
   },
 };
 
@@ -47,6 +37,7 @@ export default meta;
 type Story = StoryObj;
 
 export const Overview: Story = {
+  name: 'Title',
   render: () => (
     <CenterContentLayout>
       <Stack spacing={3}>

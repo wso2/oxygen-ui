@@ -21,6 +21,7 @@ import globals from 'globals'
 import reactHooks from 'eslint-plugin-react-hooks'
 import reactRefresh from 'eslint-plugin-react-refresh'
 import tseslint from 'typescript-eslint'
+import oxygenUIPlugin from '@wso2/eslint-plugin-oxygen-ui'
 
 export default [
   { ignores: ['dist'] },
@@ -44,4 +45,8 @@ export default [
       ],
     },
   },
+  // Oxygen UI best practices: import components from @wso2/oxygen-ui and icons from @wso2/oxygen-ui-icons-react
+  { files: ['**/*.{ts,tsx}'], ...oxygenUIPlugin.configs.recommended },
+  // WCAG 2.1 checks: accessible names on controls and labels on form controls, and text alternatives on images
+  { files: ['**/*.{ts,tsx}'], ...oxygenUIPlugin.configs.accessibility },
 ]

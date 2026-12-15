@@ -16,7 +16,6 @@
  * under the License.
  */
 
-import {Description, Primary, Subtitle, Title} from '@storybook/addon-docs/blocks';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Stack, Typography, CodeBlock, Box, Divider, Paper, Chip } from '@wso2/oxygen-ui';
 import React from 'react';
@@ -28,28 +27,10 @@ import CenterContentLayout from '../layouts/CenterContentLayout';
  */
 const meta: Meta = {
   title: 'Getting Started',
-  tags: ['dev'],
+  // Only the pages themselves, no Docs entry that repeats the first one
+  tags: ['dev', '!autodocs'],
   parameters: {
-    a11y: {
-      // Known WCAG AA exception: the brand primary color (#FF7300) does not
-      // meet the 4.5:1 text-contrast requirement in the default themes.
-      // Tracked in https://github.com/wso2/oxygen-ui/issues/558 — remove
-      // this override once the palette decision lands.
-      options: {
-        rules: { 'color-contrast': { enabled: false } },
-      },
-    },
     layout: 'fullscreen',
-    docs: {
-      page: () => (
-        <>
-          <Title />
-          <Subtitle />
-          <Description />
-          <Primary />
-        </>
-      ),
-    },
   },
 };
 

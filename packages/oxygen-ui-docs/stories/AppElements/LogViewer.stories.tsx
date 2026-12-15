@@ -31,10 +31,11 @@ import React from 'react';
 
 const HOUR_MS = 60 * 60 * 1000;
 const PAGE_SIZE = 20;
+// Palette colors for the status text. Typography's `color` prop draws them at 4.5:1 in every theme
 const STATUS_COLORS = {
-  success: 'success.main',
-  failure: 'error.main',
-  denied: 'warning.main',
+  success: 'success',
+  failure: 'error',
+  denied: 'warning',
 } as const;
 const USERS = ['maria.silva@acme.example', 'devon.park@acme.example', 'priya.nair@acme.example'];
 const ACTIONS = ['Service contact created', 'Role assigned', 'Component created', 'Project deleted'];
@@ -108,7 +109,11 @@ const COLUMNS: LogColumn[] = [
     render: (entry) => {
       const status = String(entry.details?.status) as keyof typeof STATUS_COLORS;
       return (
-        <Typography component="span" sx={{ fontFamily: 'inherit', fontSize: 'inherit', color: STATUS_COLORS[status] }}>
+        <Typography
+          component="span"
+          color={STATUS_COLORS[status]}
+          sx={{ fontFamily: 'inherit', fontSize: 'inherit' }}
+        >
           {status}
         </Typography>
       );
@@ -139,15 +144,6 @@ const meta: Meta<typeof LogViewer> = {
   component: LogViewer,
   tags: ['autodocs'],
   parameters: {
-    a11y: {
-      // Known WCAG AA exception: the default theme's success and error colours (#16A34A, #E5484D)
-      // do not meet the 4.5:1 text-contrast requirement on light surfaces.
-      // Tracked in https://github.com/wso2/oxygen-ui/issues/558 — remove
-      // this override once the palette decision lands.
-      options: {
-        rules: { 'color-contrast': { enabled: false } },
-      },
-    },
     layout: 'padded',
     docs: {
       description: {
