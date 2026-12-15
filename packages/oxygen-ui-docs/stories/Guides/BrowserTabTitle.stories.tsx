@@ -25,7 +25,7 @@ import CenterContentLayout from '../../layouts/CenterContentLayout';
  * How to write a consistent browser tab title for every page in your application.
  */
 const meta: Meta = {
-  title: 'Guides/Browser Tab Title',
+  title: 'Guides/Browser Tab/Title',
   // Only the page itself, no Docs entry that repeats it
   tags: ['dev', '!autodocs'],
   parameters: {
@@ -37,7 +37,7 @@ export default meta;
 type Story = StoryObj;
 
 export const Overview: Story = {
-  name: 'Browser Tab Title',
+  name: 'Title',
   render: () => (
     <CenterContentLayout>
       <Stack spacing={3}>

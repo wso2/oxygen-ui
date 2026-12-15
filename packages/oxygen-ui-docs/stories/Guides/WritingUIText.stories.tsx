@@ -25,7 +25,7 @@ import CenterContentLayout from '../../layouts/CenterContentLayout';
  * How to capitalize titles, action text, and content across your application.
  */
 const meta: Meta = {
-  title: 'Guides/Writing UI Text',
+  title: 'Guides/Body Text',
   // Only the page itself, no Docs entry that repeats it
   tags: ['dev', '!autodocs'],
   parameters: {
@@ -37,7 +37,7 @@ export default meta;
 type Story = StoryObj;
 
 export const Overview: Story = {
-  name: 'Writing UI Text',
+  name: 'Body Text',
   render: () => (
     <CenterContentLayout>
       <Stack spacing={3}>

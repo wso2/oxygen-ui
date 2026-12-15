@@ -51,7 +51,7 @@ const USAGE_SNIPPET = `<link id="app-favicon" rel="icon" href="/favicon-light.ic
  * How to add the favicon to your application, with the light and dark icon files to download.
  */
 const meta: Meta = {
-  title: 'Guides/Favicon',
+  title: 'Guides/Browser Tab/Favicon',
   // Only the page itself, no Docs entry that repeats it
   tags: ['dev', '!autodocs'],
   parameters: {

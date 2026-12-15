@@ -41,6 +41,15 @@ const applyTheme = (mode) => {
   });
 };
 
+// Start with the addon panel (Controls, Actions, Accessibility, …) closed, so pages open full height.
+// The config sets it for a new tab. Storybook remembers an opened panel for the tab (sessionStorage) and
+// restores it on reload, so it is also closed once when the manager starts. Alt+A, or the panel button in
+// the toolbar, opens it.
+addons.setConfig({ layout: { showPanel: false } });
+addons.register('oxygen-ui/panel-closed-on-load', (api) => {
+  api.togglePanel(false);
+});
+
 // Apply initial theme
 let currentMode = getThemeMode();
 applyTheme(currentMode);
