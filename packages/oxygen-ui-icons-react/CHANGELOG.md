@@ -1,5 +1,11 @@
 # @wso2/oxygen-ui-icons-react
 
+## 1.0.1
+
+### Patch Changes
+
+- [#724](https://github.com/wso2/oxygen-ui/pull/724) [`39c2ab6`](https://github.com/wso2/oxygen-ui/commit/39c2ab6b652a1006a632c5cbfa98c04ff68970d3) Thanks [@jeradrutnam](https://github.com/jeradrutnam)! - Add new illustration to empty projects state and improve icons story
+
 ## 1.0.0
 
 ### Major Changes
