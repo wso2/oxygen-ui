@@ -33,7 +33,7 @@ export interface StatusIllustrationProps
   extends Omit<ColorSchemeSVGProps, 'svg' | 'children' | 'viewBox' | 'preserveAspectRatio' | 'xmlns' | 'xmlnsXlink'> {
   /**
    * The status to illustrate: an HTTP status code (`404`, `500`, ...)
-   * or an application state (`'no-records'`, `'failed'`, `'unsuccessful'`, `'mail-sent'`).
+   * or an application state (`'no-records'`, `'failed'`, `'unsuccessful'`, `'mail-sent'`, `'create-project'`).
    */
   status: StatusIllustrationStatus;
   /**

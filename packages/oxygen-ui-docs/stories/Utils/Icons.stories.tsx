@@ -24,16 +24,21 @@ import {
   Paper,
   Button,
   SearchBar,
-  Dialog,
-  DialogTitle,
-  DialogContent,
-  DialogActions,
   Chip,
+  Divider,
   Stack,
+  IconButton,
+  Tooltip,
+  Slider,
+  Switch,
+  TextField,
+  FormControlLabel,
 } from '@wso2/oxygen-ui';
+import { expect } from 'storybook/test';
 import lucideReactPkg from 'lucide-react/package.json';
 import lucideTags from 'lucide-static/tags.json';
 import * as OxygenIcons from '@wso2/oxygen-ui-icons-react';
+import * as LucideIcons from 'lucide-react';
 import {
   Home,
   Settings,
@@ -68,6 +73,7 @@ import {
   Info,
   CheckCircle,
   XCircle,
+  RotateCcw,
 } from '@wso2/oxygen-ui-icons-react';
 import customKeywords from './icon-keywords.json';
 
@@ -85,7 +91,7 @@ const meta: Meta = {
           '<Home size={24} color="primary" />\n```\n\n' +
           'Use the **Icon Gallery** story below to search all icons by name or tags ' +
           '(for example, searching `logout` finds `LogOut`). ' +
-          'Click an icon to see its import snippet and associated tags. ' +
+          'Preview a color and size in the customizer, and select an icon to copy its import, JSX or SVG. ' +
           'You can also browse the full Lucide set at [lucide.dev/icons](https://lucide.dev/icons/).',
       },
     },
@@ -96,15 +102,37 @@ const meta: Meta = {
 export default meta;
 type Story = StoryObj;
 
-type IconComponent = React.ComponentType<{ size?: number; color?: string; strokeWidth?: number }>;
+type IconComponent = React.ComponentType<{
+  size?: number;
+  color?: string;
+  strokeWidth?: number;
+  absoluteStrokeWidth?: boolean;
+}>;
+
+/** Where an icon comes from: drawn for Oxygen UI, or re-exported from lucide-react. */
+type IconSource = 'oxygen' | 'lucide';
 
 type IconEntry = {
   Icon: IconComponent;
   name: string;
   tags: string[];
+  source: IconSource;
 };
 
-type CopyStatus = 'idle' | 'copied' | 'error';
+type CopyTarget = 'import' | 'jsx' | 'svg';
+type CopyStatus = { target: CopyTarget; ok: boolean } | null;
+
+type Customization = {
+  color: string;
+  size: number;
+  absoluteStrokeWidth: boolean;
+};
+
+const DEFAULT_CUSTOMIZATION: Customization = {
+  color: 'currentColor',
+  size: 24,
+  absoluteStrokeWidth: false,
+};
 
 const NON_ICON_EXPORTS = new Set([
   'Icon',
@@ -154,49 +182,359 @@ function buildIconCatalog(): IconEntry[] {
       Icon: Icon as IconComponent,
       name,
       tags: tagMap[name] ?? [],
+      // Compare the components, not only the names: Oxygen UI replaces some Lucide icons, such as Lambda.
+      source: ((LucideIcons as Record<string, unknown>)[name] === Icon ? 'lucide' : 'oxygen') as IconSource,
     }))
     .sort((a, b) => a.name.localeCompare(b.name));
 }
 
 const iconCatalog = buildIconCatalog();
+const oxygenIcons = iconCatalog.filter((entry) => entry.source === 'oxygen');
+const lucideIcons = iconCatalog.filter((entry) => entry.source === 'lucide');
 
-/** Matches MUI default breakpoints used by the previous CSS grid. */
-const GAP_PX = 16;
-const ROW_HEIGHT_PX = 96;
-const OVERSCAN_ROWS = 2;
+/** Square tiles of at least this size, like the lucide.dev grid. */
+const MIN_TILE_PX = 56;
+const GAP_PX = 8;
+const OVERSCAN_ROWS = 3;
 
-function getColumnCount(width: number): number {
-  if (width >= 1200) return 6;
-  if (width >= 900) return 4;
-  if (width >= 600) return 3;
-  return 2;
+function jsxSnippet(name: string, custom: Customization): string {
+  const props: string[] = [];
+  if (custom.size !== DEFAULT_CUSTOMIZATION.size) props.push(`size={${custom.size}}`);
+  if (custom.color !== DEFAULT_CUSTOMIZATION.color) props.push(`color="${custom.color}"`);
+  if (custom.absoluteStrokeWidth) props.push('absoluteStrokeWidth');
+  return `<${name}${props.length ? ` ${props.join(' ')}` : ''} />`;
+}
+
+/** A one-line customizer that sits next to the search bar, so the grid keeps the full width. */
+function Customizer({
+  value,
+  onChange,
+}: {
+  value: Customization;
+  onChange: (next: Customization) => void;
+}) {
+  const isDefault =
+    value.color === DEFAULT_CUSTOMIZATION.color &&
+    value.size === DEFAULT_CUSTOMIZATION.size &&
+    value.absoluteStrokeWidth === DEFAULT_CUSTOMIZATION.absoluteStrokeWidth;
+
+  return (
+    <Stack
+      direction="row"
+      spacing={2}
+      useFlexGap
+      role="group"
+      aria-label="Customizer"
+      sx={{
+        alignItems: 'center',
+        flexWrap: 'wrap',
+        flexShrink: 0,
+        px: 1.5,
+        py: 0.5,
+        minHeight: 40,
+        border: '1px solid',
+        borderColor: 'divider',
+        borderRadius: 2,
+      }}
+    >
+      <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
+        <Typography variant="body2" color="text.secondary">
+          Color
+        </Typography>
+        <Box
+          component="input"
+          type="color"
+          aria-label="Pick icon color"
+          value={/^#[0-9a-f]{6}$/i.test(value.color) ? value.color : '#000000'}
+          onChange={(event: React.ChangeEvent<HTMLInputElement>) => onChange({ ...value, color: event.target.value })}
+          sx={{
+            width: 24,
+            height: 24,
+            p: 0,
+            border: '1px solid',
+            borderColor: 'divider',
+            borderRadius: 1,
+            bgcolor: 'transparent',
+            cursor: 'pointer',
+            flexShrink: 0,
+          }}
+        />
+        <TextField
+          size="small"
+          value={value.color}
+          onChange={(event) => onChange({ ...value, color: event.target.value })}
+          slotProps={{ htmlInput: { 'aria-label': 'Icon color', spellCheck: false } }}
+          sx={{ width: 120, '& input': { fontFamily: 'monospace', fontSize: '0.75rem', py: 0.5 } }}
+        />
+      </Stack>
+
+      <Divider orientation="vertical" flexItem />
+
+      <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center', width: 200 }}>
+        <Typography variant="body2" color="text.secondary">
+          Size
+        </Typography>
+        <Slider
+          size="small"
+          min={16}
+          max={48}
+          step={4}
+          value={value.size}
+          onChange={(_, next) => onChange({ ...value, size: next as number })}
+          aria-label="Size"
+          sx={{ flex: 1 }}
+        />
+        <Typography variant="caption" color="text.secondary" sx={{ fontFamily: 'monospace', width: 32 }}>
+          {value.size}px
+        </Typography>
+      </Stack>
+
+      <Divider orientation="vertical" flexItem />
+
+      <FormControlLabel
+        sx={{ m: 0, gap: 1 }}
+        label={
+          <Typography variant="body2" color="text.secondary">
+            Absolute stroke
+          </Typography>
+        }
+        control={
+          <Switch
+            size="small"
+            checked={value.absoluteStrokeWidth}
+            onChange={(event) => onChange({ ...value, absoluteStrokeWidth: event.target.checked })}
+          />
+        }
+      />
+
+      <Tooltip title="Reset">
+        <span>
+          <IconButton
+            size="small"
+            aria-label="Reset customizer"
+            disabled={isDefault}
+            onClick={() => onChange(DEFAULT_CUSTOMIZATION)}
+          >
+            <RotateCcw size={16} />
+          </IconButton>
+        </span>
+      </Tooltip>
+    </Stack>
+  );
+}
+
+function IconDetails({
+  entry,
+  custom,
+  onClose,
+}: {
+  entry: IconEntry;
+  custom: Customization;
+  onClose: () => void;
+}) {
+  const [copyStatus, setCopyStatus] = useState<CopyStatus>(null);
+  const previewRef = useRef<HTMLDivElement | null>(null);
+  const { Icon, name, tags } = entry;
+
+  useEffect(() => setCopyStatus(null), [name]);
+
+  const copy = async (target: CopyTarget) => {
+    let text = '';
+    if (target === 'import') text = `import { ${name} } from '@wso2/oxygen-ui-icons-react';`;
+    if (target === 'jsx') text = jsxSnippet(name, custom);
+    if (target === 'svg') text = previewRef.current?.querySelector('svg')?.outerHTML ?? '';
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopyStatus({ target, ok: true });
+    } catch {
+      setCopyStatus({ target, ok: false });
+    }
+    window.setTimeout(() => setCopyStatus(null), 2000);
+  };
+
+  const copyButton = (target: CopyTarget, label: string) => {
+    const status = copyStatus?.target === target ? copyStatus : null;
+    return (
+      <Button
+        size="small"
+        variant={target === 'import' ? 'contained' : 'outlined'}
+        color={status && !status.ok ? 'error' : 'primary'}
+        startIcon={status ? status.ok ? <Check size={16} /> : <X size={16} /> : <Copy size={16} />}
+        onClick={() => copy(target)}
+      >
+        {status ? (status.ok ? 'Copied' : 'Copy failed') : label}
+      </Button>
+    );
+  };
+
+  return (
+    <Paper
+      variant="outlined"
+      role="region"
+      aria-label={`${name} details`}
+      sx={{ mt: 2, p: 2, borderRadius: 2, display: 'flex', gap: 3, flexWrap: 'wrap', alignItems: 'flex-start' }}
+    >
+      <Box
+        ref={previewRef}
+        sx={{
+          width: 128,
+          height: 128,
+          flexShrink: 0,
+          display: 'grid',
+          placeItems: 'center',
+          borderRadius: 2,
+          border: '1px solid',
+          borderColor: 'divider',
+          // A faint 24-unit pixel grid behind the preview, as on lucide.dev
+          backgroundImage: (theme) =>
+            `linear-gradient(${theme.palette.divider} 1px, transparent 1px), linear-gradient(90deg, ${theme.palette.divider} 1px, transparent 1px)`,
+          backgroundSize: '16px 16px',
+          backgroundPosition: '-1px -1px',
+        }}
+      >
+        <Icon
+          size={96}
+          color={custom.color}
+          absoluteStrokeWidth={custom.absoluteStrokeWidth}
+        />
+      </Box>
+
+      <Box sx={{ flex: 1, minWidth: 240 }}>
+        <Stack direction="row" sx={{ justifyContent: 'space-between', alignItems: 'flex-start' }}>
+          <Typography variant="h6" component="h3">
+            {name}
+          </Typography>
+          <IconButton size="small" aria-label="Close details" onClick={onClose}>
+            <X size={18} />
+          </IconButton>
+        </Stack>
+
+        {tags.length > 0 ? (
+          <Stack direction="row" spacing={0.75} useFlexGap sx={{ flexWrap: 'wrap', my: 1.5 }}>
+            {tags.map((tag) => (
+              <Chip key={tag} label={tag} size="small" variant="outlined" />
+            ))}
+          </Stack>
+        ) : (
+          <Typography variant="body2" color="text.secondary" sx={{ my: 1.5 }}>
+            No tags for this icon.
+          </Typography>
+        )}
+
+        <Box
+          component="code"
+          sx={{
+            display: 'block',
+            p: 1.25,
+            mb: 1.5,
+            borderRadius: 1,
+            bgcolor: 'action.hover',
+            fontFamily: 'monospace',
+            fontSize: '0.8rem',
+            wordBreak: 'break-all',
+          }}
+        >
+          {jsxSnippet(name, custom)}
+        </Box>
+
+        <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
+          {copyButton('import', 'Copy import')}
+          {copyButton('jsx', 'Copy JSX')}
+          {copyButton('svg', 'Copy SVG')}
+        </Stack>
+      </Box>
+    </Paper>
+  );
+}
+
+function IconTile({
+  entry,
+  custom,
+  selected,
+  onSelect,
+  style,
+}: {
+  entry: IconEntry;
+  custom: Customization;
+  selected: boolean;
+  onSelect: (entry: IconEntry) => void;
+  style?: React.CSSProperties;
+}) {
+  const { Icon, name } = entry;
+  return (
+    <Tooltip title={name} placement="top" disableInteractive enterDelay={300}>
+      <Box
+        component="button"
+        type="button"
+        aria-label={name}
+        aria-pressed={selected}
+        onClick={() => onSelect(entry)}
+        style={style}
+        sx={{
+          display: 'grid',
+          placeItems: 'center',
+          aspectRatio: '1',
+          p: 0,
+          border: '1px solid',
+          borderColor: selected ? 'primary.main' : 'divider',
+          borderRadius: 2,
+          bgcolor: selected ? 'action.selected' : 'transparent',
+          color: 'text.primary',
+          cursor: 'pointer',
+          transition: 'border-color 0.15s, background-color 0.15s',
+          '&:hover': { bgcolor: 'action.hover', borderColor: 'text.secondary' },
+          '&:focus-visible': { outline: '2px solid', outlineColor: 'primary.main', outlineOffset: 2 },
+        }}
+      >
+        <Icon size={custom.size} color={custom.color} absoluteStrokeWidth={custom.absoluteStrokeWidth} />
+      </Box>
+    </Tooltip>
+  );
+}
+
+function SectionHeader({ id, title, count, description }: { id: string; title: string; count: number; description: string }) {
+  return (
+    <Box sx={{ mb: 1.5 }}>
+      <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
+        <Typography id={id} variant="subtitle1" component="h3" sx={{ fontWeight: 600 }}>
+          {title}
+        </Typography>
+        <Chip label={count} size="small" />
+      </Stack>
+      <Typography variant="caption" color="text.secondary">
+        {description}
+      </Typography>
+    </Box>
+  );
+}
+
+function filterIcons(icons: IconEntry[], query: string): IconEntry[] {
+  const trimmed = query.trim();
+  if (!trimmed) return icons;
+
+  const lower = trimmed.toLowerCase();
+  const normalized = normalizeForSearch(trimmed);
+
+  return icons.filter(({ name, tags }) => {
+    if (name.toLowerCase().includes(lower)) return true;
+    if (normalizeForSearch(name).includes(normalized)) return true;
+    return tags.some((tag) => tag.toLowerCase().includes(lower) || normalizeForSearch(tag).includes(normalized));
+  });
 }
 
 function IconGalleryContent() {
   const [query, setQuery] = useState('');
   const deferredQuery = useDeferredValue(query);
   const [selected, setSelected] = useState<IconEntry | null>(null);
-  const [copyStatus, setCopyStatus] = useState<CopyStatus>('idle');
+  const [custom, setCustom] = useState<Customization>(DEFAULT_CUSTOMIZATION);
   const [containerWidth, setContainerWidth] = useState(0);
   const [scrollTop, setScrollTop] = useState(0);
   const [viewportHeight, setViewportHeight] = useState(0);
   const scrollContainerRef = useRef<HTMLDivElement | null>(null);
 
-  const filteredIcons = useMemo(() => {
-    const trimmed = deferredQuery.trim();
-    if (!trimmed) return iconCatalog;
-
-    const lower = trimmed.toLowerCase();
-    const normalized = normalizeForSearch(trimmed);
-
-    return iconCatalog.filter(({ name, tags }) => {
-      if (name.toLowerCase().includes(lower)) return true;
-      if (normalizeForSearch(name).includes(normalized)) return true;
-      return tags.some(
-        (tag) => tag.toLowerCase().includes(lower) || normalizeForSearch(tag).includes(normalized),
-      );
-    });
-  }, [deferredQuery]);
+  const filteredOxygen = useMemo(() => filterIcons(oxygenIcons, deferredQuery), [deferredQuery]);
+  const filteredLucide = useMemo(() => filterIcons(lucideIcons, deferredQuery), [deferredQuery]);
+  const hasLucideMatches = filteredLucide.length > 0;
 
   useEffect(() => {
     setScrollTop(0);
@@ -218,258 +556,160 @@ function IconGalleryContent() {
     const observer = new ResizeObserver(updateSize);
     observer.observe(el);
     return () => observer.disconnect();
-  }, [filteredIcons.length]);
+  }, [hasLucideMatches]);
 
-  const columnCount = containerWidth > 0 ? getColumnCount(containerWidth) : 6;
-  const rowCount = Math.ceil(filteredIcons.length / columnCount);
-  const totalHeight = rowCount * ROW_HEIGHT_PX;
+  // As many square tiles as fit, stretched to fill the row.
+  const width = containerWidth || 960;
+  const columnCount = Math.max(1, Math.floor((width + GAP_PX) / (MIN_TILE_PX + GAP_PX)));
+  const tileSize = (width - GAP_PX * (columnCount - 1)) / columnCount;
+  const rowHeight = tileSize + GAP_PX;
+  const rowCount = Math.ceil(filteredLucide.length / columnCount);
+  const totalHeight = Math.max(0, rowCount * rowHeight - GAP_PX);
 
-  const startRow = Math.max(0, Math.floor(scrollTop / ROW_HEIGHT_PX) - OVERSCAN_ROWS);
-  const endRow = Math.min(
-    rowCount,
-    Math.ceil((scrollTop + viewportHeight) / ROW_HEIGHT_PX) + OVERSCAN_ROWS,
-  );
+  const startRow = Math.max(0, Math.floor(scrollTop / rowHeight) - OVERSCAN_ROWS);
+  const endRow = Math.min(rowCount, Math.ceil((scrollTop + viewportHeight) / rowHeight) + OVERSCAN_ROWS);
 
   const visibleCells = useMemo(() => {
     const cells: { entry: IconEntry; row: number; col: number }[] = [];
     for (let row = startRow; row < endRow; row += 1) {
       for (let col = 0; col < columnCount; col += 1) {
         const index = row * columnCount + col;
-        if (index >= filteredIcons.length) break;
-        cells.push({ entry: filteredIcons[index], row, col });
+        if (index >= filteredLucide.length) break;
+        cells.push({ entry: filteredLucide[index], row, col });
       }
     }
     return cells;
-  }, [startRow, endRow, columnCount, filteredIcons]);
+  }, [startRow, endRow, columnCount, filteredLucide]);
 
-  const cellWidthPercent = 100 / columnCount;
+  const toggle = (entry: IconEntry) => setSelected(selected?.name === entry.name ? null : entry);
+  const details = (source: IconSource) =>
+    selected?.source === source && (
+      <IconDetails entry={selected} custom={custom} onClose={() => setSelected(null)} />
+    );
 
-  const importSnippet = selected
-    ? `import { ${selected.name} } from '@wso2/oxygen-ui-icons-react';`
-    : '';
-
-  const handleCopy = async () => {
-    if (!importSnippet) return;
-    try {
-      await navigator.clipboard.writeText(importSnippet);
-      setCopyStatus('copied');
-      window.setTimeout(() => setCopyStatus('idle'), 2000);
-    } catch {
-      setCopyStatus('error');
-      window.setTimeout(() => setCopyStatus('idle'), 2000);
-    }
-  };
-
-  const handleClose = () => {
-    setSelected(null);
-    setCopyStatus('idle');
-  };
-
-  const SelectedIcon = selected?.Icon;
+  const trimmedQuery = deferredQuery.trim();
+  const matchCount = filteredOxygen.length + filteredLucide.length;
 
   return (
     <Box>
-      <Typography variant="h5" gutterBottom>
-        Icon Gallery
-      </Typography>
-      <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
-        Browse <strong>{iconCatalog.length}</strong> icons from{' '}
-        <strong>lucide-react v{lucideReactPkg.version}</strong> plus Oxygen UI custom icons. Search by
-        name or tags (e.g. <code>logout</code> finds <code>LogOut</code>).
-      </Typography>
-
-      <Box
-        sx={{
-          position: 'sticky',
-          top: 0,
-          zIndex: 1,
-          bgcolor: 'background.paper',
-          py: 1.5,
-          mb: 2,
-          borderBottom: '1px solid',
-          borderColor: 'divider',
-        }}
-      >
-        <SearchBar
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          placeholder="Search icons by name or tag…"
-          fullWidth
-        />
-        <Typography variant="caption" color="text.secondary" sx={{ mt: 1, display: 'block' }}>
-          Showing {filteredIcons.length} of {iconCatalog.length} icons
+      <Box sx={{ minWidth: 0 }}>
+        <Stack direction={{ xs: 'column', lg: 'row' }} spacing={1.5} sx={{ alignItems: { lg: 'center' } }}>
+          <SearchBar
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder={`Search ${iconCatalog.length.toLocaleString()} icons…`}
+            fullWidth
+            sx={{ flex: 1, minWidth: 0 }}
+          />
+          <Customizer value={custom} onChange={setCustom} />
+        </Stack>
+        <Typography variant="caption" color="text.secondary" sx={{ mt: 1, mb: 3, display: 'block' }}>
+          {trimmedQuery
+            ? `${matchCount} of ${iconCatalog.length} icons match “${trimmedQuery}”`
+            : 'Search by name or tag, such as "logout" for LogOut. Select an icon to copy it.'}
         </Typography>
-      </Box>
 
-      {filteredIcons.length === 0 ? (
-        <Box sx={{ py: 8, textAlign: 'center' }}>
-          <Typography variant="body1" color="text.secondary">
-            No icons match &ldquo;{query.trim()}&rdquo;. Try a different name or tag.
-          </Typography>
-        </Box>
-      ) : (
-        <Box
-          ref={scrollContainerRef}
-          onScroll={(event) => setScrollTop(event.currentTarget.scrollTop)}
-          sx={{
-            maxHeight: '60vh',
-            overflow: 'auto',
-            pr: 0.5,
-          }}
-        >
-          <Box
-            sx={{
-              position: 'relative',
-              height: totalHeight,
-              width: '100%',
-            }}
-          >
-            {visibleCells.map(({ entry, row, col }) => {
-              const { Icon, name } = entry;
-              return (
-                <Paper
-                  key={name}
-                  elevation={0}
-                  component="button"
-                  type="button"
-                  title={name}
-                  onClick={() => {
-                    setSelected(entry);
-                    setCopyStatus('idle');
-                  }}
-                  sx={{
-                    position: 'absolute',
-                    top: row * ROW_HEIGHT_PX,
-                    left: `calc(${col * cellWidthPercent}% + ${GAP_PX / 2}px)`,
-                    width: `calc(${cellWidthPercent}% - ${GAP_PX}px)`,
-                    height: ROW_HEIGHT_PX - GAP_PX,
-                    p: 2,
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: 1,
-                    border: '1px solid',
-                    borderColor: 'divider',
-                    backgroundColor: 'background.paper',
-                    cursor: 'pointer',
-                    font: 'inherit',
-                    color: 'inherit',
-                    transition: 'border-color 0.15s, background-color 0.15s',
-                    '&:hover': {
-                      borderColor: 'primary.main',
-                      backgroundColor: 'action.hover',
-                    },
-                  }}
-                >
-                  <Icon size={24} />
-                  <Typography
-                    variant="caption"
-                    align="center"
-                    sx={{
-                      fontSize: '0.7rem',
-                      overflow: 'hidden',
-                      textOverflow: 'ellipsis',
-                      whiteSpace: 'nowrap',
-                      width: '100%',
-                    }}
-                  >
-                    {name}
-                  </Typography>
-                </Paper>
-              );
-            })}
+        {matchCount === 0 && (
+          <Box sx={{ py: 8, textAlign: 'center' }}>
+            <Typography variant="body1" color="text.secondary">
+              No icons match &ldquo;{query.trim()}&rdquo;. Try a different name or tag.
+            </Typography>
           </Box>
-        </Box>
-      )}
-
-      <Dialog open={selected !== null} onClose={handleClose} maxWidth="sm" fullWidth>
-        {selected && SelectedIcon && (
-          <>
-            <DialogTitle>{selected.name}</DialogTitle>
-            <DialogContent dividers>
-              <Box sx={{ display: 'flex', justifyContent: 'center', py: 3 }}>
-                <SelectedIcon size={64} />
-              </Box>
-
-              <Typography variant="subtitle2" gutterBottom>
-                Import
-              </Typography>
-              <Box
-                sx={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: 1,
-                  mb: 3,
-                  p: 1.5,
-                  borderRadius: 1,
-                  bgcolor: 'action.hover',
-                  border: '1px solid',
-                  borderColor: 'divider',
-                }}
-              >
-                <Typography
-                  component="code"
-                  variant="body2"
-                  sx={{
-                    flex: 1,
-                    fontFamily: 'monospace',
-                    fontSize: '0.8rem',
-                    wordBreak: 'break-all',
-                  }}
-                >
-                  {importSnippet}
-                </Typography>
-                <Button
-                  size="small"
-                  variant="outlined"
-                  color={copyStatus === 'error' ? 'error' : 'primary'}
-                  startIcon={
-                    copyStatus === 'copied' ? (
-                      <Check size={16} />
-                    ) : copyStatus === 'error' ? (
-                      <X size={16} />
-                    ) : (
-                      <Copy size={16} />
-                    )
-                  }
-                  onClick={handleCopy}
-                >
-                  {copyStatus === 'copied'
-                    ? 'Copied'
-                    : copyStatus === 'error'
-                      ? 'Copy failed'
-                      : 'Copy'}
-                </Button>
-              </Box>
-
-              <Typography variant="subtitle2" gutterBottom>
-                Tags
-              </Typography>
-              {selected.tags.length > 0 ? (
-                <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
-                  {selected.tags.map((tag) => (
-                    <Chip key={tag} label={tag} size="small" variant="outlined" />
-                  ))}
-                </Stack>
-              ) : (
-                <Typography variant="body2" color="text.secondary">
-                  No tags available for this icon.
-                </Typography>
-              )}
-            </DialogContent>
-            <DialogActions>
-              <Button onClick={handleClose}>Close</Button>
-            </DialogActions>
-          </>
         )}
-      </Dialog>
+
+        {filteredOxygen.length > 0 && (
+          <Box component="section" aria-labelledby="icons-oxygen" sx={{ mb: 4 }}>
+            <SectionHeader
+              id="icons-oxygen"
+              title="Oxygen UI icons"
+              count={filteredOxygen.length}
+              description="Brand and product icons drawn for Oxygen UI, in the same style as Lucide."
+            />
+            <Box
+              sx={{
+                display: 'grid',
+                gridTemplateColumns: `repeat(auto-fill, minmax(${MIN_TILE_PX}px, 1fr))`,
+                gap: `${GAP_PX}px`,
+              }}
+            >
+              {filteredOxygen.map((entry) => (
+                <IconTile
+                  key={entry.name}
+                  entry={entry}
+                  custom={custom}
+                  selected={selected?.name === entry.name}
+                  onSelect={toggle}
+                />
+              ))}
+            </Box>
+            {details('oxygen')}
+          </Box>
+        )}
+
+        {hasLucideMatches && (
+          <Box component="section" aria-labelledby="icons-lucide">
+            <SectionHeader
+              id="icons-lucide"
+              title="Lucide icons"
+              count={filteredLucide.length}
+              description={`From lucide-react v${lucideReactPkg.version}, re-exported by @wso2/oxygen-ui-icons-react.`}
+            />
+            <Box
+              ref={scrollContainerRef}
+              onScroll={(event) => setScrollTop(event.currentTarget.scrollTop)}
+              sx={{ maxHeight: '60vh', minHeight: Math.min(320, totalHeight), overflow: 'auto' }}
+            >
+              <Box sx={{ position: 'relative', height: totalHeight, width: '100%' }}>
+                {visibleCells.map(({ entry, row, col }) => (
+                  <IconTile
+                    key={entry.name}
+                    entry={entry}
+                    custom={custom}
+                    selected={selected?.name === entry.name}
+                    onSelect={toggle}
+                    style={{
+                      position: 'absolute',
+                      top: row * rowHeight,
+                      left: col * (tileSize + GAP_PX),
+                      width: tileSize,
+                      height: tileSize,
+                    }}
+                  />
+                ))}
+              </Box>
+            </Box>
+            {details('lucide')}
+          </Box>
+        )}
+      </Box>
     </Box>
   );
 }
 
+/**
+ * Search the icons, adjust color and size in the customizer, and select one to copy its import, JSX or SVG.
+ * Oxygen UI's own icons are listed apart from the Lucide set.
+ */
 export const IconGallery: Story = {
+  parameters: { layout: 'padded' },
   render: () => <IconGalleryContent />,
+  play: async ({ canvas, userEvent }) => {
+    const oxygenSection = canvas.getByRole('region', { name: 'Oxygen UI icons' });
+    await expect(oxygenSection).toBeVisible();
+    await expect(canvas.getByRole('region', { name: 'Lucide icons' })).toBeVisible();
+    // Oxygen UI's own icons, including Lambda, which replaces Lucide's icon of the same name
+    await expect(oxygenSection).toContainElement(canvas.getByRole('button', { name: 'GitHub' }));
+    await expect(oxygenSection).toContainElement(canvas.getByRole('button', { name: 'Lambda' }));
+
+    await userEvent.type(canvas.getByPlaceholderText(/^Search .* icons…$/), 'logout');
+    const logOut = await canvas.findByRole('button', { name: 'LogOut' });
+    await expect(canvas.getByRole('region', { name: 'Lucide icons' })).toContainElement(logOut);
+    await userEvent.click(logOut);
+    const details = await canvas.findByRole('region', { name: 'LogOut details' });
+    await expect(details).toBeVisible();
+    await expect(canvas.getByRole('button', { name: 'Copy import' })).toBeVisible();
+    await expect(canvas.getByText('<LogOut />')).toBeVisible();
+  },
 };
 
 export const IconSizes: Story = {

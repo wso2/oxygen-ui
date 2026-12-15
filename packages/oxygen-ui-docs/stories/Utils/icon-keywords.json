@@ -6,6 +6,5 @@
   "GitLab": ["git", "vcs", "source control", "repository", "ci", "cd"],
   "Google": ["search", "oauth", "login", "g suite", "workspace"],
   "Lambda": ["aws", "serverless", "function", "cloud", "faas"],
-  "MCP": ["model context protocol", "ai", "agent", "tool", "llm"],
-  "WSO2": ["identity", "api", "enterprise", "open source", "asgardeo"]
+  "MCP": ["model context protocol", "ai", "agent", "tool", "llm"]
 }
