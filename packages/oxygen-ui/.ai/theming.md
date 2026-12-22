@@ -17,6 +17,9 @@
 | OxygenTheme | `OxygenTheme` | Default theme (brand colours, Sora font and flat surfaces) |
 | Classic | `ClassicTheme` | Standard flat design |
 | High Contrast | `HighContrastTheme` | Accessibility-focused with high contrast colors |
+| Pale Base | `PaleBaseTheme` | Minimal color palette for subtle interfaces |
+| Pale Gray | `PaleGrayTheme` | Soft gray tones for a muted appearance |
+| Pale Indigo | `PaleIndigoTheme` | Soft indigo tones for a calm interface |
 
 ```tsx
 import {

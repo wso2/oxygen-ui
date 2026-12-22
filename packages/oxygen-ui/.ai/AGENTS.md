@@ -57,18 +57,21 @@ import { DataGrid, DatePickers, TreeView } from '@wso2/oxygen-ui';
 - `OxygenTheme` - Default theme (recommended): brand colours, Sora font and flat surfaces
 - `ClassicTheme` - Traditional styling
 - `HighContrastTheme` - Accessibility-focused
+- `PaleBaseTheme` - Minimal color palette
+- `PaleGrayTheme` - Soft gray tones
+- `PaleIndigoTheme` - Soft indigo tones
 
 ## Custom Oxygen Components
 
 - **Layout**: `AppShell`, `Layout`, `Header`, `Sidebar`, `Footer`, `PageContent`
-- **Data Display**: `ListingTable`, `PageTitle`, `CodeBlock`, `StatCard`
+- **Navigation**: `AppBreadcrumbs`, `HeaderBreadcrumbs`, `ContextSwitcher`, `AppSwitcher`
+- **Data Display**: `ListingTable`, `ListingCard`, `PageTitle`, `CodeBlock`, `LogViewer`, `StatCard`, `RelativeTime`, `TrialBadge`, `StatusIllustration`
 - **Forms**: `Form.CardButton`, `Form.Section`, `Form.Stack`, `Form.Wizard`, `FullScreenWizard`
-- **Inputs**: `SearchBar`, `SearchBarWithAdvancedFilter`, `ComplexSelect`
-- **Feedback**: `NotificationPanel`, `NotificationBanner`
+- **Inputs**: `Button`, `TextField`, `Select`, `ComplexSelect`, `SearchBar`, `SearchBarWithAdvancedFilter`, `TimeRangeFilter`
+- **Feedback**: `NotificationPanel`, `NotificationBanner`, `PageLoader`
 - **Panels**: `DrawerPanel`
-- **Theming**: `OxygenUIThemeProvider`, `ThemeSwitcher`, `ColorSchemeToggle`, `ColorSchemeImage`
+- **Theming**: `OxygenUIThemeProvider`, `ThemeSwitcher`, `ThemeSelect`, `ColorSchemeToggle`, `ColorSchemeImage`, `ColorSchemeSVG`
 - **User**: `UserMenu`
-- **Navigation**: `ContextSwitcher`
 - **Animations**: `ParticleBackground`
 
 ## Detailed Documentation
