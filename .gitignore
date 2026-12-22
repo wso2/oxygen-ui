@@ -65,7 +65,7 @@ storybook-static
 packages/oxygen-ui-docs/.storybook/public/sample
 
 # Claude Code files
-CLAUDE.md
+/CLAUDE.md
 docs/
 
 # Root only: packages/oxygen-ui/.ai and .claude are tracked docs shipped with the package.
